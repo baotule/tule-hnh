@@ -2555,13 +2555,14 @@
         .mode-btn[aria-pressed="true"]::after, .dd-opt[aria-selected="true"]::after,
         .btn.primary::after, .btn.good::after{ animation-delay:1.8s; }
         .theme-use::after, .pbg-use::after{ animation-delay:2.7s; }
-        /* Nút "KHEN CẢ LỚP" (.btn.good, nền xanh lá ĐẬM, chữ trắng):
+        /* Nút "KHEN CẢ LỚP" (.btn.good, nền màu khen theo tông
+           chủ đề — xem mục --praise- ngay dưới đây):
            bổ sung theo góp ý của thầy sau bản thử lần 4 — trước đây
            nút này LỌT khỏi danh sách tia sáng nên không bao giờ thấy
            vệt sáng chạy qua. Nay nằm trong danh sách như mọi nút
            hành động chính có màu, và dải sáng được TĂNG tương phản
            riêng (trắng .58, dải rộng hơn) để nhìn THẤY RÕ trên nền
-           xanh lá đậm, vẫn lướt chậm đúng nhịp 8.6s như các nút
+           màu khen đậm, vẫn lướt chậm đúng nhịp 8.6s như các nút
            khác. Cùng lúc rà soát các nút hành động chính có màu nền
            đậm còn sót: nút "Dùng chủ đề này" (.theme-use) và "Dùng
            nền này" (.pbg-use) cũng vào danh sách luôn. */
@@ -2579,6 +2580,118 @@
         0%,58%{ background-position:125% 0; }
         92%,100%{ background-position:-25% 0; }
       }
+
+      /* ============================================================
+         NÚT "KHEN CẢ LỚP" ĐỔI MÀU THEO TÔNG CHỦ ĐỀ (v1.16 — góp ý
+         của thầy: "hầu hết giao diện nào nó cũng chỉ 1 màu xanh lá
+         duy nhất"). Trước đây nút dùng var(--good) nên mọi chủ đề
+         đều xanh lá như nhau. Nay MỖI CHỦ ĐỀ định nghĩa một màu
+         khen riêng (--praise-bg / --praise-ink) lấy từ chính bảng
+         màu của chủ đề đó — chủ yếu là màu phụ thứ hai của chủ đề
+         (màu --d-acc2 trong thẻ xem trước), đã cân lại độ đậm để
+         làm nền nút: vẫn ấm áp, nổi bật, dễ nhận ra là nút khen
+         thưởng, khác hẳn nút chính --btn-bg và không còn một màu
+         xanh lá cố định chung cho mọi giao diện. Đủ cả Sáng / Tối
+         / Tự động-tối như mọi bảng màu khác trong app. Các màu
+         ngữ nghĩa khác giữ nguyên: --good vẫn dành cho mức "Rất
+         tốt", trạng thái đồng bộ... — chỉ riêng nút Khen cả lớp
+         (nhóm khen thưởng) đổi theo tông. Tia sáng lướt chậm
+         8,6s trên nút giữ nguyên nhờ selector .btn.good ở mục
+         tia sáng phía trên. */
+      :root{ --praise-bg:#a86a04; --praise-ink:#ffffff; }
+      html[data-theme="dark"]{ --praise-bg:#bd7f12; --praise-ink:#ffffff; }
+      html[data-palette="hong-phan"]{ --praise-bg:#b04a6e; --praise-ink:#ffffff; }
+      html[data-palette="hong-phan"][data-theme="dark"]{ --praise-bg:#c95d8c; --praise-ink:#ffffff; }
+      html[data-palette="xi-mang"]{ --praise-bg:#b7791f; --praise-ink:#ffffff; }
+      html[data-palette="xi-mang"][data-theme="dark"]{ --praise-bg:#d98a3a; --praise-ink:#33190a; }
+      html[data-palette="bac-ha"]{ --praise-bg:#a8740c; --praise-ink:#ffffff; }
+      html[data-palette="bac-ha"][data-theme="dark"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+      html[data-palette="ca-phe"]{ --praise-bg:#b35c12; --praise-ink:#ffffff; }
+      html[data-palette="ca-phe"][data-theme="dark"]{ --praise-bg:#e08a3c; --praise-ink:#2a1508; }
+      html[data-palette="kinh-long"]{ --praise-bg:#e8890c; --praise-ink:#ffffff; }
+      html[data-palette="kinh-long"][data-theme="dark"]{ --praise-bg:#ff9f0a; --praise-ink:#331d00; }
+      html[data-palette="tim-mong"]{ --praise-bg:#b83a72; --praise-ink:#ffffff; }
+      html[data-palette="tim-mong"][data-theme="dark"]{ --praise-bg:#d14e8a; --praise-ink:#ffffff; }
+      html[data-palette="xanh-fluent"]{ --praise-bg:#b97e06; --praise-ink:#ffffff; }
+      html[data-palette="xanh-fluent"][data-theme="dark"]{ --praise-bg:#e8a317; --praise-ink:#2a1a04; }
+      html[data-palette="navy-oneui"]{ --praise-bg:#c2531d; --praise-ink:#ffffff; }
+      html[data-palette="navy-oneui"][data-theme="dark"]{ --praise-bg:#e06a2c; --praise-ink:#ffffff; }
+      html[data-palette="bac-sang"]{ --praise-bg:#d9762b; --praise-ink:#ffffff; }
+      html[data-palette="bac-sang"][data-theme="dark"]{ --praise-bg:#f08a3c; --praise-ink:#33190a; }
+      html[data-palette="hoang-hon"]{ --praise-bg:#a03d63; --praise-ink:#ffffff; }
+      html[data-palette="hoang-hon"][data-theme="dark"]{ --praise-bg:#d16a92; --praise-ink:#ffffff; }
+      html[data-palette="bien-ngoc"]{ --praise-bg:#d95f43; --praise-ink:#ffffff; }
+      html[data-palette="bien-ngoc"][data-theme="dark"]{ --praise-bg:#e06a4a; --praise-ink:#ffffff; }
+      html[data-palette="keo-cau-vong"]{ --praise-bg:#2b6cb0; --praise-ink:#ffffff; }
+      html[data-palette="keo-cau-vong"][data-theme="dark"]{ --praise-bg:#3f8fd2; --praise-ink:#ffffff; }
+      html[data-palette="sao-dem"]{ --praise-bg:#b8860b; --praise-ink:#ffffff; }
+      html[data-palette="sao-dem"][data-theme="dark"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+      html[data-palette="rung-mua"]{ --praise-bg:#d9762b; --praise-ink:#ffffff; }
+      html[data-palette="rung-mua"][data-theme="dark"]{ --praise-bg:#e8893c; --praise-ink:#33190a; }
+      html[data-palette="lua-vang"]{ --praise-bg:#5d8a3c; --praise-ink:#ffffff; }
+      html[data-palette="lua-vang"][data-theme="dark"]{ --praise-bg:#6f9a44; --praise-ink:#ffffff; }
+      html[data-palette="bong-bong"]{ --praise-bg:#3f8fbf; --praise-ink:#ffffff; }
+      html[data-palette="bong-bong"][data-theme="dark"]{ --praise-bg:#3583c4; --praise-ink:#ffffff; }
+      html[data-palette="dom-dom"]{ --praise-bg:#b8860b; --praise-ink:#ffffff; }
+      html[data-palette="dom-dom"][data-theme="dark"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+      html[data-palette="ca-koi"]{ --praise-bg:#0e7c86; --praise-ink:#ffffff; }
+      html[data-palette="ca-koi"][data-theme="dark"]{ --praise-bg:#0e7c86; --praise-ink:#ffffff; }
+      html[data-palette="vuon-buom"]{ --praise-bg:#4d9b57; --praise-ink:#ffffff; }
+      html[data-palette="vuon-buom"][data-theme="dark"]{ --praise-bg:#3f8f4f; --praise-ink:#ffffff; }
+      html[data-palette="dieu-bay"]{ --praise-bg:#e2543e; --praise-ink:#ffffff; }
+      html[data-palette="dieu-bay"][data-theme="dark"]{ --praise-bg:#e05a41; --praise-ink:#ffffff; }
+      html[data-palette="lua-trai"]{ --praise-bg:#e07b24; --praise-ink:#ffffff; }
+      html[data-palette="lua-trai"][data-theme="dark"]{ --praise-bg:#e08a3c; --praise-ink:#33190a; }
+      html[data-palette="trang-ram"]{ --praise-bg:#b8860b; --praise-ink:#ffffff; }
+      html[data-palette="trang-ram"][data-theme="dark"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+      html[data-palette="bang-phan"]{ --praise-bg:#c9930a; --praise-ink:#ffffff; }
+      html[data-palette="bang-phan"][data-theme="dark"]{ --praise-bg:#5d9a4a; --praise-ink:#ffffff; }
+      html[data-palette="mach-dien"]{ --praise-bg:#b3540e; --praise-ink:#ffffff; }
+      html[data-palette="mach-dien"][data-theme="dark"]{ --praise-bg:#d97316; --praise-ink:#ffffff; }
+      html[data-palette="origami"]{ --praise-bg:#2f5d8a; --praise-ink:#ffffff; }
+      html[data-palette="origami"][data-theme="dark"]{ --praise-bg:#4a7fb8; --praise-ink:#ffffff; }
+      html[data-palette="cuc-quang"]{ --praise-bg:#6d4fc4; --praise-ink:#ffffff; }
+      html[data-palette="cuc-quang"][data-theme="dark"]{ --praise-bg:#8a6fd6; --praise-ink:#ffffff; }
+      html[data-palette="song-am"]{ --praise-bg:#e2547e; --praise-ink:#ffffff; }
+      html[data-palette="song-am"][data-theme="dark"]{ --praise-bg:#e05a86; --praise-ink:#ffffff; }
+      html[data-palette="day-dai-duong"]{ --praise-bg:#d95f43; --praise-ink:#ffffff; }
+      html[data-palette="day-dai-duong"][data-theme="dark"]{ --praise-bg:#e07f3c; --praise-ink:#33160a; }
+      html[data-palette="sao-bang"]{ --praise-bg:#c2620a; --praise-ink:#ffffff; }
+      html[data-palette="sao-bang"][data-theme="dark"]{ --praise-bg:#4a9fd8; --praise-ink:#ffffff; }
+      @media (prefers-color-scheme: dark){
+        html[data-theme="auto"]{ --praise-bg:#bd7f12; --praise-ink:#ffffff; }
+        html[data-palette="hong-phan"][data-theme="auto"]{ --praise-bg:#c95d8c; --praise-ink:#ffffff; }
+        html[data-palette="xi-mang"][data-theme="auto"]{ --praise-bg:#d98a3a; --praise-ink:#33190a; }
+        html[data-palette="bac-ha"][data-theme="auto"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+        html[data-palette="ca-phe"][data-theme="auto"]{ --praise-bg:#e08a3c; --praise-ink:#2a1508; }
+        html[data-palette="kinh-long"][data-theme="auto"]{ --praise-bg:#ff9f0a; --praise-ink:#331d00; }
+        html[data-palette="tim-mong"][data-theme="auto"]{ --praise-bg:#d14e8a; --praise-ink:#ffffff; }
+        html[data-palette="xanh-fluent"][data-theme="auto"]{ --praise-bg:#e8a317; --praise-ink:#2a1a04; }
+        html[data-palette="navy-oneui"][data-theme="auto"]{ --praise-bg:#e06a2c; --praise-ink:#ffffff; }
+        html[data-palette="bac-sang"][data-theme="auto"]{ --praise-bg:#f08a3c; --praise-ink:#33190a; }
+        html[data-palette="hoang-hon"][data-theme="auto"]{ --praise-bg:#d16a92; --praise-ink:#ffffff; }
+        html[data-palette="bien-ngoc"][data-theme="auto"]{ --praise-bg:#e06a4a; --praise-ink:#ffffff; }
+        html[data-palette="keo-cau-vong"][data-theme="auto"]{ --praise-bg:#3f8fd2; --praise-ink:#ffffff; }
+        html[data-palette="sao-dem"][data-theme="auto"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+        html[data-palette="rung-mua"][data-theme="auto"]{ --praise-bg:#e8893c; --praise-ink:#33190a; }
+        html[data-palette="lua-vang"][data-theme="auto"]{ --praise-bg:#6f9a44; --praise-ink:#ffffff; }
+        html[data-palette="bong-bong"][data-theme="auto"]{ --praise-bg:#3583c4; --praise-ink:#ffffff; }
+        html[data-palette="dom-dom"][data-theme="auto"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+        html[data-palette="ca-koi"][data-theme="auto"]{ --praise-bg:#0e7c86; --praise-ink:#ffffff; }
+        html[data-palette="vuon-buom"][data-theme="auto"]{ --praise-bg:#3f8f4f; --praise-ink:#ffffff; }
+        html[data-palette="dieu-bay"][data-theme="auto"]{ --praise-bg:#e05a41; --praise-ink:#ffffff; }
+        html[data-palette="lua-trai"][data-theme="auto"]{ --praise-bg:#e08a3c; --praise-ink:#33190a; }
+        html[data-palette="trang-ram"][data-theme="auto"]{ --praise-bg:#d9a92e; --praise-ink:#2a1c04; }
+        html[data-palette="bang-phan"][data-theme="auto"]{ --praise-bg:#5d9a4a; --praise-ink:#ffffff; }
+        html[data-palette="mach-dien"][data-theme="auto"]{ --praise-bg:#d97316; --praise-ink:#ffffff; }
+        html[data-palette="origami"][data-theme="auto"]{ --praise-bg:#4a7fb8; --praise-ink:#ffffff; }
+        html[data-palette="cuc-quang"][data-theme="auto"]{ --praise-bg:#8a6fd6; --praise-ink:#ffffff; }
+        html[data-palette="song-am"][data-theme="auto"]{ --praise-bg:#e05a86; --praise-ink:#ffffff; }
+        html[data-palette="day-dai-duong"][data-theme="auto"]{ --praise-bg:#e07f3c; --praise-ink:#33160a; }
+        html[data-palette="sao-bang"][data-theme="auto"]{ --praise-bg:#4a9fd8; --praise-ink:#ffffff; }
+      }
+      #btnKhenCaLop{ background:var(--praise-bg); color:var(--praise-ink); border:0; box-shadow:var(--neu-out-sm); }
+      #btnKhenCaLop:active{ box-shadow:var(--neu-in-sm); }
 
       /* ============================================================
          v1.15 — VIỆC 3: NỀN TRANG (hoạ tiết nền, khác CHỦ ĐỀ màu)
@@ -3116,12 +3229,17 @@
          ============================================================ */
 
       /* ============================================================
-         7 CHỦ ĐỀ MỚI (đợt 6, v1.15) — khác hoàn toàn 23 mẫu trước:
-         bảng đen phấn trắng, mạch điện tử, giấy origami, cực quang,
-         sóng âm, kính vạn hoa, thư viện cổ điển. Mỗi mẫu một chuyển
-         động riêng ở viền trên hộp thoại (khai ở mục --fx- đợt 6
-         bên dưới). Đủ thẻ xem trước (.demo-24 … .demo-30) + bảng
-         màu toàn app ở cả Sáng / Tối / Tự động-tối như các đợt trước.
+         CHỦ ĐỀ ĐỢT 6 (v1.15) — bảng đen phấn trắng, mạch điện tử,
+         giấy origami, cực quang, sóng âm (.demo-24 … .demo-28).
+         ĐỢT 7 (v1.16): XOÁ 2 chủ đề cũ của đợt 6 (thầy chê không
+         đẹp — máy nào đang dùng thì applyUiTheme() không tìm thấy
+         id sẽ tự về Mặc định, như các đợt xoá chủ đề trước đây)
+         và THÊM 7 CHỦ ĐỀ MỚI; sau đó thầy chốt XOÁ TIẾP 5 trong 7
+         chủ đề mới theo số thứ tự trên băng chuyền (29, 30, 32,
+         33, 34) — chỉ GIỮ LẠI Đáy Đại Dương (.demo-33) và Sao
+         Băng Đêm Hè (.demo-37), mỗi mẫu một bảng màu + một chuyển
+         động riêng ở viền trên hộp thoại (khai ở mục --fx- đợt 7
+         bên dưới), đủ Sáng / Tối / Tự động-tối. Tổng 30 chủ đề.
          ============================================================ */
       /* --- Mẫu 24: Bảng Đen Phấn Trắng — xanh bảng đen, bụi phấn bay --- */
       .demo-24{ --d-bg:#e9f0e6; --d-card:#f7faf3; --d-ink:#1e3a2a; --d-ink2:#55705f; --d-acc:#2e6b45; --d-acc-ink:#ffffff; --d-soft:#d3e4d2; --d-acc2:#c9930a; --d-soft2:#f7ecc8; --d-shd:rgba(46,107,69,.35); --d-shl:rgba(255,255,255,.92); --d-r:20px; }
@@ -3143,26 +3261,31 @@
       .demo-28{ --d-bg:#efeaf8; --d-card:#faf8ff; --d-ink:#2c2145; --d-ink2:#6f6391; --d-acc:#7c3fc4; --d-acc-ink:#ffffff; --d-soft:#e2d6f7; --d-acc2:#e2547e; --d-soft2:#fadbe7; --d-shd:rgba(124,63,196,.35); --d-shl:rgba(255,255,255,.92); --d-r:24px; }
       html[data-theme="dark"] .demo-28{ --d-bg:#120e24; --d-card:#1d1738; --d-ink:#f0ebfc; --d-ink2:#ada3d4; --d-acc:#c99aff; --d-acc-ink:#241038; --d-soft:#2e2454; --d-acc2:#ff8fb3; --d-soft2:#4a2438; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
       .demo-eqbars{ height:15px; margin-bottom:11px; border-radius:8px; background-color:color-mix(in srgb, var(--d-acc) 12%, var(--d-bg)); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 15'%3E%3Cg%3E%3Crect x='2' y='8' width='5' height='6' rx='2' fill='%237c3fc4'/%3E%3Crect x='11' y='4' width='5' height='10' rx='2' fill='%23e2547e'/%3E%3Crect x='20' y='9' width='5' height='5' rx='2' fill='%237c3fc4'/%3E%3Crect x='29' y='2' width='5' height='12' rx='2' fill='%232f7fc4'/%3E%3Crect x='38' y='6' width='5' height='8' rx='2' fill='%23e2547e'/%3E%3Crect x='47' y='10' width='5' height='4' rx='2' fill='%237c3fc4'/%3E%3Crect x='56' y='3' width='5' height='11' rx='2' fill='%233f9e57'/%3E%3Crect x='65' y='7' width='5' height='7' rx='2' fill='%23e2547e'/%3E%3Crect x='74' y='5' width='5' height='9' rx='2' fill='%237c3fc4'/%3E%3Crect x='83' y='9' width='5' height='5' rx='2' fill='%23f2b134'/%3E%3C/g%3E%3C/svg%3E"); background-size:92px 100%; background-repeat:repeat-x; background-position:0 center; }
-      /* --- Mẫu 29: Kính Vạn Hoa — hoạ tiết vạn hoa xoay, đổi màu nhẹ --- */
-      .demo-29{ --d-bg:#f7ecf3; --d-card:#fff9fc; --d-ink:#40203a; --d-ink2:#856079; --d-acc:#b03a8c; --d-acc-ink:#ffffff; --d-soft:#f5d5ea; --d-acc2:#2f7fc4; --d-soft2:#d8ecfa; --d-shd:rgba(176,58,140,.35); --d-shl:rgba(255,255,255,.94); --d-r:24px; }
-      html[data-theme="dark"] .demo-29{ --d-bg:#1d0f24; --d-card:#2b1738; --d-ink:#f9ecf7; --d-ink2:#c4a3c9; --d-acc:#ff9ed8; --d-acc-ink:#38102c; --d-soft:#42204f; --d-acc2:#8fd0ff; --d-soft2:#274058; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
-      .demo-kaleido{ height:15px; margin-bottom:11px; border-radius:8px; background:repeating-conic-gradient(from 0deg at 50% 50%, #e2547e 0deg 30deg, #f2b134 30deg 60deg, #3f9e57 60deg 90deg, #2f7fc4 90deg 120deg, #7c3fc4 120deg 150deg, #e2547e 150deg 180deg, #f2b134 180deg 210deg, #3f9e57 210deg 240deg, #2f7fc4 240deg 270deg, #7c3fc4 270deg 300deg, #e2547e 300deg 330deg, #f2b134 330deg 360deg); background-size:34px 34px; background-position:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -6px 8px rgba(0,0,0,.14); }
-      /* --- Mẫu 30: Thư Viện Cổ Điển — gỗ ấm, gáy sách, bụi vàng bay --- */
-      .demo-30{ --d-bg:#f3ead9; --d-card:#fdf8ec; --d-ink:#3a2a16; --d-ink2:#7d6a4c; --d-acc:#8a5a2b; --d-acc-ink:#ffffff; --d-soft:#ecdcbc; --d-acc2:#8c3b2e; --d-soft2:#f0d9d2; --d-shd:rgba(160,120,60,.38); --d-shl:rgba(255,250,238,.92); --d-r:20px; }
-      html[data-theme="dark"] .demo-30{ --d-bg:#17100a; --d-card:#241a10; --d-ink:#f4ead6; --d-ink2:#c2ab84; --d-acc:#e8b06a; --d-acc-ink:#2e1c05; --d-soft:#3a2a16; --d-acc2:#d98a6a; --d-soft2:#472a1c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
-      .demo-library{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#3a2a16; background-image:repeating-linear-gradient(90deg, #8c3b2e 0 7px, #c98a1b 7px 12px, #2e6b45 12px 19px, #2f5d8a 19px 25px, #7c3fc4 25px 30px, #b03a8c 30px 36px, #0e7a6d 36px 42px), linear-gradient(180deg, transparent 78%, rgba(0,0,0,.45) 78% 100%); background-size:84px 100%, 100% 100%; background-repeat:repeat-x, no-repeat; background-position:0 center, center; }
-      /* Thẻ xem trước đợt 6 ở chế độ Tự động khi hệ thống đang tối */
+      /* --- Mẫu 31: Pháo Hoa Đêm Giao Thừa — pháo nở bung nhiều màu --- */
+      /* --- Mẫu 32: Vũ Trụ Thiên Hà — thiên hà xoắn ốc, tinh vân trôi --- */
+      /* --- Mẫu 33: Đáy Đại Dương — bong bóng nổi, sinh vật phát quang --- */
+      .demo-33{ --d-bg:#e4f2f5; --d-card:#f6fcfd; --d-ink:#0d3242; --d-ink2:#4d7484; --d-acc:#0b6e8c; --d-acc-ink:#ffffff; --d-soft:#c8e6ee; --d-acc2:#d95f43; --d-soft2:#f9ddd3; --d-shd:rgba(11,110,140,.32); --d-shl:rgba(255,255,255,.94); --d-r:24px; }
+      html[data-theme="dark"] .demo-33{ --d-bg:#02141f; --d-card:#062636; --d-ink:#e6f6fb; --d-ink2:#93bccb; --d-acc:#4fd8e8; --d-acc-ink:#04222e; --d-soft:#0a3648; --d-acc2:#ffb26b; --d-soft2:#47331c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-abyss{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#07304a; background-image:linear-gradient(105deg, transparent 26%, rgba(160,230,250,.28) 44%, transparent 58%, rgba(160,230,250,.18) 72%, transparent 88%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cg fill='none' stroke='%237fd4e8' stroke-width='1'%3E%3Ccircle cx='12' cy='6' r='2.6'/%3E%3Ccircle cx='30' cy='12' r='1.8'/%3E%3Ccircle cx='48' cy='4' r='2.2'/%3E%3Ccircle cx='66' cy='13' r='2.8'/%3E%3Ccircle cx='82' cy='8' r='1.6'/%3E%3Ccircle cx='12' cy='21' r='2.6'/%3E%3Ccircle cx='30' cy='27' r='1.8'/%3E%3Ccircle cx='48' cy='19' r='2.2'/%3E%3Ccircle cx='66' cy='28' r='2.8'/%3E%3Ccircle cx='82' cy='23' r='1.6'/%3E%3C/g%3E%3Cg fill='%23aef3ff'%3E%3Ccircle cx='21' cy='9' r='.8'/%3E%3Ccircle cx='57' cy='10' r='.8'/%3E%3Ccircle cx='75' cy='3' r='.7'/%3E%3Ccircle cx='21' cy='24' r='.8'/%3E%3Ccircle cx='57' cy='25' r='.8'/%3E%3Ccircle cx='75' cy='18' r='.7'/%3E%3C/g%3E%3C/svg%3E"); background-size:100% 100%, 90px 30px; background-repeat:no-repeat, repeat-x; background-position:center, 0 -6px; }
+      /* --- Mẫu 34: Thành Phố Neon — biển hiệu neon, đường ướt sau mưa --- */
+      /* --- Mẫu 35: Cánh Đồng Hướng Dương — hoa vàng lay gió, ong bay --- */
+      /* --- Mẫu 36: Thác Nước Rừng Xanh — thác đổ trắng xoá, hơi nước --- */
+      /* --- Mẫu 37: Sao Băng Đêm Hè — mưa sao băng vạch ngang trời --- */
+      .demo-37{ --d-bg:#e8edfb; --d-card:#f8faff; --d-ink:#1c2447; --d-ink2:#5a6391; --d-acc:#3a4fc4; --d-acc-ink:#ffffff; --d-soft:#d3dbfa; --d-acc2:#c2620a; --d-soft2:#f7e3c8; --d-shd:rgba(58,79,196,.32); --d-shl:rgba(255,255,255,.94); --d-r:26px; }
+      html[data-theme="dark"] .demo-37{ --d-bg:#05081a; --d-card:#0b1029; --d-ink:#eaeeff; --d-ink2:#a3abd4; --d-acc:#ffd166; --d-acc-ink:#33270a; --d-soft:#18204a; --d-acc2:#8fd0ff; --d-soft2:#24365c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-meteors{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#070d26; background-image:radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.8px), radial-gradient(circle, rgba(255,209,102,.85) 1.1px, transparent 1.9px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.75' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M8 2.5L54 10.5' stroke-width='2.2'/%3E%3Cpath d='M92 1L126 6.5' stroke-width='1.6'/%3E%3Cpath d='M152 8.5L188 13' stroke-width='1.8'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='54' cy='10.5' r='1.7'/%3E%3Ccircle cx='126' cy='6.5' r='1.3'/%3E%3Ccircle cx='188' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E"); background-size:43px 100%, 67px 100%, 200px 100%; background-repeat:repeat-x, repeat-x, no-repeat; background-position:6px 3px, 30px 10px, center; }
+      /* Thẻ xem trước đợt 6 + đợt 7 ở chế độ Tự động khi hệ thống đang tối */
       @media (prefers-color-scheme: dark){
         html[data-theme="auto"] .demo-24{ --d-bg:#0e2417; --d-card:#16301f; --d-ink:#eef6ec; --d-ink2:#a9c4ac; --d-acc:#ffe9a8; --d-acc-ink:#33270a; --d-soft:#1e4028; --d-acc2:#8fd694; --d-soft2:#1d4530; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
         html[data-theme="auto"] .demo-25{ --d-bg:#061a12; --d-card:#0b2a1c; --d-ink:#e2f6ec; --d-ink2:#93bcab; --d-acc:#3fd68f; --d-acc-ink:#06231a; --d-soft:#123a28; --d-acc2:#ffb26b; --d-soft2:#47331c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
         html[data-theme="auto"] .demo-26{ --d-bg:#14161f; --d-card:#1e212e; --d-ink:#f0eee6; --d-ink2:#a8a89e; --d-acc:#ff8a70; --d-acc-ink:#331208; --d-soft:#2c2a33; --d-acc2:#8fb7ff; --d-soft2:#27355c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
         html[data-theme="auto"] .demo-27{ --d-bg:#050d16; --d-card:#0a1a26; --d-ink:#e6f6f2; --d-ink2:#93b8bc; --d-acc:#4fe3b0; --d-acc-ink:#06231a; --d-soft:#0f3040; --d-acc2:#b79aff; --d-soft2:#2c2149; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
         html[data-theme="auto"] .demo-28{ --d-bg:#120e24; --d-card:#1d1738; --d-ink:#f0ebfc; --d-ink2:#ada3d4; --d-acc:#c99aff; --d-acc-ink:#241038; --d-soft:#2e2454; --d-acc2:#ff8fb3; --d-soft2:#4a2438; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
-        html[data-theme="auto"] .demo-29{ --d-bg:#1d0f24; --d-card:#2b1738; --d-ink:#f9ecf7; --d-ink2:#c4a3c9; --d-acc:#ff9ed8; --d-acc-ink:#38102c; --d-soft:#42204f; --d-acc2:#8fd0ff; --d-soft2:#274058; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
-        html[data-theme="auto"] .demo-30{ --d-bg:#17100a; --d-card:#241a10; --d-ink:#f4ead6; --d-ink2:#c2ab84; --d-acc:#e8b06a; --d-acc-ink:#2e1c05; --d-soft:#3a2a16; --d-acc2:#d98a6a; --d-soft2:#472a1c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-33{ --d-bg:#02141f; --d-card:#062636; --d-ink:#e6f6fb; --d-ink2:#93bccb; --d-acc:#4fd8e8; --d-acc-ink:#04222e; --d-soft:#0a3648; --d-acc2:#ffb26b; --d-soft2:#47331c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-37{ --d-bg:#05081a; --d-card:#0b1029; --d-ink:#eaeeff; --d-ink2:#a3abd4; --d-acc:#ffd166; --d-acc-ink:#33270a; --d-soft:#18204a; --d-acc2:#8fd0ff; --d-soft2:#24365c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
       }
 
-      /* Bảng màu TOÀN APP cho 7 chủ đề đợt 6 (Sáng / Tối / Tự động-tối) */
+      /* Bảng màu TOÀN APP cho các chủ đề đợt 6 + đợt 7 (Sáng / Tối / Tự động-tối) */
       html[data-palette="bang-phan"]{
         --bg:#e9f0e6; --paper:#e9f0e6; --ink:#1e3a2a; --ink-2:#55705f; --ink-3:#55705f;
         --card:#f7faf3; --card-solid:#f7faf3;
@@ -3283,53 +3406,53 @@
         --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
         --radius:24px;
       }
-      html[data-palette="van-hoa"]{
-        --bg:#f7ecf3; --paper:#f7ecf3; --ink:#40203a; --ink-2:#856079; --ink-3:#856079;
-        --card:#fff9fc; --card-solid:#fff9fc;
-        --line:color-mix(in srgb, #40203a 14%, #f7ecf3); --line-2:color-mix(in srgb, #40203a 28%, #f7ecf3);
-        --accent:#b03a8c; --accent-2:color-mix(in srgb, #b03a8c 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#b03a8c;
-        --accent-soft:#f5d5ea; --accent-soft-2:color-mix(in srgb, #b03a8c 30%, #f7ecf3);
-        --neu-out:8px 8px 18px rgba(176,58,140,.35), -8px -8px 18px rgba(255,255,255,.94);
-        --neu-out-sm:5px 5px 11px rgba(176,58,140,.35), -5px -5px 11px rgba(255,255,255,.94);
-        --neu-in:inset 4px 4px 9px rgba(176,58,140,.35), inset -4px -4px 9px rgba(255,255,255,.94);
-        --neu-in-sm:inset 3px 3px 6px rgba(176,58,140,.35), inset -3px -3px 6px rgba(255,255,255,.94);
+      html[data-palette="day-dai-duong"]{
+        --bg:#e4f2f5; --paper:#e4f2f5; --ink:#0d3242; --ink-2:#4d7484; --ink-3:#4d7484;
+        --card:#f6fcfd; --card-solid:#f6fcfd;
+        --line:color-mix(in srgb, #0d3242 14%, #e4f2f5); --line-2:color-mix(in srgb, #0d3242 28%, #e4f2f5);
+        --accent:#0b6e8c; --accent-2:color-mix(in srgb, #0b6e8c 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#0b6e8c;
+        --accent-soft:#c8e6ee; --accent-soft-2:color-mix(in srgb, #0b6e8c 30%, #e4f2f5);
+        --neu-out:8px 8px 18px rgba(11,110,140,.32), -8px -8px 18px rgba(255,255,255,.94);
+        --neu-out-sm:5px 5px 11px rgba(11,110,140,.32), -5px -5px 11px rgba(255,255,255,.94);
+        --neu-in:inset 4px 4px 9px rgba(11,110,140,.32), inset -4px -4px 9px rgba(255,255,255,.94);
+        --neu-in-sm:inset 3px 3px 6px rgba(11,110,140,.32), inset -3px -3px 6px rgba(255,255,255,.94);
         --radius:24px;
       }
-      html[data-palette="van-hoa"][data-theme="dark"]{
-        --bg:#1d0f24; --paper:#1d0f24; --ink:#f9ecf7; --ink-2:#c4a3c9; --ink-3:#c4a3c9;
-        --card:#2b1738; --card-solid:#2b1738;
-        --line:color-mix(in srgb, #f9ecf7 15%, #1d0f24); --line-2:color-mix(in srgb, #f9ecf7 30%, #1d0f24);
-        --accent:#ff9ed8; --accent-2:color-mix(in srgb, #ff9ed8 72%, #ffffff); --accent-ink:#38102c; --btn-bg:#b03a8c;
-        --accent-soft:#42204f; --accent-soft-2:color-mix(in srgb, #ff9ed8 30%, #1d0f24);
+      html[data-palette="day-dai-duong"][data-theme="dark"]{
+        --bg:#02141f; --paper:#02141f; --ink:#e6f6fb; --ink-2:#93bccb; --ink-3:#93bccb;
+        --card:#062636; --card-solid:#062636;
+        --line:color-mix(in srgb, #e6f6fb 15%, #02141f); --line-2:color-mix(in srgb, #e6f6fb 30%, #02141f);
+        --accent:#4fd8e8; --accent-2:color-mix(in srgb, #4fd8e8 72%, #ffffff); --accent-ink:#04222e; --btn-bg:#0b6e8c;
+        --accent-soft:#0a3648; --accent-soft-2:color-mix(in srgb, #4fd8e8 30%, #02141f);
         --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
         --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
         --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
         --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
         --radius:24px;
       }
-      html[data-palette="thu-vien"]{
-        --bg:#f3ead9; --paper:#f3ead9; --ink:#3a2a16; --ink-2:#7d6a4c; --ink-3:#7d6a4c;
-        --card:#fdf8ec; --card-solid:#fdf8ec;
-        --line:color-mix(in srgb, #3a2a16 14%, #f3ead9); --line-2:color-mix(in srgb, #3a2a16 28%, #f3ead9);
-        --accent:#8a5a2b; --accent-2:color-mix(in srgb, #8a5a2b 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#8a5a2b;
-        --accent-soft:#ecdcbc; --accent-soft-2:color-mix(in srgb, #8a5a2b 30%, #f3ead9);
-        --neu-out:8px 8px 18px rgba(160,120,60,.38), -8px -8px 18px rgba(255,250,238,.92);
-        --neu-out-sm:5px 5px 11px rgba(160,120,60,.38), -5px -5px 11px rgba(255,250,238,.92);
-        --neu-in:inset 4px 4px 9px rgba(160,120,60,.38), inset -4px -4px 9px rgba(255,250,238,.92);
-        --neu-in-sm:inset 3px 3px 6px rgba(160,120,60,.38), inset -3px -3px 6px rgba(255,250,238,.92);
-        --radius:22px;
+      html[data-palette="sao-bang"]{
+        --bg:#e8edfb; --paper:#e8edfb; --ink:#1c2447; --ink-2:#5a6391; --ink-3:#5a6391;
+        --card:#f8faff; --card-solid:#f8faff;
+        --line:color-mix(in srgb, #1c2447 14%, #e8edfb); --line-2:color-mix(in srgb, #1c2447 28%, #e8edfb);
+        --accent:#3a4fc4; --accent-2:color-mix(in srgb, #3a4fc4 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#3a4fc4;
+        --accent-soft:#d3dbfa; --accent-soft-2:color-mix(in srgb, #3a4fc4 30%, #e8edfb);
+        --neu-out:8px 8px 18px rgba(58,79,196,.32), -8px -8px 18px rgba(255,255,255,.94);
+        --neu-out-sm:5px 5px 11px rgba(58,79,196,.32), -5px -5px 11px rgba(255,255,255,.94);
+        --neu-in:inset 4px 4px 9px rgba(58,79,196,.32), inset -4px -4px 9px rgba(255,255,255,.94);
+        --neu-in-sm:inset 3px 3px 6px rgba(58,79,196,.32), inset -3px -3px 6px rgba(255,255,255,.94);
+        --radius:26px;
       }
-      html[data-palette="thu-vien"][data-theme="dark"]{
-        --bg:#17100a; --paper:#17100a; --ink:#f4ead6; --ink-2:#c2ab84; --ink-3:#c2ab84;
-        --card:#241a10; --card-solid:#241a10;
-        --line:color-mix(in srgb, #f4ead6 15%, #17100a); --line-2:color-mix(in srgb, #f4ead6 30%, #17100a);
-        --accent:#e8b06a; --accent-2:color-mix(in srgb, #e8b06a 72%, #ffffff); --accent-ink:#2e1c05; --btn-bg:#8a5a2b;
-        --accent-soft:#3a2a16; --accent-soft-2:color-mix(in srgb, #e8b06a 30%, #17100a);
+      html[data-palette="sao-bang"][data-theme="dark"]{
+        --bg:#05081a; --paper:#05081a; --ink:#eaeeff; --ink-2:#a3abd4; --ink-3:#a3abd4;
+        --card:#0b1029; --card-solid:#0b1029;
+        --line:color-mix(in srgb, #eaeeff 15%, #05081a); --line-2:color-mix(in srgb, #eaeeff 30%, #05081a);
+        --accent:#ffd166; --accent-2:color-mix(in srgb, #ffd166 72%, #ffffff); --accent-ink:#33270a; --btn-bg:#3a4fc4;
+        --accent-soft:#18204a; --accent-soft-2:color-mix(in srgb, #ffd166 30%, #05081a);
         --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
         --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
         --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
         --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
-        --radius:22px;
+        --radius:26px;
       }
       @media (prefers-color-scheme: dark){
         html[data-palette="bang-phan"][data-theme="auto"]{
@@ -3392,40 +3515,41 @@
           --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
           --radius:24px;
         }
-        html[data-palette="van-hoa"][data-theme="auto"]{
-          --bg:#1d0f24; --paper:#1d0f24; --ink:#f9ecf7; --ink-2:#c4a3c9; --ink-3:#c4a3c9;
-          --card:#2b1738; --card-solid:#2b1738;
-          --line:color-mix(in srgb, #f9ecf7 15%, #1d0f24); --line-2:color-mix(in srgb, #f9ecf7 30%, #1d0f24);
-          --accent:#ff9ed8; --accent-2:color-mix(in srgb, #ff9ed8 72%, #ffffff); --accent-ink:#38102c; --btn-bg:#b03a8c;
-          --accent-soft:#42204f; --accent-soft-2:color-mix(in srgb, #ff9ed8 30%, #1d0f24);
+        html[data-palette="day-dai-duong"][data-theme="auto"]{
+          --bg:#02141f; --paper:#02141f; --ink:#e6f6fb; --ink-2:#93bccb; --ink-3:#93bccb;
+          --card:#062636; --card-solid:#062636;
+          --line:color-mix(in srgb, #e6f6fb 15%, #02141f); --line-2:color-mix(in srgb, #e6f6fb 30%, #02141f);
+          --accent:#4fd8e8; --accent-2:color-mix(in srgb, #4fd8e8 72%, #ffffff); --accent-ink:#04222e; --btn-bg:#0b6e8c;
+          --accent-soft:#0a3648; --accent-soft-2:color-mix(in srgb, #4fd8e8 30%, #02141f);
           --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
           --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
           --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
           --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
           --radius:24px;
         }
-        html[data-palette="thu-vien"][data-theme="auto"]{
-          --bg:#17100a; --paper:#17100a; --ink:#f4ead6; --ink-2:#c2ab84; --ink-3:#c2ab84;
-          --card:#241a10; --card-solid:#241a10;
-          --line:color-mix(in srgb, #f4ead6 15%, #17100a); --line-2:color-mix(in srgb, #f4ead6 30%, #17100a);
-          --accent:#e8b06a; --accent-2:color-mix(in srgb, #e8b06a 72%, #ffffff); --accent-ink:#2e1c05; --btn-bg:#8a5a2b;
-          --accent-soft:#3a2a16; --accent-soft-2:color-mix(in srgb, #e8b06a 30%, #17100a);
+        html[data-palette="sao-bang"][data-theme="auto"]{
+          --bg:#05081a; --paper:#05081a; --ink:#eaeeff; --ink-2:#a3abd4; --ink-3:#a3abd4;
+          --card:#0b1029; --card-solid:#0b1029;
+          --line:color-mix(in srgb, #eaeeff 15%, #05081a); --line-2:color-mix(in srgb, #eaeeff 30%, #05081a);
+          --accent:#ffd166; --accent-2:color-mix(in srgb, #ffd166 72%, #ffffff); --accent-ink:#33270a; --btn-bg:#3a4fc4;
+          --accent-soft:#18204a; --accent-soft-2:color-mix(in srgb, #ffd166 30%, #05081a);
           --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
           --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
           --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
           --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
-          --radius:22px;
+          --radius:26px;
         }
       }
 
-      /* --- HIỆU ỨNG ĐỢT 6 (v1.15): mỗi chủ đề một chuyển động riêng ---
+      /* --- HIỆU ỨNG ĐỢT 6 (v1.15) + ĐỢT 7 (v1.16): mỗi chủ đề một
+         chuyển động riêng ---
          Bảng Phấn: bụi phấn bay lơ lửng + nét phấn nguệch ngoạc.
          Mạch Điện: xung sáng chạy dọc đường mạch như tín hiệu điện.
          Origami: máy bay giấy lướt ngang, nhấp nhô, để lại vệt gấp.
          Cực Quang: dải sáng xanh – tím uốn lượn và đổi sắc chậm.
          Sóng Âm: cột sóng nhạc co giãn theo nhịp như đang phát nhạc.
-         Vạn Hoa: hoạ tiết kính màu trôi chậm và đổi sắc theo vòng hue.
-         Thư Viện: gáy sách đứng yên, hạt bụi vàng bay lơ lửng trong nắng.
+         Đáy Đại Dương: bong bóng nối nhau nổi lên, sinh vật phát quang.
+         Sao Băng: cơn mưa sao băng quét ngang trời rồi nghỉ, sao nhấp nháy.
          Mọi chuyển động chỉ chạy khi hệ thống KHÔNG chọn giảm chuyển
          động (khối @media no-preference ở cuối mục này). */
       html[data-palette="bang-phan"]{
@@ -3451,24 +3575,26 @@
         --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 15' preserveAspectRatio='none'%3E%3Cg%3E%3Crect x='2' y='8' width='5' height='6' rx='2' fill='%237c3fc4'/%3E%3Crect x='11' y='4' width='5' height='10' rx='2' fill='%23e2547e'/%3E%3Crect x='20' y='9' width='5' height='5' rx='2' fill='%237c3fc4'/%3E%3Crect x='29' y='2' width='5' height='12' rx='2' fill='%232f7fc4'/%3E%3Crect x='38' y='6' width='5' height='8' rx='2' fill='%23e2547e'/%3E%3Crect x='47' y='10' width='5' height='4' rx='2' fill='%237c3fc4'/%3E%3Crect x='56' y='3' width='5' height='11' rx='2' fill='%233f9e57'/%3E%3Crect x='65' y='7' width='5' height='7' rx='2' fill='%23e2547e'/%3E%3Crect x='74' y='5' width='5' height='9' rx='2' fill='%237c3fc4'/%3E%3Crect x='83' y='9' width='5' height='5' rx='2' fill='%23f2b134'/%3E%3C/g%3E%3C/svg%3E");
         --fx-size:92px 100%; --fx-repeat:repeat-x; --fx-pos:0 center; --fx-h:16px;
       }
-      html[data-palette="van-hoa"]{
-        --fx-img:repeating-conic-gradient(from 0deg at 50% 50%, rgba(226,84,126,.5) 0deg 30deg, rgba(242,177,52,.5) 30deg 60deg, rgba(63,158,87,.5) 60deg 90deg, rgba(47,127,196,.5) 90deg 120deg, rgba(124,63,196,.5) 120deg 150deg, rgba(226,84,126,.5) 150deg 180deg, rgba(242,177,52,.5) 180deg 210deg, rgba(63,158,87,.5) 210deg 240deg, rgba(47,127,196,.5) 240deg 270deg, rgba(124,63,196,.5) 270deg 300deg, rgba(226,84,126,.5) 300deg 330deg, rgba(242,177,52,.5) 330deg 360deg);
-        --fx-size:44px 44px; --fx-repeat:repeat-x; --fx-pos:0 center; --fx-h:16px;
+      html[data-palette="day-dai-duong"]{
+        --fx-img:linear-gradient(105deg, transparent 26%, rgba(11,110,140,.16) 44%, transparent 58%, rgba(11,110,140,.11) 72%, transparent 88%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cg fill='none' stroke='%230b6e8c' stroke-opacity='.55' stroke-width='1'%3E%3Ccircle cx='12' cy='6' r='2.6'/%3E%3Ccircle cx='30' cy='12' r='1.8'/%3E%3Ccircle cx='48' cy='4' r='2.2'/%3E%3Ccircle cx='66' cy='13' r='2.8'/%3E%3Ccircle cx='82' cy='8' r='1.6'/%3E%3Ccircle cx='12' cy='21' r='2.6'/%3E%3Ccircle cx='30' cy='27' r='1.8'/%3E%3Ccircle cx='48' cy='19' r='2.2'/%3E%3Ccircle cx='66' cy='28' r='2.8'/%3E%3Ccircle cx='82' cy='23' r='1.6'/%3E%3C/g%3E%3Cg fill='%230b6e8c' fill-opacity='.6'%3E%3Ccircle cx='21' cy='9' r='.8'/%3E%3Ccircle cx='57' cy='10' r='.8'/%3E%3Ccircle cx='75' cy='3' r='.7'/%3E%3Ccircle cx='21' cy='24' r='.8'/%3E%3Ccircle cx='57' cy='25' r='.8'/%3E%3Ccircle cx='75' cy='18' r='.7'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(11,110,140,.55) 1px, transparent 1.8px);
+        --fx-size:100% 100%, 90px 30px, 53px 100%; --fx-repeat:no-repeat, repeat-x, repeat-x; --fx-pos:0 center, 0 0, 10px 4px; --fx-h:16px;
       }
-      html[data-palette="thu-vien"]{
-        --fx-img:radial-gradient(circle, rgba(160,110,30,.75) 1.2px, rgba(160,110,30,.28) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(190,140,50,.6) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(140,59,46,.55) 0 7px, rgba(201,138,27,.55) 7px 12px, rgba(46,107,69,.55) 12px 19px, rgba(47,93,138,.55) 19px 25px, rgba(124,63,196,.5) 25px 30px, rgba(176,58,140,.5) 30px 36px, rgba(14,122,109,.55) 36px 42px);
-        --fx-size:83px 100%, 57px 100%, 84px 100%; --fx-repeat:repeat-x; --fx-pos:12px 3px, 38px 9px, 0 center; --fx-h:16px;
+      html[data-palette="day-dai-duong"][data-theme="dark"]{ --fx-img:linear-gradient(105deg, transparent 26%, rgba(160,230,250,.22) 44%, transparent 58%, rgba(160,230,250,.15) 72%, transparent 88%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cg fill='none' stroke='%237fd4e8' stroke-width='1'%3E%3Ccircle cx='12' cy='6' r='2.6'/%3E%3Ccircle cx='30' cy='12' r='1.8'/%3E%3Ccircle cx='48' cy='4' r='2.2'/%3E%3Ccircle cx='66' cy='13' r='2.8'/%3E%3Ccircle cx='82' cy='8' r='1.6'/%3E%3Ccircle cx='12' cy='21' r='2.6'/%3E%3Ccircle cx='30' cy='27' r='1.8'/%3E%3Ccircle cx='48' cy='19' r='2.2'/%3E%3Ccircle cx='66' cy='28' r='2.8'/%3E%3Ccircle cx='82' cy='23' r='1.6'/%3E%3C/g%3E%3Cg fill='%23aef3ff'%3E%3Ccircle cx='21' cy='9' r='.8'/%3E%3Ccircle cx='57' cy='10' r='.8'/%3E%3Ccircle cx='75' cy='3' r='.7'/%3E%3Ccircle cx='21' cy='24' r='.8'/%3E%3Ccircle cx='57' cy='25' r='.8'/%3E%3Ccircle cx='75' cy='18' r='.7'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(174,243,255,.8) 1px, transparent 1.8px); }
+      html[data-palette="sao-bang"]{
+        --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a4fc4' stop-opacity='0'/%3E%3Cstop offset='.75' stop-color='%233a4fc4' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%233a4fc4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M8 2.5L54 10.5' stroke-width='2.2'/%3E%3Cpath d='M92 1L126 6.5' stroke-width='1.6'/%3E%3Cpath d='M152 8.5L188 13' stroke-width='1.8'/%3E%3C/g%3E%3Cg fill='%233a4fc4'%3E%3Ccircle cx='54' cy='10.5' r='1.7'/%3E%3Ccircle cx='126' cy='6.5' r='1.3'/%3E%3Ccircle cx='188' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(58,79,196,.65) 1px, transparent 1.8px), radial-gradient(circle, rgba(217,147,13,.7) 1.1px, transparent 1.9px);
+        --fx-size:200px 100%, 43px 100%, 67px 100%; --fx-repeat:no-repeat, repeat-x, repeat-x; --fx-pos:-210px center, 6px 3px, 30px 10px; --fx-h:16px;
       }
-      html[data-palette="thu-vien"][data-theme="dark"]{ --fx-img:radial-gradient(circle, rgba(255,205,110,.9) 1.2px, rgba(255,180,80,.32) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(255,220,150,.7) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(190,90,70,.6) 0 7px, rgba(230,170,60,.6) 7px 12px, rgba(90,170,110,.6) 12px 19px, rgba(90,140,200,.6) 19px 25px, rgba(160,110,230,.55) 25px 30px, rgba(230,110,180,.55) 30px 36px, rgba(60,200,180,.6) 36px 42px); }
-      /* Hiệu ứng viền đợt 6 ở chế độ Tự động khi hệ thống đang tối */
+      html[data-palette="sao-bang"][data-theme="dark"]{ --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.75' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M8 2.5L54 10.5' stroke-width='2.2'/%3E%3Cpath d='M92 1L126 6.5' stroke-width='1.6'/%3E%3Cpath d='M152 8.5L188 13' stroke-width='1.8'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='54' cy='10.5' r='1.7'/%3E%3Ccircle cx='126' cy='6.5' r='1.3'/%3E%3Ccircle cx='188' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.8px), radial-gradient(circle, rgba(255,209,102,.85) 1.1px, transparent 1.9px); }
+      /* Hiệu ứng viền đợt 6 + đợt 7 ở chế độ Tự động khi hệ thống đang tối */
       @media (prefers-color-scheme: dark){
         html[data-palette="bang-phan"][data-theme="auto"]{ --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M2 10c8-5 14 3 22-2s14 3 22-2 14 3 22-2 14 3 22-2 12 2 20-1' stroke='%23ffffff' stroke-opacity='.85' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.9) 1.1px, transparent 1.9px), radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.7px); }
         html[data-palette="mach-dien"][data-theme="auto"]{ --fx-img:linear-gradient(90deg, transparent 30%, rgba(63,214,143,.95) 50%, transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cg fill='none' stroke='%233fd68f' stroke-opacity='.75' stroke-width='1.5'%3E%3Cpath d='M0 4h34l8 7h30'/%3E%3Cpath d='M56 15V8h24l8-4h32'/%3E%3Cpath d='M14 15V9h20'/%3E%3C/g%3E%3Cg fill='%233fd68f'%3E%3Ccircle cx='72' cy='11' r='2.2'/%3E%3Ccircle cx='80' cy='8' r='2.2'/%3E%3Ccircle cx='34' cy='9' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='42' cy='11' r='1.6'/%3E%3Ccircle cx='88' cy='4' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
         html[data-palette="cuc-quang"][data-theme="auto"]{ --fx-img:linear-gradient(100deg, transparent 4%, rgba(79,227,176,.55) 30%, rgba(110,110,255,.45) 58%, rgba(200,110,255,.35) 78%, transparent 96%), linear-gradient(80deg, transparent 20%, rgba(79,227,176,.3) 50%, rgba(110,110,255,.24) 75%, transparent 95%); }
-        html[data-palette="thu-vien"][data-theme="auto"]{ --fx-img:radial-gradient(circle, rgba(255,205,110,.9) 1.2px, rgba(255,180,80,.32) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(255,220,150,.7) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(190,90,70,.6) 0 7px, rgba(230,170,60,.6) 7px 12px, rgba(90,170,110,.6) 12px 19px, rgba(90,140,200,.6) 19px 25px, rgba(160,110,230,.55) 25px 30px, rgba(230,110,180,.55) 30px 36px, rgba(60,200,180,.6) 36px 42px); }
+        html[data-palette="day-dai-duong"][data-theme="auto"]{ --fx-img:linear-gradient(105deg, transparent 26%, rgba(160,230,250,.22) 44%, transparent 58%, rgba(160,230,250,.15) 72%, transparent 88%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 30'%3E%3Cg fill='none' stroke='%237fd4e8' stroke-width='1'%3E%3Ccircle cx='12' cy='6' r='2.6'/%3E%3Ccircle cx='30' cy='12' r='1.8'/%3E%3Ccircle cx='48' cy='4' r='2.2'/%3E%3Ccircle cx='66' cy='13' r='2.8'/%3E%3Ccircle cx='82' cy='8' r='1.6'/%3E%3Ccircle cx='12' cy='21' r='2.6'/%3E%3Ccircle cx='30' cy='27' r='1.8'/%3E%3Ccircle cx='48' cy='19' r='2.2'/%3E%3Ccircle cx='66' cy='28' r='2.8'/%3E%3Ccircle cx='82' cy='23' r='1.6'/%3E%3C/g%3E%3Cg fill='%23aef3ff'%3E%3Ccircle cx='21' cy='9' r='.8'/%3E%3Ccircle cx='57' cy='10' r='.8'/%3E%3Ccircle cx='75' cy='3' r='.7'/%3E%3Ccircle cx='21' cy='24' r='.8'/%3E%3Ccircle cx='57' cy='25' r='.8'/%3E%3Ccircle cx='75' cy='18' r='.7'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(174,243,255,.8) 1px, transparent 1.8px); }
+        html[data-palette="sao-bang"][data-theme="auto"]{ --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 15'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.75' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M8 2.5L54 10.5' stroke-width='2.2'/%3E%3Cpath d='M92 1L126 6.5' stroke-width='1.6'/%3E%3Cpath d='M152 8.5L188 13' stroke-width='1.8'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='54' cy='10.5' r='1.7'/%3E%3Ccircle cx='126' cy='6.5' r='1.3'/%3E%3Ccircle cx='188' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.8px), radial-gradient(circle, rgba(255,209,102,.85) 1.1px, transparent 1.9px); }
       }
-      /* Chuyển động riêng cho 7 chủ đề đợt 6 — chỉ chạy khi hệ thống
-         không chọn giảm chuyển động; nhẹ và chậm, không che chữ. */
+      /* Chuyển động riêng cho các chủ đề đợt 6 + đợt 7 — chỉ chạy khi
+         hệ thống không chọn giảm chuyển động; nhẹ và chậm, không che chữ. */
       @media (prefers-reduced-motion: no-preference){
         html[data-palette="bang-phan"] .sheet::before, html[data-palette="bang-phan"] .dd-menu::before{
           animation:fxChalkDrift 11s ease-in-out infinite alternate;
@@ -3485,11 +3611,11 @@
         html[data-palette="song-am"] .sheet::before, html[data-palette="song-am"] .dd-menu::before{
           animation:fxEqBounce 1.15s ease-in-out infinite;
         }
-        html[data-palette="van-hoa"] .sheet::before, html[data-palette="van-hoa"] .dd-menu::before{
-          animation:fxKaleidoDrift 26s linear infinite, fxKaleidoHue 20s linear infinite;
+        html[data-palette="day-dai-duong"] .sheet::before, html[data-palette="day-dai-duong"] .dd-menu::before{
+          animation:fxBubbleRise 8s linear infinite, fxTwinkle 3.8s ease-in-out infinite alternate;
         }
-        html[data-palette="thu-vien"] .sheet::before, html[data-palette="thu-vien"] .dd-menu::before{
-          animation:fxDustFloat 13s ease-in-out infinite alternate;
+        html[data-palette="sao-bang"] .sheet::before, html[data-palette="sao-bang"] .dd-menu::before{
+          animation:fxMeteorSweep 9s linear infinite, fxTwinkle 3.4s ease-in-out infinite alternate;
         }
       }
       /* Bụi phấn: hai lớp chấm phấn trôi lững lờ qua lại, nét phấn đứng yên. */
@@ -3533,22 +3659,32 @@
         68%{ background-size:92px 96%; }
         84%{ background-size:92px 68%; }
       }
-      /* Vạn hoa: hoạ tiết trôi chậm hết một ô kính rồi lặp liền, sắc
-         màu quay đủ vòng hue rất chậm — xoay mà không chóng mặt. */
-      @keyframes fxKaleidoDrift{
-        from{ background-position:0 center; }
-        to{ background-position:44px center; }
+      /* Pháo hoa: chùm pháo nở bung — dải pháo phình to rồi thu lại
+         theo nhịp, tàn lửa (lớp chấm trước) rơi dần xuống và vòng lại. */
+      /* Thiên hà: hai đám tinh vân trôi ngược chiều nhau rất chậm,
+         lõi thiên hà "thở" sáng lên rồi dịu xuống — sâu thẳm, tĩnh lặng. */
+      /* Đáy đại dương: lớp bong bóng (ô gạch 90×30, hoa văn lặp đúng
+         nửa ô theo chiều dọc) trượt lên đúng 15px rồi lặp liền mạch —
+         bong bóng nối nhau nổi lên không ngừng; tia nắng đứng yên. */
+      @keyframes fxBubbleRise{
+        from{ background-position:0 center, 0 0, 10px 4px; }
+        to{ background-position:0 center, 0 -15px, 10px 4px; }
       }
-      @keyframes fxKaleidoHue{
-        from{ filter:hue-rotate(0deg); }
-        to{ filter:hue-rotate(360deg); }
-      }
-      /* Thư viện: hạt bụi vàng trôi lơ lửng lên xuống rất chậm trên
-         hàng gáy sách đứng yên — như bụi trong vệt nắng chiều. */
-      @keyframes fxDustFloat{
-        0%{ background-position:12px 3px, 38px 9px, 0 center; }
-        50%{ background-position:22px 10px, 30px 2px, 0 center; }
-        100%{ background-position:6px 6px, 46px 8px, 0 center; }
+      /* Phố neon: biển hiệu chớp tắt bất chợt vài nhịp ngắn như đèn
+         neon thật ngoài phố, phần lớn thời gian sáng đều. */
+      /* Hướng dương: cả dải hoa + phấn hoa lay qua lại chậm rãi như
+         có làn gió thổi qua cánh đồng, hoa nghiêng theo cùng nhịp. */
+      /* Thác nước: lớp dòng thác (ô gạch 90×30, hoa văn lặp đúng nửa
+         ô theo chiều dọc) trượt XUỐNG đúng 15px rồi lặp liền mạch —
+         nước đổ xiết không ngừng; sương chân thác đứng yên. */
+      /* Hơi nước chân thác: cả dải hiệu ứng thở nhẹ theo sương bốc lên. */
+      /* Sao băng: chùm 3 vệt sao băng (trong một ô gạch 200px) quét
+         ngang qua dải trời trong ~1/3 chu kỳ rồi nghỉ — trời sao yên
+         tĩnh nhấp nháy (fxTwinkle dùng chung) chờ cơn mưa kế tiếp. */
+      @keyframes fxMeteorSweep{
+        0%{ background-position:-210px center, 6px 3px, 30px 10px; }
+        38%{ background-position:calc(100% + 210px) center, 6px 3px, 30px 10px; }
+        100%{ background-position:calc(100% + 210px) center, 6px 3px, 30px 10px; }
       }
 
       /* --- VIỆC 2: lưới chọn lớp trên màn RỘNG (iPad / máy tính) ---
@@ -4197,7 +4333,7 @@
         <div class="card set-block">
           <h3 data-i18n="infoTitle">Thông tin</h3>
           <p data-i18n-html="infoAuthor">Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />
-          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.15. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
+          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.16. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
           <button class="fold-toggle sub" id="basisToggle" type="button" aria-expanded="false" aria-controls="basisBody">
             <span>Cách sổ này bám thông tư</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -4555,7 +4691,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Xoá toàn bộ lượt ghi nhận, mức tháng và nhận xét của năm học này, giữ nguyên danh sách 21 lớp nạp sẵn để bắt đầu năm mới.",
         btnResetYear:"Xoá dữ liệu năm học này",
         infoTitle:"Thông tin",
-        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.15. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
+        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.16. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
         btnOpenProfile:"Mở hồ sơ của em", close:"Đóng",
         cellMucLbl:"Mức tháng (thầy chốt)", mucRT:"Rất tốt", mucT:"Tốt", mucCG:"Cần cố gắng", mucEmpty:"Để trống (—)",
         cellCmtLbl:"Nhận xét tháng — bấm chọn một câu", cellCmtCustomLbl:"Hoặc viết câu riêng",
@@ -4747,7 +4883,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Delete all records, monthly levels and comments of this school year, keeping the built-in roster of 21 classes to start the new year.",
         btnResetYear:"Delete this school year's data",
         infoTitle:"About",
-        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.15. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
+        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.16. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
         btnOpenProfile:"Open this student's profile", close:"Close",
         cellMucLbl:"Monthly level (your final call)", mucRT:"Excellent", mucT:"Good", mucCG:"Needs effort", mucEmpty:"Leave blank (—)",
         cellCmtLbl:"Monthly comment — tap to pick one", cellCmtCustomLbl:"Or write your own sentence",
@@ -5172,16 +5308,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         desc:"Tím nhạc điện tử: hàng cột sóng âm nhảy lên xuống theo nhịp dọc viền hộp thoại như đang nghe nhạc — sôi động cho những tiết học vui.",
         cls2:"Lớp 3/1", month:"Tháng 2 · Tiết học",
         beforeTop:'<div class="demo-eqbars" aria-hidden="true"></div>' },
-      { id:"van-hoa", cls:"demo-29", name:"Kính Vạn Hoa",
-        desc:"Hoạ tiết vạn hoa đối xứng: mảng kính nhiều màu xoay chậm và đổi sắc nhẹ dọc viền hộp thoại — mê hoặc như ống kính vạn hoa tuổi thơ.",
-        cls2:"Lớp 4/3", month:"Tháng 10 · Tiết học",
-        beforeTop:'<div class="demo-kaleido" aria-hidden="true"></div>' },
-      { id:"thu-vien", cls:"demo-30", name:"Thư Viện Cổ Điển",
-        desc:"Gỗ ấm và kệ sách cũ: gáy sách nhiều màu đứng dọc viền hộp thoại, hạt bụi vàng bay lơ lửng trong nắng chiều — yên tĩnh, thơm mùi sách.",
-        cls2:"Lớp 3/5", month:"Tháng 11 · Tiết học",
-        beforeTop:'<div class="demo-library" aria-hidden="true"></div>' },
+      { id:"day-dai-duong", cls:"demo-33", name:"Đáy Đại Dương",
+        desc:"Dưới đáy biển sâu xanh thẫm: bong bóng nối nhau nổi lên, tia nắng xuyên mặt nước và sinh vật phát quang lấp lánh dọc viền hộp thoại — huyền bí như chuyến lặn ngắm đại dương.",
+        cls2:"Lớp 3/1", month:"Tháng 2 · Tiết học",
+        beforeTop:'<div class="demo-abyss" aria-hidden="true"></div>' },
+      { id:"sao-bang", cls:"demo-37", name:"Sao Băng Đêm Hè",
+        desc:"Đêm hè trong veo: mưa sao băng vạch những vệt sáng dài lướt ngang trời dọc viền hộp thoại, sao nhấp nháy khắp nền trời — kỳ diệu như đêm ngắm sao tháng tám.",
+        cls2:"Lớp 4/6", month:"Tháng 1 · Tiết học",
+        beforeTop:'<div class="demo-meteors" aria-hidden="true"></div>' },
     ];
-    /* Bản tiếng Anh cho tên / mô tả / nhãn xem trước của 23 chủ đề —
+    /* Bản tiếng Anh cho tên / mô tả / nhãn xem trước của các chủ đề —
        hiển thị khi giao diện đang ở English (tên gốc tiếng Việt giữ ở
        trường name/desc như cũ). */
     var THEME_EN = {
@@ -5241,10 +5377,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         desc:"Deep far-north night: ribbons of green-violet aurora ripple slowly and shift colour along the top edge of dialogs, with not a single star — magical as the Norwegian sky." },
       "song-am":{ name:"Soundwave", cls2:"Class 3/1", month:"February · Lesson",
         desc:"Electronic-music violet: a row of sound-wave bars bounces to the beat along the top edge of dialogs as if music were playing — lively for cheerful lessons." },
-      "van-hoa":{ name:"Kaleidoscope", cls2:"Class 4/3", month:"October · Lesson",
-        desc:"Symmetrical kaleidoscope patterns: shards of coloured glass rotate slowly and shift hue gently along the top edge of dialogs — mesmerising as a childhood kaleidoscope." },
-      "thu-vien":{ name:"Old Library", cls2:"Class 3/5", month:"November · Lesson",
-        desc:"Warm wood and old bookshelves: colourful book spines stand along the top edge of dialogs while golden dust motes float in the afternoon sun — quiet, with the scent of books." },
+      "day-dai-duong":{ name:"Ocean Deep", cls2:"Class 3/1", month:"February · Lesson",
+        desc:"Down in the deep blue sea: bubbles stream upward, sunbeams pierce the surface and bioluminescent creatures sparkle along the top edge of dialogs — mysterious as an ocean dive." },
+      "sao-bang":{ name:"Summer Meteor Shower", cls2:"Class 4/6", month:"January · Lesson",
+        desc:"A crystal-clear summer night: meteors streak long trails of light across the sky along the top edge of dialogs while stars twinkle everywhere — magical as an August stargazing night." },
     };
     THEME_DEFS.forEach(function(th){ var e = THEME_EN[th.id]; if (e){ th.nameEn = e.name; th.descEn = e.desc; th.cls2En = e.cls2; th.monthEn = e.month; } });
     var uiTheme = "mac-dinh";
@@ -6551,7 +6687,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        xét cuối kỳ, chủ đề (giaoDien), ngôn ngữ (ngonNgu) và địa chỉ Apps
        Script (diaChiDongBo). */
     function buildBackupData(){
-      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.15", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
+      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.16", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
         roster:state.roster, records:state.records, term:state.term,
         giaoDien:uiTheme, ngonNgu:LANG, nenTrang:pageBg, diaChiDongBo:syncUrl };
     }
