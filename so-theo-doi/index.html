@@ -93,8 +93,7 @@
       /* ---------- Top bar ---------- */
       .topbar{
         position:sticky; top:0; z-index:40;
-        background:color-mix(in srgb, var(--paper) 82%, transparent);
-        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+        background:color-mix(in srgb, var(--paper) 96%, transparent);
         border-bottom:1px solid var(--line);
       }
       .topbar-in{ max-width:1160px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:10px; }
@@ -587,8 +586,7 @@
         --role-c:color-mix(in srgb, var(--ink) 82%, var(--accent));
         display:inline-block; text-align:left; max-width:100%; min-width:0;
         padding:17px 36px 15px; border-radius:999px;
-        background:color-mix(in srgb, var(--card-solid) 84%, transparent);
-        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+        background:color-mix(in srgb, var(--card-solid) 96%, transparent);
         box-shadow:var(--neu-out-sm);
         border:1px solid color-mix(in srgb, var(--card-solid) 55%, #ffffff);
       }
@@ -2473,6 +2471,1103 @@
         50%{ background-position:calc(100% - 26px) center, 19% 1px, 47% 8px; }
         100%{ background-position:calc(100% - 26px) center, 22% 6px, 50% 2px; }
       }
+
+      /* ============================================================
+         v1.15 — 3 THẺ SỔ KHỐI: ĐÚNG MẶT THẺ CHUẨN CỦA CHỦ ĐỀ
+         (chốt theo góp ý cuối của thầy: "trả cho 3 sổ khối về đúng
+         chất tông màu như giao diện ban đầu hộp thoại nhập mã").
+         Bản trắng ngọc trai pha xanh nhạt trước đây lệch tông với
+         nền kem ấm của trang nên đã BỎ HẲN: ba thẻ Khối 3 / 4 / 5
+         nay dùng ĐÚNG mặt thẻ chuẩn của chủ đề đang chọn — y hệt
+         thẻ hộp thoại nhập mã (.lock-card): nền var(--card), chữ
+         var(--ink) / var(--ink-2), bóng đất nặn mềm của chủ đề
+         (mặc định --neu-out-sm, hover --neu-out, nhấn --neu-in-sm)
+         — tức quy tắc .khoi-card gốc ở phía trên, KHÔNG còn
+         gradient riêng theo khối, KHÔNG còn phân biệt đậm nhạt
+         giữa 3 khối, đúng mọi chủ đề, cả Sáng lẫn Tối.
+         ============================================================ */
+
+      /* ============================================================
+         v1.15 — HIỆU ỨNG NÚT BẤM TOÀN APP (mọi chủ đề): nhấn xuống
+         thì nút LÚN + thu nhỏ nhẹ (scale .96, thẻ khối lớn thì .975)
+         rồi NẢY lại bằng đường cong lò xo; nút ĐANG ĐƯỢC CHỌN "thở"
+         nhẹ bằng quầng sáng lan ra; và TIA SÁNG chỉ lướt qua nút
+         ĐANG ĐƯỢC CHỌN / ĐANG BẬT / nút chính (khối TIA SÁNG bên
+         dưới) — ô/nút chưa chọn để tĩnh hoàn toàn, đúng góp ý của
+         thầy sau bản thử lần 2. Toàn bộ chỉ chạy khi hệ thống
+         KHÔNG chọn giảm
+         chuyển động — người dùng tắt chuyển động thì nút vẫn đổi
+         trạng thái (bóng lún / màu chọn như cũ) nhưng không nảy.
+         Thao tác ghi nhận trong tiết không bị chặn: hiệu ứng chỉ là
+         transform/box-shadow, không transition-delay.
+         ============================================================ */
+      @media (prefers-reduced-motion: no-preference){
+        button{ transition:transform .18s cubic-bezier(.34,1.45,.55,1); }
+        button:active{ transform:scale(.96); }
+        .btn:active, .crit-btn:active, .icon-btn:active{ transform:scale(.96); }
+        .khoi-card:active{ transform:scale(.975); }
+        .muc-pick button[aria-pressed="true"], .chip-pick button[aria-pressed="true"],
+        .tabs button[aria-selected="true"], .theme-seg button[aria-pressed="true"]{
+          animation:selBreath 2.8s ease-in-out infinite;
+        }
+        /* TIA SÁNG LƯỚT QUA — CHỈ dành cho nút ĐANG ĐƯỢC CHỌN /
+           ĐANG BẬT / nút chính (sửa theo góp ý của thầy sau bản thử
+           lần 2: "không phải nút nào cũng xẹt tia sáng đâu"): tab
+           đang chọn, chip và mức đang chọn (kể cả chip mức cuối kỳ
+           "Chưa hoàn thành"...), nút chế độ Sáng/Tối đang bật, mục
+           đang chọn trong danh sách xổ xuống, ngày đang chọn trên
+           lịch, nút gập đang mở, nút chính .btn.primary, nút
+           "Khen cả lớp" .btn.good (bổ sung lần 5 — trước đây lọt
+           khỏi danh sách), nút chọn chủ đề / nền trang .theme-use /
+           .pbg-use và nút "Đang dùng" của chủ đề / nền trang. Mọi ô/nút CHƯA TÁC
+           ĐỘNG (tab chưa chọn, chip chưa chọn, thẻ khối, thẻ lớp,
+           ô học sinh, nút thường...) để TĨNH hoàn toàn — không gắn
+           ::after. Nhịp CHẬM 8.6s một lượt: ô đứng yên gần 60% chu
+           kỳ rồi vệt sáng mới lướt qua thong thả. Nút nào chuyển
+           sang được chọn thì tia sáng tự xuất hiện nhờ selector
+           trạng thái; bỏ chọn là tia sáng biến mất ngay. Dải sáng
+           là background của ::after phủ đúng mặt ô (border-radius:
+           inherit) nên không cần overflow:hidden — bóng đổ ngoài
+           của ô không bị cắt. Vài nhóm lệch nhịp nhẹ (delay khác
+           nhau) để tia sáng không chớp đồng loạt khắp màn hình. */
+        .tabs button[aria-selected="true"], .chip-pick button[aria-pressed="true"],
+        .muc-pick button[aria-pressed="true"], .theme-seg button[aria-pressed="true"],
+        .mode-btn[aria-pressed="true"], .dd-opt[aria-selected="true"], .cal-day.sel,
+        .sync-guide-toggle[aria-expanded="true"], .bridge-toggle[aria-expanded="true"],
+        .fold-toggle[aria-expanded="true"], .btn.primary, .btn.good,
+        .theme-use, .pbg-use{
+          position:relative;
+        }
+        .tabs button[aria-selected="true"]::after, .chip-pick button[aria-pressed="true"]::after,
+        .muc-pick button[aria-pressed="true"]::after, .theme-seg button[aria-pressed="true"]::after,
+        .mode-btn[aria-pressed="true"]::after, .dd-opt[aria-selected="true"]::after, .cal-day.sel::after,
+        .sync-guide-toggle[aria-expanded="true"]::after, .bridge-toggle[aria-expanded="true"]::after,
+        .fold-toggle[aria-expanded="true"]::after, .btn.primary::after, .btn.good::after,
+        .theme-use::after, .pbg-use::after{
+          content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+          background:linear-gradient(105deg, transparent 44%, rgba(255,255,255,.32) 50%, transparent 56%);
+          background-size:300% 100%; background-repeat:no-repeat;
+          background-position:125% 0;
+          animation:appShine 8.6s ease-in-out infinite;
+        }
+        .chip-pick button[aria-pressed="true"]::after, .muc-pick button[aria-pressed="true"]::after,
+        .tabs button[aria-selected="true"]::after, .theme-seg button[aria-pressed="true"]::after{ animation-delay:.9s; }
+        .mode-btn[aria-pressed="true"]::after, .dd-opt[aria-selected="true"]::after,
+        .btn.primary::after, .btn.good::after{ animation-delay:1.8s; }
+        .theme-use::after, .pbg-use::after{ animation-delay:2.7s; }
+        /* Nút "KHEN CẢ LỚP" (.btn.good, nền xanh lá ĐẬM, chữ trắng):
+           bổ sung theo góp ý của thầy sau bản thử lần 4 — trước đây
+           nút này LỌT khỏi danh sách tia sáng nên không bao giờ thấy
+           vệt sáng chạy qua. Nay nằm trong danh sách như mọi nút
+           hành động chính có màu, và dải sáng được TĂNG tương phản
+           riêng (trắng .58, dải rộng hơn) để nhìn THẤY RÕ trên nền
+           xanh lá đậm, vẫn lướt chậm đúng nhịp 8.6s như các nút
+           khác. Cùng lúc rà soát các nút hành động chính có màu nền
+           đậm còn sót: nút "Dùng chủ đề này" (.theme-use) và "Dùng
+           nền này" (.pbg-use) cũng vào danh sách luôn. */
+        .btn.good::after, .muc-pick button.rt[aria-pressed="true"]::after{
+          background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.58) 50%, transparent 62%);
+          background-size:300% 100%; background-repeat:no-repeat;
+          background-position:125% 0;
+        }
+      }
+      @keyframes selBreath{
+        0%,100%{ box-shadow:var(--neu-out-sm), 0 0 0 0 color-mix(in srgb, var(--accent) 32%, transparent); }
+        50%{ box-shadow:var(--neu-out-sm), 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+      }
+      @keyframes appShine{
+        0%,58%{ background-position:125% 0; }
+        92%,100%{ background-position:-25% 0; }
+      }
+
+      /* ============================================================
+         v1.15 — VIỆC 3: NỀN TRANG (hoạ tiết nền, khác CHỦ ĐỀ màu)
+         Chọn ở Cài đặt → Nền trang, áp qua data-pagebg trên <html>:
+         không đặt thuộc tính = Ô li kẻ vở gốc (giữ nguyên 100%).
+         Các mẫu còn lại ghi đè background của body qua 2 biến
+         --pbg-img / --pbg-size; màu hoạ tiết suy từ --grid-major /
+         --grid-minor (vốn suy từ --ink của chủ đề) nên tự đồng bộ
+         mọi chủ đề + Sáng/Tối, luôn mờ nhẹ để chữ đọc rõ. Khi in,
+         @media print đã tắt background nên nền không lọt vào bản in.
+         ============================================================ */
+      /* Băng chuyền NỀN TRANG: dùng chung khung .theme-carousel /
+         .theme-track / .theme-navrow của băng chuyền Chủ đề — mỗi
+         lần hiện MỘT thẻ nền lớn, vuốt ngang quay vòng, chấm tròn +
+         bộ đếm "n / 15" bên dưới. Ô xem trước trong thẻ chạy ĐÚNG
+         hiệu ứng động của nền đó (khối "NỀN TRANG CÓ ĐỘNG" bên
+         dưới), bấm "Dùng nền này" là áp ngay như chủ đề. */
+      .pbg-carousel{ background:var(--bg); box-shadow:var(--neu-in-sm); }
+      .theme-track .pbg-card{
+        flex:0 0 100%; width:100%; min-width:0;
+        scroll-snap-align:start; scroll-snap-stop:always;
+        background:var(--card); border-radius:26px; box-shadow:var(--neu-out-sm);
+        padding:14px; display:flex; flex-direction:column; gap:10px;
+      }
+      .pagebg-swatch{
+        display:block; height:52px; border-radius:12px; background-color:var(--bg);
+        box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;
+      }
+      .pbg-card .pagebg-swatch{ height:118px; border-radius:16px; }
+      .pagebg-name{ font-weight:700; font-size:.9rem; padding:0 2px; }
+      .pbg-card .pagebg-name{ font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.12rem; }
+      .pbg-use{
+        border:0; cursor:pointer; font:inherit; font-weight:800; font-size:.92rem;
+        border-radius:999px; padding:10px 18px; min-height:44px;
+        background:var(--btn-bg); color:#fff; box-shadow:var(--neu-out-sm);
+      }
+      .pbg-use:active{ box-shadow:var(--neu-in-sm); }
+      .pbg-use.is-current{ background:var(--accent-soft); color:var(--accent); box-shadow:var(--neu-in-sm); cursor:default; }
+      .pbg-oli .pagebg-swatch{
+        background-image:linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px), linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+        background-size:26px 26px, 26px 26px, 13px 13px, 13px 13px;
+      }
+      .pbg-dots .pagebg-swatch{
+        background-image:radial-gradient(circle, var(--grid-major) 1.6px, transparent 2.3px);
+        background-size:13px 13px;
+      }
+      .pbg-ruled .pagebg-swatch{
+        background-image:linear-gradient(var(--grid-major) 1px, transparent 1px);
+        background-size:100% 13px;
+      }
+      .pbg-blueprint .pagebg-swatch{
+        background-color:color-mix(in srgb, var(--accent) 16%, var(--bg));
+        background-image:radial-gradient(circle at 13px 13px, color-mix(in srgb, var(--accent) 55%, transparent) 0, color-mix(in srgb, var(--accent) 16%, transparent) 4px, transparent 8px), radial-gradient(circle at 13px 13px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 52px 13px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 13px 52px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 52px 52px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), linear-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px);
+        background-size:65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 13px 13px, 13px 13px;
+      }
+      .pbg-iso .pagebg-swatch{
+        background-image:repeating-linear-gradient(90deg, var(--grid-major) 0 1px, transparent 1px 14px), repeating-linear-gradient(30deg, var(--grid-major) 0 1px, transparent 1px 14px), repeating-linear-gradient(150deg, var(--grid-major) 0 1px, transparent 1px 14px);
+      }
+      .pbg-coderain .pagebg-swatch{ position:relative; }
+      .pbg-coderain .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:var(--accent); opacity:.34;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='300' viewBox='0 0 150 300'%3E%3Cg font-family='monospace' font-size='15' fill='%23ffffff' fill-opacity='.92'%3E%3Ctext%3E%3Ctspan x='10' y='18'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='40' y='30'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='70' y='10'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='100' y='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='128' y='14'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='300' viewBox='0 0 150 300'%3E%3Cg font-family='monospace' font-size='15' fill='%23ffffff' fill-opacity='.92'%3E%3Ctext%3E%3Ctspan x='10' y='18'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='40' y='30'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='70' y='10'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='100' y='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='128' y='14'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:75px 150px; mask-size:75px 150px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      html[data-theme="dark"] .pbg-coderain .pagebg-swatch, html[data-theme="dark"] .pbg-iso .pagebg-swatch{ background-color:var(--bg); }
+      /* --- Các mẫu nền trang áp lên body --- */
+      html[data-pagebg] body{ background-image:var(--pbg-img); background-size:var(--pbg-size); }
+      html[data-pagebg="dots"]{
+        --pbg-img:radial-gradient(circle, var(--grid-major) 1.6px, transparent 2.3px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:26px 26px, 100% 100%;
+      }
+      html[data-pagebg="ruled"]{
+        --pbg-img:linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--ink) 8%, transparent) 50%, transparent 100%), linear-gradient(var(--grid-major) 1px, transparent 1px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:100% 204px, 100% 34px, 100% 100%;
+      }
+      html[data-pagebg="iso"]{
+        --pbg-img:radial-gradient(circle at 30px 40px, color-mix(in srgb, var(--accent) 65%, transparent) 1.8px, transparent 3px), radial-gradient(circle at 150px 120px, color-mix(in srgb, var(--accent) 45%, transparent) 1.4px, transparent 2.6px), radial-gradient(circle at 232px 214px, color-mix(in srgb, var(--accent) 58%, transparent) 1.6px, transparent 2.8px), repeating-linear-gradient(90deg, var(--grid-minor) 0 1px, transparent 1px 28px), repeating-linear-gradient(30deg, var(--grid-minor) 0 1px, transparent 1px 28px), repeating-linear-gradient(150deg, var(--grid-minor) 0 1px, transparent 1px 28px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:280px 280px, 280px 280px, 280px 280px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      }
+      html[data-pagebg="blueprint"]{
+        --pbg-img:radial-gradient(circle at 26px 26px, color-mix(in srgb, var(--accent) 55%, transparent) 0, color-mix(in srgb, var(--accent) 16%, transparent) 7px, transparent 13px), radial-gradient(circle at 26px 26px, transparent 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 5.5px, transparent 5.5px), radial-gradient(circle at 104px 26px, transparent 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 5.5px, transparent 5.5px), radial-gradient(circle at 26px 104px, transparent 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 5.5px, transparent 5.5px), radial-gradient(circle at 104px 104px, transparent 0 4px, color-mix(in srgb, var(--accent) 55%, transparent) 4px 5.5px, transparent 5.5px), linear-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:130px 130px, 130px 130px, 130px 130px, 130px 130px, 130px 130px, 130px 130px, 130px 130px, 26px 26px, 26px 26px, 100% 100%;
+      }
+      html[data-pagebg="blueprint"] body{ background-color:color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+      html[data-pagebg="coderain"]{
+        --pbg-img:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:100% 100%;
+      }
+      /* Mưa Mã Số: lớp ký tự 0/1 chạy trên body::before, nhuộm đúng
+         MÀU NHẤN của chủ đề đang chọn nhờ mặt nạ (mask) SVG trắng —
+         SVG chỉ làm "khuôn" (kênh alpha), màu thật lấy từ --accent
+         nên tự đồng bộ cả 30 chủ đề, cả Sáng lẫn Tối, không còn
+         xanh lá cố định như trước. Lớp phủ nằm dưới mọi nội dung
+         (z-index:-1), không bắt chạm; khi in đã tắt ở khối @media
+         print của mục nền trang mới. */
+      html[data-pagebg="coderain"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:var(--accent); opacity:.30;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='300' viewBox='0 0 150 300'%3E%3Cg font-family='monospace' font-size='15' fill='%23ffffff' fill-opacity='.92'%3E%3Ctext%3E%3Ctspan x='10' y='18'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='40' y='30'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='70' y='10'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='100' y='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='128' y='14'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='300' viewBox='0 0 150 300'%3E%3Cg font-family='monospace' font-size='15' fill='%23ffffff' fill-opacity='.92'%3E%3Ctext%3E%3Ctspan x='10' y='18'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3Ctspan x='10' dy='24'%3E0%3C/tspan%3E%3Ctspan x='10' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='40' y='30'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E0%3C/tspan%3E%3Ctspan x='40' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='70' y='10'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E0%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3Ctspan x='70' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='100' y='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E1%3C/tspan%3E%3Ctspan x='100' dy='24'%3E0%3C/tspan%3E%3C/text%3E%3Ctext%3E%3Ctspan x='128' y='14'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E0%3C/tspan%3E%3Ctspan x='128' dy='24'%3E1%3C/tspan%3E%3C/text%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:150px 300px; mask-size:150px 300px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      /* Mưa mã rơi chậm từ trên xuống đúng một ô gạch (300px) rồi
+         lặp liền — rất mờ, chỉ chạy khi không giảm chuyển động. */
+      @media (prefers-reduced-motion: no-preference){
+        html[data-pagebg="coderain"] body::before{ animation:pbgRainMask 18s linear infinite; }
+      }
+      @keyframes pbgRainMask{
+        from{ -webkit-mask-position:0 -300px; mask-position:0 -300px; }
+        to{ -webkit-mask-position:0 0; mask-position:0 0; }
+      }
+
+      /* ============================================================
+         v1.15 — VIỆC 3a (ĐÃ SỬA THEO GÓP Ý): NỀN TRANG CÓ ĐỘNG.
+         Trước đây chỉ "Mưa Mã Số" chuyển động, 5 nền còn lại đứng
+         yên; nay MỖI nền có một chuyển động riêng, nhẹ và chậm, giữ
+         nguyên độ mờ như cũ để chữ luôn đọc rõ, đúng cả Sáng lẫn
+         Tối (màu chuyển động suy từ --ink / --accent của chủ đề).
+         Toàn bộ chỉ chạy khi hệ thống KHÔNG chọn giảm chuyển động:
+           · Ô li kẻ vở — hai quầng sáng nền trôi chậm qua lưới,
+             lưới đứng yên tuyệt đối (chỉ nới cỡ lớp sáng để có chỗ
+             trôi, và chỉ trong lúc hiệu ứng được bật).
+           · Chấm Lưới — các chấm "thở" gợn sóng: cỡ ô chấm nở ra
+             khép vào rất nhẹ theo đợt 15s.
+           · Dòng Kẻ Ngang — một dải sáng mờ (lớp đầu của --pbg-img)
+             trượt chậm từ trên xuống dọc các dòng kẻ như thước đọc,
+             lặp liền mỗi 204px.
+           · Bản Vẽ Kỹ Thuật — quầng sáng ở giao điểm nhảy lần lượt
+             qua 4 dấu cộng trong mỗi ô gạch 130px (đổi vị trí theo
+             bậc, không trượt) như các dấu cộng nhấp sáng nối tiếp.
+           · Lưới Đẳng Giác — 3 đốm sáng màu nhấn trôi chậm lên trên
+             qua lưới như ánh sáng lấp lánh.
+           · Mưa Mã Số — lớp ký tự chạy trên body::before qua mặt nạ
+             SVG trắng nhuộm --accent (xem khối CODERAIN ở trên).
+         Ô xem trước trong băng chuyền Nền trang chạy ĐÚNG cùng hiệu
+         ứng (bản thu nhỏ theo cỡ ô xem trước) để thầy thấy trước
+         nền động ra sao ngay trong Cài đặt.
+         ============================================================ */
+      @media (prefers-reduced-motion: no-preference){
+        html:not([data-pagebg]) body{
+          background-size:130px 130px, 130px 130px, 26px 26px, 26px 26px, 170% 170%, 170% 170%;
+          animation:pbgOliDrift 52s ease-in-out infinite alternate;
+        }
+        html[data-pagebg="dots"] body{ animation:pbgDotsWave 15s ease-in-out infinite; }
+        html[data-pagebg="ruled"] body{ animation:pbgRuledSlide 22s linear infinite; }
+        html[data-pagebg="blueprint"] body{ animation:pbgBlueprintPulse 19.2s linear infinite; }
+        html[data-pagebg="iso"] body{ animation:pbgIsoDrift 36s linear infinite; }
+        .pbg-oli .pagebg-swatch{ animation:pbgSwOli 18s ease-in-out infinite alternate; }
+        .pbg-dots .pagebg-swatch{ animation:pbgSwDots 15s ease-in-out infinite; }
+        .pbg-ruled .pagebg-swatch{ animation:pbgSwRuled 12s linear infinite; }
+        .pbg-blueprint .pagebg-swatch{ animation:pbgSwBlueprint 19.2s linear infinite; }
+        .pbg-iso .pagebg-swatch{ animation:pbgSwIso 24s linear infinite; }
+        .pbg-coderain .pagebg-swatch::after{ animation:pbgSwRainMask 11s linear infinite; }
+      }
+      @keyframes pbgOliDrift{
+        from{ background-position:0 0, 0 0, 0 0, 0 0, 0% 0%, 100% 0%; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0, 55% 35%, 45% 25%; }
+      }
+      @keyframes pbgDotsWave{
+        0%,100%{ background-position:0 0, 0 0; background-size:26px 26px, 100% 100%; }
+        50%{ background-position:3px 2px, 0 0; background-size:29px 29px, 100% 100%; }
+      }
+      @keyframes pbgRuledSlide{
+        from{ background-position:0 -204px, 0 0, 0 0; }
+        to{ background-position:0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgBlueprintPulse{
+        0%,22%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        25%,47%{ background-position:78px 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        50%,72%{ background-position:0 78px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        75%,97%{ background-position:78px 78px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        100%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgIsoDrift{
+        from{ background-position:0 -280px, 0 -280px, 0 -280px, 0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      /* --- Ô xem trước trong băng chuyền: cùng hiệu ứng, cỡ thu nhỏ --- */
+      .pbg-oli .pagebg-swatch{
+        background-image:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent), linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px), linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+        background-size:230% 230%, 26px 26px, 26px 26px, 13px 13px, 13px 13px;
+      }
+      @keyframes pbgSwOli{
+        from{ background-position:0% 0%, 0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:100% 60%, 0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgSwDots{
+        0%,100%{ background-size:13px 13px; background-position:0 0; }
+        50%{ background-size:15px 15px; background-position:1px 1px; }
+      }
+      .pbg-ruled .pagebg-swatch{
+        background-image:linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--ink) 10%, transparent) 50%, transparent 100%), linear-gradient(var(--grid-major) 1px, transparent 1px);
+        background-size:100% 39px, 100% 13px;
+      }
+      @keyframes pbgSwRuled{
+        from{ background-position:0 -39px, 0 0; }
+        to{ background-position:0 0, 0 0; }
+      }
+      .pbg-blueprint .pagebg-swatch{
+        background-color:color-mix(in srgb, var(--accent) 16%, var(--bg));
+        background-image:radial-gradient(circle at 13px 13px, color-mix(in srgb, var(--accent) 55%, transparent) 0, color-mix(in srgb, var(--accent) 16%, transparent) 4px, transparent 8px), radial-gradient(circle at 13px 13px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 52px 13px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 13px 52px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 52px 52px, transparent 0 2.5px, color-mix(in srgb, var(--accent) 55%, transparent) 2.5px 3.5px, transparent 3.5px), linear-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 38%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent) 1px, transparent 1px);
+        background-size:65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 65px 65px, 13px 13px, 13px 13px;
+      }
+      @keyframes pbgSwBlueprint{
+        0%,22%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        25%,47%{ background-position:39px 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        50%,72%{ background-position:0 39px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        75%,97%{ background-position:39px 39px, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        100%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      .pbg-iso .pagebg-swatch{
+        background-image:radial-gradient(circle at 22px 30px, color-mix(in srgb, var(--accent) 60%, transparent) 1.6px, transparent 2.8px), radial-gradient(circle at 98px 88px, color-mix(in srgb, var(--accent) 42%, transparent) 1.3px, transparent 2.4px), repeating-linear-gradient(90deg, var(--grid-major) 0 1px, transparent 1px 14px), repeating-linear-gradient(30deg, var(--grid-major) 0 1px, transparent 1px 14px), repeating-linear-gradient(150deg, var(--grid-major) 0 1px, transparent 1px 14px);
+        background-size:140px 140px, 140px 140px, auto, auto, auto;
+      }
+      @keyframes pbgSwIso{
+        from{ background-position:0 -140px, 0 -140px, 0 0, 0 0, 0 0; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgSwRainMask{
+        from{ -webkit-mask-position:0 -150px; mask-position:0 -150px; }
+        to{ -webkit-mask-position:0 0; mask-position:0 0; }
+      }
+
+      /* ============================================================
+         v1.15 — VIỆC 2 (bổ sung): 5 NỀN TRANG MỚI (đợt đầu).
+         Màu hoạ tiết của mọi nền đều suy từ --accent / --ink /
+         --grid-* của chủ đề đang chọn (Bản Vẽ Kỹ Thuật và Mưa Mã
+         Số đã bỏ hẳn màu cố định: blueprint vẽ lại bằng gradient
+         CSS theo --accent, mưa mã dùng mặt nạ SVG trắng nhuộm
+         --accent trên body::before). Nhịp chuyển động của mọi nền
+         cũ đã chậm đi khoảng một nửa (Ô li 26s→52s, Chấm Lưới
+         7.5s→15s, Dòng Kẻ 11s→22s, Bản Vẽ 9.6s→19.2s, Đẳng Giác
+         18s→36s, Mưa Mã 9s→18s; ô xem trước chậm tương ứng). Năm
+         nền mới, mỗi nền một hoạ tiết "aura" riêng, đều mờ nhẹ để
+         chữ luôn đọc rõ, đúng cả Sáng lẫn Tối:
+           · Mây Trôi — đám mây mềm nhuộm tông chủ đề trôi ngang
+             rất chậm qua trang.
+           · Tuyết Rơi Nhẹ — chấm tuyết mềm rơi chậm theo 3 lớp
+             tốc độ khác nhau như tuyết thật.
+           · Cánh Hoa Rơi — cánh hoa (mặt nạ SVG trên body::before
+             như Mưa Mã Số) rơi lững lờ, hơi liệng ngang.
+           · Hạt Sáng Bokeh — hạt sáng mờ lớn nhỏ bay lên chậm
+             như hào quang.
+         (Nền thứ 5 của đợt này — "Sóng Nước", vòng gợn sóng lan
+         toả — đã bị XOÁ ở đợt sửa cuối v1.15 theo góp ý của thầy:
+         nhìn như hoa văn trang trí, không phù hợp làm nền trang;
+         thay bằng 5 nền mới ở khối ngay bên dưới, tổng 15 nền.)
+         ============================================================ */
+      html[data-pagebg="clouds"]{
+        --pbg-img:radial-gradient(ellipse 340px 110px at 18% 24%, color-mix(in srgb, var(--ink) 10%, transparent), transparent 70%), radial-gradient(ellipse 430px 130px at 80% 30%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%), radial-gradient(ellipse 300px 100px at 58% 66%, color-mix(in srgb, var(--ink) 8%, transparent), transparent 70%), radial-gradient(ellipse 390px 120px at 22% 84%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:170% 100%, 190% 100%, 160% 100%, 180% 100%, 100% 100%;
+      }
+      html[data-pagebg="snow"]{
+        --pbg-img:radial-gradient(circle at 30px 40px, color-mix(in srgb, var(--accent) 26%, transparent) 2.6px, transparent 3.8px), radial-gradient(circle at 120px 130px, color-mix(in srgb, var(--accent) 22%, transparent) 2.2px, transparent 3.4px), radial-gradient(circle at 70px 90px, color-mix(in srgb, var(--accent) 17%, transparent) 1.7px, transparent 2.8px), radial-gradient(circle at 190px 30px, color-mix(in srgb, var(--accent) 15%, transparent) 1.5px, transparent 2.6px), radial-gradient(circle at 240px 200px, color-mix(in srgb, var(--accent) 18%, transparent) 1.8px, transparent 2.9px), radial-gradient(circle at 160px 260px, color-mix(in srgb, var(--accent) 14%, transparent) 1.4px, transparent 2.5px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:280px 300px, 280px 300px, 340px 380px, 340px 380px, 240px 260px, 240px 260px, 100% 100%;
+      }
+      html[data-pagebg="petals"]{
+        --pbg-img:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:100% 100%;
+      }
+      html[data-pagebg="petals"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:color-mix(in srgb, var(--accent) 52%, #ffffff); opacity:.5;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cpath transform='translate(34 26) rotate(24)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(124 66) rotate(-20) scale(.8)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(72 128) rotate(42) scale(1.15)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(168 158) rotate(10) scale(.7)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(28 198) rotate(-34) scale(.92)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(150 216) rotate(58) scale(.6)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cpath transform='translate(34 26) rotate(24)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(124 66) rotate(-20) scale(.8)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(72 128) rotate(42) scale(1.15)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(168 158) rotate(10) scale(.7)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(28 198) rotate(-34) scale(.92)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(150 216) rotate(58) scale(.6)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:200px 240px; mask-size:200px 240px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      html[data-pagebg="bokeh"]{
+        --pbg-img:radial-gradient(circle at 60px 80px, color-mix(in srgb, var(--accent) 16%, transparent), transparent 34px), radial-gradient(circle at 210px 190px, color-mix(in srgb, var(--accent) 12%, transparent), transparent 46px), radial-gradient(circle at 330px 90px, color-mix(in srgb, var(--ink) 10%, transparent), transparent 27px), radial-gradient(circle at 130px 300px, color-mix(in srgb, var(--accent) 10%, transparent), transparent 40px), radial-gradient(circle at 300px 330px, color-mix(in srgb, var(--accent) 14%, transparent), transparent 31px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:400px 400px, 460px 460px, 380px 380px, 520px 520px, 440px 440px, 100% 100%;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        html[data-pagebg="clouds"] body{ animation:pbgCloudsDrift 46s ease-in-out infinite alternate; }
+        html[data-pagebg="snow"] body{ animation:pbgSnowFall 30s linear infinite; }
+        html[data-pagebg="petals"] body::before{ animation:pbgPetalFall 36s linear infinite; }
+        html[data-pagebg="bokeh"] body{ animation:pbgBokehRise 44s linear infinite; }
+      }
+      @keyframes pbgCloudsDrift{
+        from{ background-position:0% 0, 100% 0, 30% 0, 70% 0, 0 0; }
+        to{ background-position:60% 0, 35% 0, 85% 0, 10% 0, 0 0; }
+      }
+      @keyframes pbgSnowFall{
+        from{ background-position:0 -300px, 0 -300px, 0 -380px, 0 -380px, 0 -260px, 0 -260px, 0 0; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgPetalFall{
+        0%{ -webkit-mask-position:0 -240px; mask-position:0 -240px; }
+        50%{ -webkit-mask-position:26px -120px; mask-position:26px -120px; }
+        100%{ -webkit-mask-position:0 0; mask-position:0 0; }
+      }
+      @keyframes pbgBokehRise{
+        from{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -400px, 0 -460px, 0 -380px, 0 -520px, 0 -440px, 0 0; }
+      }
+      /* Ô xem trước của 5 nền mới: chạy đúng hiệu ứng của từng nền */
+      .pbg-clouds .pagebg-swatch{
+        background-image:radial-gradient(ellipse 90px 30px at 25% 35%, color-mix(in srgb, var(--ink) 10%, transparent), transparent 70%), radial-gradient(ellipse 120px 36px at 75% 55%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%), radial-gradient(ellipse 80px 26px at 50% 82%, color-mix(in srgb, var(--ink) 8%, transparent), transparent 70%);
+        background-size:160% 100%, 180% 100%, 150% 100%;
+      }
+      .pbg-snow .pagebg-swatch{
+        background-image:radial-gradient(circle at 20px 26px, color-mix(in srgb, var(--accent) 26%, transparent) 2.2px, transparent 3.4px), radial-gradient(circle at 80px 84px, color-mix(in srgb, var(--accent) 20%, transparent) 1.8px, transparent 3px), radial-gradient(circle at 130px 40px, color-mix(in srgb, var(--accent) 16%, transparent) 1.5px, transparent 2.6px), radial-gradient(circle at 55px 128px, color-mix(in srgb, var(--accent) 15%, transparent) 1.4px, transparent 2.5px);
+        background-size:150px 150px, 150px 150px, 150px 150px, 150px 150px;
+      }
+      .pbg-petals .pagebg-swatch{ position:relative; }
+      .pbg-petals .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:color-mix(in srgb, var(--accent) 52%, #ffffff); opacity:.5;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cpath transform='translate(34 26) rotate(24)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(124 66) rotate(-20) scale(.8)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(72 128) rotate(42) scale(1.15)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(168 158) rotate(10) scale(.7)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(28 198) rotate(-34) scale(.92)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(150 216) rotate(58) scale(.6)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cpath transform='translate(34 26) rotate(24)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(124 66) rotate(-20) scale(.8)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(72 128) rotate(42) scale(1.15)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(168 158) rotate(10) scale(.7)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(28 198) rotate(-34) scale(.92)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3Cpath transform='translate(150 216) rotate(58) scale(.6)' d='M0-11C6-4 6 6 0 13C-6 6-6-4 0-11Z'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:100px 120px; mask-size:100px 120px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      .pbg-bokeh .pagebg-swatch{
+        background-image:radial-gradient(circle at 40px 30px, color-mix(in srgb, var(--accent) 16%, transparent), transparent 20px), radial-gradient(circle at 110px 70px, color-mix(in srgb, var(--accent) 12%, transparent), transparent 26px), radial-gradient(circle at 75px 105px, color-mix(in srgb, var(--ink) 10%, transparent), transparent 16px);
+        background-size:200px 200px, 200px 200px, 200px 200px;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .pbg-clouds .pagebg-swatch{ animation:pbgSwClouds 17s ease-in-out infinite alternate; }
+        .pbg-snow .pagebg-swatch{ animation:pbgSwSnow 15s linear infinite; }
+        .pbg-petals .pagebg-swatch::after{ animation:pbgSwPetal 15s linear infinite; }
+        .pbg-bokeh .pagebg-swatch{ animation:pbgSwBokeh 20s linear infinite; }
+      }
+      @keyframes pbgSwClouds{
+        from{ background-position:0% 0, 100% 0, 30% 0; }
+        to{ background-position:70% 0, 25% 0, 85% 0; }
+      }
+      @keyframes pbgSwSnow{
+        from{ background-position:0 -150px, 0 -150px, 0 -150px, 0 -150px; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgSwPetal{
+        0%{ -webkit-mask-position:0 -120px; mask-position:0 -120px; }
+        50%{ -webkit-mask-position:13px -60px; mask-position:13px -60px; }
+        100%{ -webkit-mask-position:0 0; mask-position:0 0; }
+      }
+      @keyframes pbgSwBokeh{
+        from{ background-position:0 0, 0 0, 0 0; }
+        to{ background-position:0 -200px, 0 -200px, 0 -200px; }
+      }
+      /* Lớp hoạ tiết phủ trên body::before (Mưa Mã Số, Cánh Hoa Rơi
+         và các nền mặt nạ mới bên dưới) không lọt vào bản in */
+      @media print{
+        html[data-pagebg="coderain"] body::before, html[data-pagebg="petals"] body::before,
+        html[data-pagebg="music"] body::before, html[data-pagebg="honeycomb"] body::before,
+        html[data-pagebg="lightriver"] body::before{ display:none !important; }
+      }
+
+      /* ============================================================
+         v1.15 — VIỆC 3 (đợt cuối): 5 NỀN TRANG MỚI, TỔNG 15 NỀN.
+         Sau khi xoá "Sóng Nước", bổ sung 5 nền "aura" khác hẳn 10
+         nền còn lại và khác 30 chủ đề, mỗi nền một chất riêng:
+           · Nốt Nhạc Bay — nốt nhạc (vẽ bằng hình SVG trong mặt nạ
+             trên body::before, nhuộm tông chủ đề như Mưa Mã Số)
+             bay lên chậm, hơi liệng ngang.
+           · Sương Sớm — các dải sương mù mềm lững lờ trôi ngang
+             ở nửa dưới trang, rất mờ.
+           · Đồng Hồ Cát — hạt cát VÀNG (màu cát trộn với màu nhấn
+             của chủ đề để vẫn đồng bộ tông) rơi chậm như cát trong
+             đồng hồ cát.
+           · Lưới Tổ Ong — lưới ô tổ ong (mặt nạ SVG lục giác khít
+             nhau trên body::before) với quầng sáng lướt chậm qua
+             từng ô.
+           · Dòng Sông Ánh Sáng — dải sáng mềm uốn lượn (mặt nạ SVG
+             sóng trên body::before, nền gradient theo tông chủ đề)
+             chảy chậm ngang trang.
+         Cả 5 đều: màu suy từ --accent / --ink / vàng cát của chủ
+         đề đang chọn nên tự đồng bộ mọi chủ đề, đủ Sáng lẫn Tối;
+         chuyển động chậm thong thả (26–56 giây một chu kỳ), mờ
+         nhẹ để chữ luôn đọc rõ; chỉ chạy khi hệ thống KHÔNG chọn
+         giảm chuyển động; ô xem trước trong băng chuyền chạy đúng
+         hiệu ứng của từng nền.
+         ============================================================ */
+      /* --- Nốt Nhạc Bay --- */
+      html[data-pagebg="music"]{
+        --pbg-img:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:100% 100%;
+      }
+      html[data-pagebg="music"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:var(--accent); opacity:.26;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(36 48)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(126 88) rotate(14) scale(.78)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(72 148) rotate(-9) scale(1.18)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(170 172) rotate(8) scale(.66)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(30 210) rotate(18) scale(.88)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(148 226) rotate(-16) scale(.58)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(36 48)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(126 88) rotate(14) scale(.78)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(72 148) rotate(-9) scale(1.18)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(170 172) rotate(8) scale(.66)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(30 210) rotate(18) scale(.88)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(148 226) rotate(-16) scale(.58)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:200px 240px; mask-size:200px 240px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      /* --- Sương Sớm --- */
+      html[data-pagebg="mist"]{
+        --pbg-img:radial-gradient(ellipse 480px 90px at 20% 78%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%), radial-gradient(ellipse 560px 110px at 75% 88%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), radial-gradient(ellipse 420px 80px at 55% 66%, color-mix(in srgb, var(--ink) 7%, transparent), transparent 70%), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:150% 100%, 170% 100%, 140% 100%, 100% 100%;
+      }
+      /* --- Đồng Hồ Cát --- */
+      html[data-pagebg="hourglass"]{
+        --sand:color-mix(in srgb, #d9a441 58%, var(--accent));
+        --pbg-img:radial-gradient(circle at 40px 30px, color-mix(in srgb, var(--sand) 68%, transparent) 2px, transparent 3.1px), radial-gradient(circle at 150px 120px, color-mix(in srgb, var(--sand) 55%, transparent) 1.7px, transparent 2.8px), radial-gradient(circle at 90px 200px, color-mix(in srgb, var(--sand) 48%, transparent) 1.4px, transparent 2.5px), radial-gradient(circle at 210px 60px, color-mix(in srgb, var(--sand) 42%, transparent) 1.2px, transparent 2.3px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:240px 260px, 240px 260px, 300px 340px, 300px 340px, 100% 100%;
+      }
+      /* --- Lưới Tổ Ong --- */
+      html[data-pagebg="honeycomb"]{
+        --pbg-img:radial-gradient(ellipse 420px 300px at 30% 40%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:170% 170%, 100% 100%;
+      }
+      html[data-pagebg="honeycomb"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:var(--accent); opacity:.15;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='60' viewBox='0 0 69.28 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M17.32 0L34.64 10L34.64 30L17.32 40L0 30L0 10Z'/%3E%3Cpath d='M51.96 0L69.28 10L69.28 30L51.96 40L34.64 30L34.64 10Z'/%3E%3Cpath d='M34.64 30L51.96 40L51.96 60L34.64 70L17.32 60L17.32 40Z'/%3E%3Cpath d='M0 30L17.32 40L17.32 60L0 70L-17.32 60L-17.32 40Z'/%3E%3Cpath d='M69.28 30L86.6 40L86.6 60L69.28 70L51.96 60L51.96 40Z'/%3E%3Cpath d='M34.64-30L51.96-20L51.96 0L34.64 10L17.32 0L17.32-20Z'/%3E%3Cpath d='M0-30L17.32-20L17.32 0L0 10L-17.32 0L-17.32-20Z'/%3E%3Cpath d='M69.28-30L86.6-20L86.6 0L69.28 10L51.96 0L51.96-20Z'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='60' viewBox='0 0 69.28 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M17.32 0L34.64 10L34.64 30L17.32 40L0 30L0 10Z'/%3E%3Cpath d='M51.96 0L69.28 10L69.28 30L51.96 40L34.64 30L34.64 10Z'/%3E%3Cpath d='M34.64 30L51.96 40L51.96 60L34.64 70L17.32 60L17.32 40Z'/%3E%3Cpath d='M0 30L17.32 40L17.32 60L0 70L-17.32 60L-17.32 40Z'/%3E%3Cpath d='M69.28 30L86.6 40L86.6 60L69.28 70L51.96 60L51.96 40Z'/%3E%3Cpath d='M34.64-30L51.96-20L51.96 0L34.64 10L17.32 0L17.32-20Z'/%3E%3Cpath d='M0-30L17.32-20L17.32 0L0 10L-17.32 0L-17.32-20Z'/%3E%3Cpath d='M69.28-30L86.6-20L86.6 0L69.28 10L51.96 0L51.96-20Z'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:69.28px 60px; mask-size:69.28px 60px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      /* --- Dòng Sông Ánh Sáng --- */
+      html[data-pagebg="lightriver"]{
+        --pbg-img:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:100% 100%;
+      }
+      html[data-pagebg="lightriver"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:linear-gradient(100deg, color-mix(in srgb, var(--accent) 55%, #ffffff), var(--accent));
+        opacity:.30;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Cpath d='M0 42C40 22 80 62 120 42C160 22 200 62 240 42' stroke-width='11' stroke-opacity='.5'/%3E%3Cpath d='M0 96C40 78 80 114 120 96C160 78 200 114 240 96' stroke-width='7' stroke-opacity='.38'/%3E%3Cpath d='M0 68C40 54 80 82 120 68C160 54 200 82 240 68' stroke-width='3' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Cpath d='M0 42C40 22 80 62 120 42C160 22 200 62 240 42' stroke-width='11' stroke-opacity='.5'/%3E%3Cpath d='M0 96C40 78 80 114 120 96C160 78 200 114 240 96' stroke-width='7' stroke-opacity='.38'/%3E%3Cpath d='M0 68C40 54 80 82 120 68C160 54 200 82 240 68' stroke-width='3' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:240px 140px; mask-size:240px 140px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        html[data-pagebg="music"] body::before{ animation:pbgNoteRise 34s linear infinite; }
+        html[data-pagebg="mist"] body{ animation:pbgMistDrift 56s ease-in-out infinite alternate; }
+        html[data-pagebg="hourglass"] body{ animation:pbgSandFall 26s linear infinite; }
+        html[data-pagebg="honeycomb"] body{ animation:pbgCombGlow 48s ease-in-out infinite alternate; }
+        html[data-pagebg="lightriver"] body::before{ animation:pbgRiverFlow 38s linear infinite; }
+      }
+      @keyframes pbgNoteRise{
+        0%{ -webkit-mask-position:0 0; mask-position:0 0; }
+        50%{ -webkit-mask-position:14px -120px; mask-position:14px -120px; }
+        100%{ -webkit-mask-position:0 -240px; mask-position:0 -240px; }
+      }
+      @keyframes pbgMistDrift{
+        from{ background-position:0% 0, 100% 0, 30% 0, 0 0; }
+        to{ background-position:55% 0, 40% 0, 80% 0, 0 0; }
+      }
+      @keyframes pbgSandFall{
+        from{ background-position:0 -260px, 0 -260px, 0 -340px, 0 -340px, 0 0; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgCombGlow{
+        from{ background-position:0% 0%, 0 0; }
+        to{ background-position:65% 45%, 0 0; }
+      }
+      @keyframes pbgRiverFlow{
+        from{ -webkit-mask-position:0 0; mask-position:0 0; }
+        to{ -webkit-mask-position:-240px 0; mask-position:-240px 0; }
+      }
+      /* Ô xem trước của 5 nền mới: chạy đúng hiệu ứng của từng nền */
+      .pbg-music .pagebg-swatch{ position:relative; }
+      .pbg-music .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:var(--accent); opacity:.26;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(36 48)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(126 88) rotate(14) scale(.78)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(72 148) rotate(-9) scale(1.18)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(170 172) rotate(8) scale(.66)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(30 210) rotate(18) scale(.88)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(148 226) rotate(-16) scale(.58)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(36 48)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(126 88) rotate(14) scale(.78)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(72 148) rotate(-9) scale(1.18)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(170 172) rotate(8) scale(.66)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(30 210) rotate(18) scale(.88)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3Cg transform='translate(148 226) rotate(-16) scale(.58)'%3E%3Cellipse cx='0' cy='0' rx='5.4' ry='4' transform='rotate(-18)'/%3E%3Crect x='4.2' y='-22' width='1.8' height='21'/%3E%3Cpath d='M6-22C11.5-20.5 13-15 10.2-9.6C11.6-15.2 9.2-17.6 6-18.4Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:100px 120px; mask-size:100px 120px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      .pbg-mist .pagebg-swatch{
+        background-image:radial-gradient(ellipse 120px 24px at 25% 78%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%), radial-gradient(ellipse 150px 28px at 75% 88%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), radial-gradient(ellipse 110px 22px at 55% 64%, color-mix(in srgb, var(--ink) 7%, transparent), transparent 70%);
+        background-size:160% 100%, 180% 100%, 150% 100%;
+      }
+      .pbg-hourglass .pagebg-swatch{
+        background-image:radial-gradient(circle at 20px 16px, color-mix(in srgb, color-mix(in srgb, #d9a441 58%, var(--accent)) 68%, transparent) 1.8px, transparent 2.9px), radial-gradient(circle at 75px 60px, color-mix(in srgb, color-mix(in srgb, #d9a441 58%, var(--accent)) 55%, transparent) 1.5px, transparent 2.6px), radial-gradient(circle at 45px 100px, color-mix(in srgb, color-mix(in srgb, #d9a441 58%, var(--accent)) 48%, transparent) 1.3px, transparent 2.4px), radial-gradient(circle at 105px 30px, color-mix(in srgb, color-mix(in srgb, #d9a441 58%, var(--accent)) 42%, transparent) 1.1px, transparent 2.2px);
+        background-size:120px 130px, 120px 130px, 150px 170px, 150px 170px;
+      }
+      .pbg-honeycomb .pagebg-swatch{ position:relative; background-image:radial-gradient(ellipse 120px 80px at 30% 40%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%); background-size:170% 170%; }
+      .pbg-honeycomb .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:var(--accent); opacity:.18;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='60' viewBox='0 0 69.28 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M17.32 0L34.64 10L34.64 30L17.32 40L0 30L0 10Z'/%3E%3Cpath d='M51.96 0L69.28 10L69.28 30L51.96 40L34.64 30L34.64 10Z'/%3E%3Cpath d='M34.64 30L51.96 40L51.96 60L34.64 70L17.32 60L17.32 40Z'/%3E%3Cpath d='M0 30L17.32 40L17.32 60L0 70L-17.32 60L-17.32 40Z'/%3E%3Cpath d='M69.28 30L86.6 40L86.6 60L69.28 70L51.96 60L51.96 40Z'/%3E%3Cpath d='M34.64-30L51.96-20L51.96 0L34.64 10L17.32 0L17.32-20Z'/%3E%3Cpath d='M0-30L17.32-20L17.32 0L0 10L-17.32 0L-17.32-20Z'/%3E%3Cpath d='M69.28-30L86.6-20L86.6 0L69.28 10L51.96 0L51.96-20Z'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='69.28' height='60' viewBox='0 0 69.28 60'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4'%3E%3Cpath d='M17.32 0L34.64 10L34.64 30L17.32 40L0 30L0 10Z'/%3E%3Cpath d='M51.96 0L69.28 10L69.28 30L51.96 40L34.64 30L34.64 10Z'/%3E%3Cpath d='M34.64 30L51.96 40L51.96 60L34.64 70L17.32 60L17.32 40Z'/%3E%3Cpath d='M0 30L17.32 40L17.32 60L0 70L-17.32 60L-17.32 40Z'/%3E%3Cpath d='M69.28 30L86.6 40L86.6 60L69.28 70L51.96 60L51.96 40Z'/%3E%3Cpath d='M34.64-30L51.96-20L51.96 0L34.64 10L17.32 0L17.32-20Z'/%3E%3Cpath d='M0-30L17.32-20L17.32 0L0 10L-17.32 0L-17.32-20Z'/%3E%3Cpath d='M69.28-30L86.6-20L86.6 0L69.28 10L51.96 0L51.96-20Z'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:46.19px 40px; mask-size:46.19px 40px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      .pbg-lightriver .pagebg-swatch{ position:relative; }
+      .pbg-lightriver .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:linear-gradient(100deg, color-mix(in srgb, var(--accent) 55%, #ffffff), var(--accent));
+        opacity:.32;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Cpath d='M0 42C40 22 80 62 120 42C160 22 200 62 240 42' stroke-width='11' stroke-opacity='.5'/%3E%3Cpath d='M0 96C40 78 80 114 120 96C160 78 200 114 240 96' stroke-width='7' stroke-opacity='.38'/%3E%3Cpath d='M0 68C40 54 80 82 120 68C160 54 200 82 240 68' stroke-width='3' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none' stroke='%23ffffff'%3E%3Cpath d='M0 42C40 22 80 62 120 42C160 22 200 62 240 42' stroke-width='11' stroke-opacity='.5'/%3E%3Cpath d='M0 96C40 78 80 114 120 96C160 78 200 114 240 96' stroke-width='7' stroke-opacity='.38'/%3E%3Cpath d='M0 68C40 54 80 82 120 68C160 54 200 82 240 68' stroke-width='3' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:120px 70px; mask-size:120px 70px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .pbg-music .pagebg-swatch::after{ animation:pbgSwNoteRise 17s linear infinite; }
+        .pbg-mist .pagebg-swatch{ animation:pbgSwMist 20s ease-in-out infinite alternate; }
+        .pbg-hourglass .pagebg-swatch{ animation:pbgSwSand 13s linear infinite; }
+        .pbg-honeycomb .pagebg-swatch{ animation:pbgSwComb 16s ease-in-out infinite alternate; }
+        .pbg-lightriver .pagebg-swatch::after{ animation:pbgSwRiver 15s linear infinite; }
+      }
+      @keyframes pbgSwNoteRise{
+        0%{ -webkit-mask-position:0 0; mask-position:0 0; }
+        50%{ -webkit-mask-position:7px -60px; mask-position:7px -60px; }
+        100%{ -webkit-mask-position:0 -120px; mask-position:0 -120px; }
+      }
+      @keyframes pbgSwMist{
+        from{ background-position:0% 0, 100% 0, 30% 0; }
+        to{ background-position:60% 0, 35% 0, 85% 0; }
+      }
+      @keyframes pbgSwSand{
+        from{ background-position:0 -130px, 0 -130px, 0 -170px, 0 -170px; }
+        to{ background-position:0 0, 0 0, 0 0, 0 0; }
+      }
+      @keyframes pbgSwComb{
+        from{ background-position:0% 0%; }
+        to{ background-position:70% 50%; }
+      }
+      @keyframes pbgSwRiver{
+        from{ -webkit-mask-position:0 0; mask-position:0 0; }
+        to{ -webkit-mask-position:-120px 0; mask-position:-120px 0; }
+      }
+
+      /* ============================================================
+         v1.15 — BÊN TRONG SỔ: MẶT THẺ CHUẨN CỦA CHỦ ĐỀ, BỎ TÔNG KHỐI
+         (chốt theo góp ý cuối của thầy: "bên trong lớp cũng vậy
+         luôn, đồng bộ luôn cho khoẻ"). Trước đây ô nút lớp
+         (.class-card), danh sách học sinh (.stu-chip, .m-card,
+         td.name-col, .term-item) bị nhuộm tông riêng theo khối
+         bằng các tỉ lệ pha màu 11% / 21% / 33% — đã BỎ HẲN.
+         Nay mọi mặt trong sổ dùng ĐÚNG mặt thẻ chuẩn của chủ đề
+         đang chọn như hộp thoại nhập mã (.lock-card) và như 3 thẻ
+         sổ khối ở màn chính: nền var(--card) / var(--card-solid),
+         chữ var(--ink) / var(--ink-2), bóng đất nặn mềm của chủ
+         đề — toàn app MỘT tông, đúng cả Sáng lẫn Tối.
+         ============================================================ */
+
+      /* ============================================================
+         7 CHỦ ĐỀ MỚI (đợt 6, v1.15) — khác hoàn toàn 23 mẫu trước:
+         bảng đen phấn trắng, mạch điện tử, giấy origami, cực quang,
+         sóng âm, kính vạn hoa, thư viện cổ điển. Mỗi mẫu một chuyển
+         động riêng ở viền trên hộp thoại (khai ở mục --fx- đợt 6
+         bên dưới). Đủ thẻ xem trước (.demo-24 … .demo-30) + bảng
+         màu toàn app ở cả Sáng / Tối / Tự động-tối như các đợt trước.
+         ============================================================ */
+      /* --- Mẫu 24: Bảng Đen Phấn Trắng — xanh bảng đen, bụi phấn bay --- */
+      .demo-24{ --d-bg:#e9f0e6; --d-card:#f7faf3; --d-ink:#1e3a2a; --d-ink2:#55705f; --d-acc:#2e6b45; --d-acc-ink:#ffffff; --d-soft:#d3e4d2; --d-acc2:#c9930a; --d-soft2:#f7ecc8; --d-shd:rgba(46,107,69,.35); --d-shl:rgba(255,255,255,.92); --d-r:20px; }
+      html[data-theme="dark"] .demo-24{ --d-bg:#0e2417; --d-card:#16301f; --d-ink:#eef6ec; --d-ink2:#a9c4ac; --d-acc:#ffe9a8; --d-acc-ink:#33270a; --d-soft:#1e4028; --d-acc2:#8fd694; --d-soft2:#1d4530; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-chalk{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#1d3a29; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M2 10c8-5 14 3 22-2s14 3 22-2 14 3 22-2 14 3 22-2 12 2 20-1' stroke='%23ffffff' stroke-opacity='.8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.85) 1.1px, transparent 1.9px), radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.7px); background-size:120px 100%, 43px 100%, 67px 100%; background-repeat:repeat-x; background-position:0 center, 8px center, 26px center; }
+      /* --- Mẫu 25: Mạch Điện Tử — xanh mạch in, đường mạch phát sáng --- */
+      .demo-25{ --d-bg:#e2f2ec; --d-card:#f4fbf7; --d-ink:#10382c; --d-ink2:#4d7a6a; --d-acc:#0e7a4f; --d-acc-ink:#ffffff; --d-soft:#c9e9da; --d-acc2:#c2620a; --d-soft2:#f7e3c8; --d-shd:rgba(14,122,79,.35); --d-shl:rgba(255,255,255,.92); --d-r:16px; }
+      html[data-theme="dark"] .demo-25{ --d-bg:#061a12; --d-card:#0b2a1c; --d-ink:#e2f6ec; --d-ink2:#93bcab; --d-acc:#3fd68f; --d-acc-ink:#06231a; --d-soft:#123a28; --d-acc2:#ffb26b; --d-soft2:#47331c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-circuit{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#0b2a1c; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cg fill='none' stroke='%233fd68f' stroke-width='1.5'%3E%3Cpath d='M0 4h34l8 7h30'/%3E%3Cpath d='M56 15V8h24l8-4h32'/%3E%3Cpath d='M14 15V9h20'/%3E%3C/g%3E%3Cg fill='%233fd68f'%3E%3Ccircle cx='72' cy='11' r='2.2'/%3E%3Ccircle cx='80' cy='8' r='2.2'/%3E%3Ccircle cx='34' cy='9' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='42' cy='11' r='1.6'/%3E%3Ccircle cx='88' cy='4' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); background-size:120px 100%; background-repeat:repeat-x; background-position:0 center; }
+      /* --- Mẫu 26: Giấy Origami — giấy trắng gấp nếp, máy bay giấy --- */
+      .demo-26{ --d-bg:#f6f3ec; --d-card:#fffdf8; --d-ink:#33302a; --d-ink2:#7a7466; --d-acc:#c2402e; --d-acc-ink:#ffffff; --d-soft:#f0e4da; --d-acc2:#2f5d8a; --d-soft2:#dde5ef; --d-shd:rgba(120,110,90,.35); --d-shl:rgba(255,255,255,.94); --d-r:20px; }
+      html[data-theme="dark"] .demo-26{ --d-bg:#14161f; --d-card:#1e212e; --d-ink:#f0eee6; --d-ink2:#a8a89e; --d-acc:#ff8a70; --d-acc-ink:#331208; --d-soft:#2c2a33; --d-acc2:#8fb7ff; --d-soft2:#27355c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-origami{ height:15px; margin-bottom:11px; border-radius:8px; background-color:color-mix(in srgb, var(--d-acc2) 10%, var(--d-bg)); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 8L29 1L19 15L15 10Z' fill='%23ffffff' stroke='%23a39a86' stroke-width='1'/%3E%3Cpath d='M15 10L29 1M15 10l-3 4.4' stroke='%23a39a86' stroke-width='.9' fill='none'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 15'%3E%3Cpath d='M2 12c10-7 20 3 30-3s18-2 26 1' stroke='%23a39a86' stroke-opacity='.55' stroke-width='1.2' stroke-dasharray='3 4' fill='none'/%3E%3C/svg%3E"); background-size:26px 100%, 60px 100%; background-repeat:no-repeat, repeat-x; background-position:12% center, 40% center; }
+      /* --- Mẫu 27: Cực Quang Phương Bắc — dải sáng xanh tím uốn lượn --- */
+      .demo-27{ --d-bg:#e6f2f0; --d-card:#f6fbfa; --d-ink:#14332f; --d-ink2:#527a72; --d-acc:#0e7a6d; --d-acc-ink:#ffffff; --d-soft:#cdeae2; --d-acc2:#6d4fc4; --d-soft2:#e2dbf7; --d-shd:rgba(14,122,109,.35); --d-shl:rgba(255,255,255,.92); --d-r:26px; }
+      html[data-theme="dark"] .demo-27{ --d-bg:#050d16; --d-card:#0a1a26; --d-ink:#e6f6f2; --d-ink2:#93b8bc; --d-acc:#4fe3b0; --d-acc-ink:#06231a; --d-soft:#0f3040; --d-acc2:#b79aff; --d-soft2:#2c2149; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-aurora{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#07141f; background-image:linear-gradient(100deg, transparent 4%, rgba(79,227,176,.55) 30%, rgba(110,110,255,.45) 58%, rgba(200,110,255,.35) 78%, transparent 96%), linear-gradient(80deg, transparent 20%, rgba(79,227,176,.28) 50%, rgba(110,110,255,.22) 75%, transparent 95%); background-size:100% 100%, 100% 100%; background-repeat:no-repeat; background-position:center; }
+      /* --- Mẫu 28: Sóng Âm Nhịp Điệu — cột sóng nhạc nhảy theo nhịp --- */
+      .demo-28{ --d-bg:#efeaf8; --d-card:#faf8ff; --d-ink:#2c2145; --d-ink2:#6f6391; --d-acc:#7c3fc4; --d-acc-ink:#ffffff; --d-soft:#e2d6f7; --d-acc2:#e2547e; --d-soft2:#fadbe7; --d-shd:rgba(124,63,196,.35); --d-shl:rgba(255,255,255,.92); --d-r:24px; }
+      html[data-theme="dark"] .demo-28{ --d-bg:#120e24; --d-card:#1d1738; --d-ink:#f0ebfc; --d-ink2:#ada3d4; --d-acc:#c99aff; --d-acc-ink:#241038; --d-soft:#2e2454; --d-acc2:#ff8fb3; --d-soft2:#4a2438; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-eqbars{ height:15px; margin-bottom:11px; border-radius:8px; background-color:color-mix(in srgb, var(--d-acc) 12%, var(--d-bg)); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 15'%3E%3Cg%3E%3Crect x='2' y='8' width='5' height='6' rx='2' fill='%237c3fc4'/%3E%3Crect x='11' y='4' width='5' height='10' rx='2' fill='%23e2547e'/%3E%3Crect x='20' y='9' width='5' height='5' rx='2' fill='%237c3fc4'/%3E%3Crect x='29' y='2' width='5' height='12' rx='2' fill='%232f7fc4'/%3E%3Crect x='38' y='6' width='5' height='8' rx='2' fill='%23e2547e'/%3E%3Crect x='47' y='10' width='5' height='4' rx='2' fill='%237c3fc4'/%3E%3Crect x='56' y='3' width='5' height='11' rx='2' fill='%233f9e57'/%3E%3Crect x='65' y='7' width='5' height='7' rx='2' fill='%23e2547e'/%3E%3Crect x='74' y='5' width='5' height='9' rx='2' fill='%237c3fc4'/%3E%3Crect x='83' y='9' width='5' height='5' rx='2' fill='%23f2b134'/%3E%3C/g%3E%3C/svg%3E"); background-size:92px 100%; background-repeat:repeat-x; background-position:0 center; }
+      /* --- Mẫu 29: Kính Vạn Hoa — hoạ tiết vạn hoa xoay, đổi màu nhẹ --- */
+      .demo-29{ --d-bg:#f7ecf3; --d-card:#fff9fc; --d-ink:#40203a; --d-ink2:#856079; --d-acc:#b03a8c; --d-acc-ink:#ffffff; --d-soft:#f5d5ea; --d-acc2:#2f7fc4; --d-soft2:#d8ecfa; --d-shd:rgba(176,58,140,.35); --d-shl:rgba(255,255,255,.94); --d-r:24px; }
+      html[data-theme="dark"] .demo-29{ --d-bg:#1d0f24; --d-card:#2b1738; --d-ink:#f9ecf7; --d-ink2:#c4a3c9; --d-acc:#ff9ed8; --d-acc-ink:#38102c; --d-soft:#42204f; --d-acc2:#8fd0ff; --d-soft2:#274058; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-kaleido{ height:15px; margin-bottom:11px; border-radius:8px; background:repeating-conic-gradient(from 0deg at 50% 50%, #e2547e 0deg 30deg, #f2b134 30deg 60deg, #3f9e57 60deg 90deg, #2f7fc4 90deg 120deg, #7c3fc4 120deg 150deg, #e2547e 150deg 180deg, #f2b134 180deg 210deg, #3f9e57 210deg 240deg, #2f7fc4 240deg 270deg, #7c3fc4 270deg 300deg, #e2547e 300deg 330deg, #f2b134 330deg 360deg); background-size:34px 34px; background-position:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -6px 8px rgba(0,0,0,.14); }
+      /* --- Mẫu 30: Thư Viện Cổ Điển — gỗ ấm, gáy sách, bụi vàng bay --- */
+      .demo-30{ --d-bg:#f3ead9; --d-card:#fdf8ec; --d-ink:#3a2a16; --d-ink2:#7d6a4c; --d-acc:#8a5a2b; --d-acc-ink:#ffffff; --d-soft:#ecdcbc; --d-acc2:#8c3b2e; --d-soft2:#f0d9d2; --d-shd:rgba(160,120,60,.38); --d-shl:rgba(255,250,238,.92); --d-r:20px; }
+      html[data-theme="dark"] .demo-30{ --d-bg:#17100a; --d-card:#241a10; --d-ink:#f4ead6; --d-ink2:#c2ab84; --d-acc:#e8b06a; --d-acc-ink:#2e1c05; --d-soft:#3a2a16; --d-acc2:#d98a6a; --d-soft2:#472a1c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      .demo-library{ height:15px; margin-bottom:11px; border-radius:8px; background-color:#3a2a16; background-image:repeating-linear-gradient(90deg, #8c3b2e 0 7px, #c98a1b 7px 12px, #2e6b45 12px 19px, #2f5d8a 19px 25px, #7c3fc4 25px 30px, #b03a8c 30px 36px, #0e7a6d 36px 42px), linear-gradient(180deg, transparent 78%, rgba(0,0,0,.45) 78% 100%); background-size:84px 100%, 100% 100%; background-repeat:repeat-x, no-repeat; background-position:0 center, center; }
+      /* Thẻ xem trước đợt 6 ở chế độ Tự động khi hệ thống đang tối */
+      @media (prefers-color-scheme: dark){
+        html[data-theme="auto"] .demo-24{ --d-bg:#0e2417; --d-card:#16301f; --d-ink:#eef6ec; --d-ink2:#a9c4ac; --d-acc:#ffe9a8; --d-acc-ink:#33270a; --d-soft:#1e4028; --d-acc2:#8fd694; --d-soft2:#1d4530; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-25{ --d-bg:#061a12; --d-card:#0b2a1c; --d-ink:#e2f6ec; --d-ink2:#93bcab; --d-acc:#3fd68f; --d-acc-ink:#06231a; --d-soft:#123a28; --d-acc2:#ffb26b; --d-soft2:#47331c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-26{ --d-bg:#14161f; --d-card:#1e212e; --d-ink:#f0eee6; --d-ink2:#a8a89e; --d-acc:#ff8a70; --d-acc-ink:#331208; --d-soft:#2c2a33; --d-acc2:#8fb7ff; --d-soft2:#27355c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-27{ --d-bg:#050d16; --d-card:#0a1a26; --d-ink:#e6f6f2; --d-ink2:#93b8bc; --d-acc:#4fe3b0; --d-acc-ink:#06231a; --d-soft:#0f3040; --d-acc2:#b79aff; --d-soft2:#2c2149; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-28{ --d-bg:#120e24; --d-card:#1d1738; --d-ink:#f0ebfc; --d-ink2:#ada3d4; --d-acc:#c99aff; --d-acc-ink:#241038; --d-soft:#2e2454; --d-acc2:#ff8fb3; --d-soft2:#4a2438; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-29{ --d-bg:#1d0f24; --d-card:#2b1738; --d-ink:#f9ecf7; --d-ink2:#c4a3c9; --d-acc:#ff9ed8; --d-acc-ink:#38102c; --d-soft:#42204f; --d-acc2:#8fd0ff; --d-soft2:#274058; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+        html[data-theme="auto"] .demo-30{ --d-bg:#17100a; --d-card:#241a10; --d-ink:#f4ead6; --d-ink2:#c2ab84; --d-acc:#e8b06a; --d-acc-ink:#2e1c05; --d-soft:#3a2a16; --d-acc2:#d98a6a; --d-soft2:#472a1c; --d-shd:rgba(0,0,0,.55); --d-shl:rgba(255,255,255,.06); }
+      }
+
+      /* Bảng màu TOÀN APP cho 7 chủ đề đợt 6 (Sáng / Tối / Tự động-tối) */
+      html[data-palette="bang-phan"]{
+        --bg:#e9f0e6; --paper:#e9f0e6; --ink:#1e3a2a; --ink-2:#55705f; --ink-3:#55705f;
+        --card:#f7faf3; --card-solid:#f7faf3;
+        --line:color-mix(in srgb, #1e3a2a 14%, #e9f0e6); --line-2:color-mix(in srgb, #1e3a2a 28%, #e9f0e6);
+        --accent:#2e6b45; --accent-2:color-mix(in srgb, #2e6b45 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#2e6b45;
+        --accent-soft:#d3e4d2; --accent-soft-2:color-mix(in srgb, #2e6b45 30%, #e9f0e6);
+        --neu-out:8px 8px 18px rgba(46,107,69,.35), -8px -8px 18px rgba(255,255,255,.92);
+        --neu-out-sm:5px 5px 11px rgba(46,107,69,.35), -5px -5px 11px rgba(255,255,255,.92);
+        --neu-in:inset 4px 4px 9px rgba(46,107,69,.35), inset -4px -4px 9px rgba(255,255,255,.92);
+        --neu-in-sm:inset 3px 3px 6px rgba(46,107,69,.35), inset -3px -3px 6px rgba(255,255,255,.92);
+        --radius:22px;
+      }
+      html[data-palette="bang-phan"][data-theme="dark"]{
+        --bg:#0e2417; --paper:#0e2417; --ink:#eef6ec; --ink-2:#a9c4ac; --ink-3:#a9c4ac;
+        --card:#16301f; --card-solid:#16301f;
+        --line:color-mix(in srgb, #eef6ec 15%, #0e2417); --line-2:color-mix(in srgb, #eef6ec 30%, #0e2417);
+        --accent:#ffe9a8; --accent-2:color-mix(in srgb, #ffe9a8 72%, #ffffff); --accent-ink:#33270a; --btn-bg:#2e6b45;
+        --accent-soft:#1e4028; --accent-soft-2:color-mix(in srgb, #ffe9a8 30%, #0e2417);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:22px;
+      }
+      html[data-palette="mach-dien"]{
+        --bg:#e2f2ec; --paper:#e2f2ec; --ink:#10382c; --ink-2:#4d7a6a; --ink-3:#4d7a6a;
+        --card:#f4fbf7; --card-solid:#f4fbf7;
+        --line:color-mix(in srgb, #10382c 14%, #e2f2ec); --line-2:color-mix(in srgb, #10382c 28%, #e2f2ec);
+        --accent:#0e7a4f; --accent-2:color-mix(in srgb, #0e7a4f 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#0e7a4f;
+        --accent-soft:#c9e9da; --accent-soft-2:color-mix(in srgb, #0e7a4f 30%, #e2f2ec);
+        --neu-out:8px 8px 18px rgba(14,122,79,.35), -8px -8px 18px rgba(255,255,255,.92);
+        --neu-out-sm:5px 5px 11px rgba(14,122,79,.35), -5px -5px 11px rgba(255,255,255,.92);
+        --neu-in:inset 4px 4px 9px rgba(14,122,79,.35), inset -4px -4px 9px rgba(255,255,255,.92);
+        --neu-in-sm:inset 3px 3px 6px rgba(14,122,79,.35), inset -3px -3px 6px rgba(255,255,255,.92);
+        --radius:18px;
+      }
+      html[data-palette="mach-dien"][data-theme="dark"]{
+        --bg:#061a12; --paper:#061a12; --ink:#e2f6ec; --ink-2:#93bcab; --ink-3:#93bcab;
+        --card:#0b2a1c; --card-solid:#0b2a1c;
+        --line:color-mix(in srgb, #e2f6ec 15%, #061a12); --line-2:color-mix(in srgb, #e2f6ec 30%, #061a12);
+        --accent:#3fd68f; --accent-2:color-mix(in srgb, #3fd68f 72%, #ffffff); --accent-ink:#06231a; --btn-bg:#0e7a4f;
+        --accent-soft:#123a28; --accent-soft-2:color-mix(in srgb, #3fd68f 30%, #061a12);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:18px;
+      }
+      html[data-palette="origami"]{
+        --bg:#f6f3ec; --paper:#f6f3ec; --ink:#33302a; --ink-2:#7a7466; --ink-3:#7a7466;
+        --card:#fffdf8; --card-solid:#fffdf8;
+        --line:color-mix(in srgb, #33302a 14%, #f6f3ec); --line-2:color-mix(in srgb, #33302a 28%, #f6f3ec);
+        --accent:#c2402e; --accent-2:color-mix(in srgb, #c2402e 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#c2402e;
+        --accent-soft:#f0e4da; --accent-soft-2:color-mix(in srgb, #c2402e 30%, #f6f3ec);
+        --neu-out:8px 8px 18px rgba(120,110,90,.35), -8px -8px 18px rgba(255,255,255,.94);
+        --neu-out-sm:5px 5px 11px rgba(120,110,90,.35), -5px -5px 11px rgba(255,255,255,.94);
+        --neu-in:inset 4px 4px 9px rgba(120,110,90,.35), inset -4px -4px 9px rgba(255,255,255,.94);
+        --neu-in-sm:inset 3px 3px 6px rgba(120,110,90,.35), inset -3px -3px 6px rgba(255,255,255,.94);
+        --radius:22px;
+      }
+      html[data-palette="origami"][data-theme="dark"]{
+        --bg:#14161f; --paper:#14161f; --ink:#f0eee6; --ink-2:#a8a89e; --ink-3:#a8a89e;
+        --card:#1e212e; --card-solid:#1e212e;
+        --line:color-mix(in srgb, #f0eee6 15%, #14161f); --line-2:color-mix(in srgb, #f0eee6 30%, #14161f);
+        --accent:#ff8a70; --accent-2:color-mix(in srgb, #ff8a70 72%, #ffffff); --accent-ink:#331208; --btn-bg:#c2402e;
+        --accent-soft:#2c2a33; --accent-soft-2:color-mix(in srgb, #ff8a70 30%, #14161f);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:22px;
+      }
+      html[data-palette="cuc-quang"]{
+        --bg:#e6f2f0; --paper:#e6f2f0; --ink:#14332f; --ink-2:#527a72; --ink-3:#527a72;
+        --card:#f6fbfa; --card-solid:#f6fbfa;
+        --line:color-mix(in srgb, #14332f 14%, #e6f2f0); --line-2:color-mix(in srgb, #14332f 28%, #e6f2f0);
+        --accent:#0e7a6d; --accent-2:color-mix(in srgb, #0e7a6d 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#0e7a6d;
+        --accent-soft:#cdeae2; --accent-soft-2:color-mix(in srgb, #0e7a6d 30%, #e6f2f0);
+        --neu-out:8px 8px 18px rgba(14,122,109,.35), -8px -8px 18px rgba(255,255,255,.92);
+        --neu-out-sm:5px 5px 11px rgba(14,122,109,.35), -5px -5px 11px rgba(255,255,255,.92);
+        --neu-in:inset 4px 4px 9px rgba(14,122,109,.35), inset -4px -4px 9px rgba(255,255,255,.92);
+        --neu-in-sm:inset 3px 3px 6px rgba(14,122,109,.35), inset -3px -3px 6px rgba(255,255,255,.92);
+        --radius:26px;
+      }
+      html[data-palette="cuc-quang"][data-theme="dark"]{
+        --bg:#050d16; --paper:#050d16; --ink:#e6f6f2; --ink-2:#93b8bc; --ink-3:#93b8bc;
+        --card:#0a1a26; --card-solid:#0a1a26;
+        --line:color-mix(in srgb, #e6f6f2 15%, #050d16); --line-2:color-mix(in srgb, #e6f6f2 30%, #050d16);
+        --accent:#4fe3b0; --accent-2:color-mix(in srgb, #4fe3b0 72%, #ffffff); --accent-ink:#06231a; --btn-bg:#0e7a6d;
+        --accent-soft:#0f3040; --accent-soft-2:color-mix(in srgb, #4fe3b0 30%, #050d16);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:26px;
+      }
+      html[data-palette="song-am"]{
+        --bg:#efeaf8; --paper:#efeaf8; --ink:#2c2145; --ink-2:#6f6391; --ink-3:#6f6391;
+        --card:#faf8ff; --card-solid:#faf8ff;
+        --line:color-mix(in srgb, #2c2145 14%, #efeaf8); --line-2:color-mix(in srgb, #2c2145 28%, #efeaf8);
+        --accent:#7c3fc4; --accent-2:color-mix(in srgb, #7c3fc4 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#7c3fc4;
+        --accent-soft:#e2d6f7; --accent-soft-2:color-mix(in srgb, #7c3fc4 30%, #efeaf8);
+        --neu-out:8px 8px 18px rgba(124,63,196,.35), -8px -8px 18px rgba(255,255,255,.92);
+        --neu-out-sm:5px 5px 11px rgba(124,63,196,.35), -5px -5px 11px rgba(255,255,255,.92);
+        --neu-in:inset 4px 4px 9px rgba(124,63,196,.35), inset -4px -4px 9px rgba(255,255,255,.92);
+        --neu-in-sm:inset 3px 3px 6px rgba(124,63,196,.35), inset -3px -3px 6px rgba(255,255,255,.92);
+        --radius:24px;
+      }
+      html[data-palette="song-am"][data-theme="dark"]{
+        --bg:#120e24; --paper:#120e24; --ink:#f0ebfc; --ink-2:#ada3d4; --ink-3:#ada3d4;
+        --card:#1d1738; --card-solid:#1d1738;
+        --line:color-mix(in srgb, #f0ebfc 15%, #120e24); --line-2:color-mix(in srgb, #f0ebfc 30%, #120e24);
+        --accent:#c99aff; --accent-2:color-mix(in srgb, #c99aff 72%, #ffffff); --accent-ink:#241038; --btn-bg:#7c3fc4;
+        --accent-soft:#2e2454; --accent-soft-2:color-mix(in srgb, #c99aff 30%, #120e24);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:24px;
+      }
+      html[data-palette="van-hoa"]{
+        --bg:#f7ecf3; --paper:#f7ecf3; --ink:#40203a; --ink-2:#856079; --ink-3:#856079;
+        --card:#fff9fc; --card-solid:#fff9fc;
+        --line:color-mix(in srgb, #40203a 14%, #f7ecf3); --line-2:color-mix(in srgb, #40203a 28%, #f7ecf3);
+        --accent:#b03a8c; --accent-2:color-mix(in srgb, #b03a8c 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#b03a8c;
+        --accent-soft:#f5d5ea; --accent-soft-2:color-mix(in srgb, #b03a8c 30%, #f7ecf3);
+        --neu-out:8px 8px 18px rgba(176,58,140,.35), -8px -8px 18px rgba(255,255,255,.94);
+        --neu-out-sm:5px 5px 11px rgba(176,58,140,.35), -5px -5px 11px rgba(255,255,255,.94);
+        --neu-in:inset 4px 4px 9px rgba(176,58,140,.35), inset -4px -4px 9px rgba(255,255,255,.94);
+        --neu-in-sm:inset 3px 3px 6px rgba(176,58,140,.35), inset -3px -3px 6px rgba(255,255,255,.94);
+        --radius:24px;
+      }
+      html[data-palette="van-hoa"][data-theme="dark"]{
+        --bg:#1d0f24; --paper:#1d0f24; --ink:#f9ecf7; --ink-2:#c4a3c9; --ink-3:#c4a3c9;
+        --card:#2b1738; --card-solid:#2b1738;
+        --line:color-mix(in srgb, #f9ecf7 15%, #1d0f24); --line-2:color-mix(in srgb, #f9ecf7 30%, #1d0f24);
+        --accent:#ff9ed8; --accent-2:color-mix(in srgb, #ff9ed8 72%, #ffffff); --accent-ink:#38102c; --btn-bg:#b03a8c;
+        --accent-soft:#42204f; --accent-soft-2:color-mix(in srgb, #ff9ed8 30%, #1d0f24);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:24px;
+      }
+      html[data-palette="thu-vien"]{
+        --bg:#f3ead9; --paper:#f3ead9; --ink:#3a2a16; --ink-2:#7d6a4c; --ink-3:#7d6a4c;
+        --card:#fdf8ec; --card-solid:#fdf8ec;
+        --line:color-mix(in srgb, #3a2a16 14%, #f3ead9); --line-2:color-mix(in srgb, #3a2a16 28%, #f3ead9);
+        --accent:#8a5a2b; --accent-2:color-mix(in srgb, #8a5a2b 72%, #ffffff); --accent-ink:#ffffff; --btn-bg:#8a5a2b;
+        --accent-soft:#ecdcbc; --accent-soft-2:color-mix(in srgb, #8a5a2b 30%, #f3ead9);
+        --neu-out:8px 8px 18px rgba(160,120,60,.38), -8px -8px 18px rgba(255,250,238,.92);
+        --neu-out-sm:5px 5px 11px rgba(160,120,60,.38), -5px -5px 11px rgba(255,250,238,.92);
+        --neu-in:inset 4px 4px 9px rgba(160,120,60,.38), inset -4px -4px 9px rgba(255,250,238,.92);
+        --neu-in-sm:inset 3px 3px 6px rgba(160,120,60,.38), inset -3px -3px 6px rgba(255,250,238,.92);
+        --radius:22px;
+      }
+      html[data-palette="thu-vien"][data-theme="dark"]{
+        --bg:#17100a; --paper:#17100a; --ink:#f4ead6; --ink-2:#c2ab84; --ink-3:#c2ab84;
+        --card:#241a10; --card-solid:#241a10;
+        --line:color-mix(in srgb, #f4ead6 15%, #17100a); --line-2:color-mix(in srgb, #f4ead6 30%, #17100a);
+        --accent:#e8b06a; --accent-2:color-mix(in srgb, #e8b06a 72%, #ffffff); --accent-ink:#2e1c05; --btn-bg:#8a5a2b;
+        --accent-soft:#3a2a16; --accent-soft-2:color-mix(in srgb, #e8b06a 30%, #17100a);
+        --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+        --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+        --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+        --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+        --radius:22px;
+      }
+      @media (prefers-color-scheme: dark){
+        html[data-palette="bang-phan"][data-theme="auto"]{
+          --bg:#0e2417; --paper:#0e2417; --ink:#eef6ec; --ink-2:#a9c4ac; --ink-3:#a9c4ac;
+          --card:#16301f; --card-solid:#16301f;
+          --line:color-mix(in srgb, #eef6ec 15%, #0e2417); --line-2:color-mix(in srgb, #eef6ec 30%, #0e2417);
+          --accent:#ffe9a8; --accent-2:color-mix(in srgb, #ffe9a8 72%, #ffffff); --accent-ink:#33270a; --btn-bg:#2e6b45;
+          --accent-soft:#1e4028; --accent-soft-2:color-mix(in srgb, #ffe9a8 30%, #0e2417);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:22px;
+        }
+        html[data-palette="mach-dien"][data-theme="auto"]{
+          --bg:#061a12; --paper:#061a12; --ink:#e2f6ec; --ink-2:#93bcab; --ink-3:#93bcab;
+          --card:#0b2a1c; --card-solid:#0b2a1c;
+          --line:color-mix(in srgb, #e2f6ec 15%, #061a12); --line-2:color-mix(in srgb, #e2f6ec 30%, #061a12);
+          --accent:#3fd68f; --accent-2:color-mix(in srgb, #3fd68f 72%, #ffffff); --accent-ink:#06231a; --btn-bg:#0e7a4f;
+          --accent-soft:#123a28; --accent-soft-2:color-mix(in srgb, #3fd68f 30%, #061a12);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:18px;
+        }
+        html[data-palette="origami"][data-theme="auto"]{
+          --bg:#14161f; --paper:#14161f; --ink:#f0eee6; --ink-2:#a8a89e; --ink-3:#a8a89e;
+          --card:#1e212e; --card-solid:#1e212e;
+          --line:color-mix(in srgb, #f0eee6 15%, #14161f); --line-2:color-mix(in srgb, #f0eee6 30%, #14161f);
+          --accent:#ff8a70; --accent-2:color-mix(in srgb, #ff8a70 72%, #ffffff); --accent-ink:#331208; --btn-bg:#c2402e;
+          --accent-soft:#2c2a33; --accent-soft-2:color-mix(in srgb, #ff8a70 30%, #14161f);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:22px;
+        }
+        html[data-palette="cuc-quang"][data-theme="auto"]{
+          --bg:#050d16; --paper:#050d16; --ink:#e6f6f2; --ink-2:#93b8bc; --ink-3:#93b8bc;
+          --card:#0a1a26; --card-solid:#0a1a26;
+          --line:color-mix(in srgb, #e6f6f2 15%, #050d16); --line-2:color-mix(in srgb, #e6f6f2 30%, #050d16);
+          --accent:#4fe3b0; --accent-2:color-mix(in srgb, #4fe3b0 72%, #ffffff); --accent-ink:#06231a; --btn-bg:#0e7a6d;
+          --accent-soft:#0f3040; --accent-soft-2:color-mix(in srgb, #4fe3b0 30%, #050d16);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:26px;
+        }
+        html[data-palette="song-am"][data-theme="auto"]{
+          --bg:#120e24; --paper:#120e24; --ink:#f0ebfc; --ink-2:#ada3d4; --ink-3:#ada3d4;
+          --card:#1d1738; --card-solid:#1d1738;
+          --line:color-mix(in srgb, #f0ebfc 15%, #120e24); --line-2:color-mix(in srgb, #f0ebfc 30%, #120e24);
+          --accent:#c99aff; --accent-2:color-mix(in srgb, #c99aff 72%, #ffffff); --accent-ink:#241038; --btn-bg:#7c3fc4;
+          --accent-soft:#2e2454; --accent-soft-2:color-mix(in srgb, #c99aff 30%, #120e24);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:24px;
+        }
+        html[data-palette="van-hoa"][data-theme="auto"]{
+          --bg:#1d0f24; --paper:#1d0f24; --ink:#f9ecf7; --ink-2:#c4a3c9; --ink-3:#c4a3c9;
+          --card:#2b1738; --card-solid:#2b1738;
+          --line:color-mix(in srgb, #f9ecf7 15%, #1d0f24); --line-2:color-mix(in srgb, #f9ecf7 30%, #1d0f24);
+          --accent:#ff9ed8; --accent-2:color-mix(in srgb, #ff9ed8 72%, #ffffff); --accent-ink:#38102c; --btn-bg:#b03a8c;
+          --accent-soft:#42204f; --accent-soft-2:color-mix(in srgb, #ff9ed8 30%, #1d0f24);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:24px;
+        }
+        html[data-palette="thu-vien"][data-theme="auto"]{
+          --bg:#17100a; --paper:#17100a; --ink:#f4ead6; --ink-2:#c2ab84; --ink-3:#c2ab84;
+          --card:#241a10; --card-solid:#241a10;
+          --line:color-mix(in srgb, #f4ead6 15%, #17100a); --line-2:color-mix(in srgb, #f4ead6 30%, #17100a);
+          --accent:#e8b06a; --accent-2:color-mix(in srgb, #e8b06a 72%, #ffffff); --accent-ink:#2e1c05; --btn-bg:#8a5a2b;
+          --accent-soft:#3a2a16; --accent-soft-2:color-mix(in srgb, #e8b06a 30%, #17100a);
+          --neu-out:8px 8px 18px rgba(0,0,0,.55), -8px -8px 18px rgba(255,255,255,.06);
+          --neu-out-sm:5px 5px 11px rgba(0,0,0,.55), -5px -5px 11px rgba(255,255,255,.06);
+          --neu-in:inset 4px 4px 9px rgba(0,0,0,.55), inset -4px -4px 9px rgba(255,255,255,.06);
+          --neu-in-sm:inset 3px 3px 6px rgba(0,0,0,.55), inset -3px -3px 6px rgba(255,255,255,.06);
+          --radius:22px;
+        }
+      }
+
+      /* --- HIỆU ỨNG ĐỢT 6 (v1.15): mỗi chủ đề một chuyển động riêng ---
+         Bảng Phấn: bụi phấn bay lơ lửng + nét phấn nguệch ngoạc.
+         Mạch Điện: xung sáng chạy dọc đường mạch như tín hiệu điện.
+         Origami: máy bay giấy lướt ngang, nhấp nhô, để lại vệt gấp.
+         Cực Quang: dải sáng xanh – tím uốn lượn và đổi sắc chậm.
+         Sóng Âm: cột sóng nhạc co giãn theo nhịp như đang phát nhạc.
+         Vạn Hoa: hoạ tiết kính màu trôi chậm và đổi sắc theo vòng hue.
+         Thư Viện: gáy sách đứng yên, hạt bụi vàng bay lơ lửng trong nắng.
+         Mọi chuyển động chỉ chạy khi hệ thống KHÔNG chọn giảm chuyển
+         động (khối @media no-preference ở cuối mục này). */
+      html[data-palette="bang-phan"]{
+        --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M2 10c8-5 14 3 22-2s14 3 22-2 14 3 22-2 14 3 22-2 12 2 20-1' stroke='%232e6b45' stroke-opacity='.55' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), radial-gradient(circle, color-mix(in srgb, var(--accent) 50%, transparent) 1.1px, transparent 1.9px), radial-gradient(circle, color-mix(in srgb, var(--accent) 32%, transparent) 1px, transparent 1.7px);
+        --fx-size:120px 100%, 43px 100%, 67px 100%; --fx-repeat:repeat-x; --fx-pos:0 center, 8px center, 26px center; --fx-h:16px;
+      }
+      html[data-palette="bang-phan"][data-theme="dark"]{ --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M2 10c8-5 14 3 22-2s14 3 22-2 14 3 22-2 14 3 22-2 12 2 20-1' stroke='%23ffffff' stroke-opacity='.85' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.9) 1.1px, transparent 1.9px), radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.7px); }
+      html[data-palette="mach-dien"]{
+        --fx-img:linear-gradient(90deg, transparent 30%, rgba(14,122,79,.85) 50%, transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cg fill='none' stroke='%230e7a4f' stroke-opacity='.6' stroke-width='1.5'%3E%3Cpath d='M0 4h34l8 7h30'/%3E%3Cpath d='M56 15V8h24l8-4h32'/%3E%3Cpath d='M14 15V9h20'/%3E%3C/g%3E%3Cg fill='%230e7a4f' fill-opacity='.7'%3E%3Ccircle cx='72' cy='11' r='2.2'/%3E%3Ccircle cx='80' cy='8' r='2.2'/%3E%3Ccircle cx='34' cy='9' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+        --fx-size:170px 100%, 120px 100%; --fx-repeat:no-repeat, repeat-x; --fx-pos:-180px center, 0 center; --fx-h:16px;
+      }
+      html[data-palette="mach-dien"][data-theme="dark"]{ --fx-img:linear-gradient(90deg, transparent 30%, rgba(63,214,143,.95) 50%, transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cg fill='none' stroke='%233fd68f' stroke-opacity='.75' stroke-width='1.5'%3E%3Cpath d='M0 4h34l8 7h30'/%3E%3Cpath d='M56 15V8h24l8-4h32'/%3E%3Cpath d='M14 15V9h20'/%3E%3C/g%3E%3Cg fill='%233fd68f'%3E%3Ccircle cx='72' cy='11' r='2.2'/%3E%3Ccircle cx='80' cy='8' r='2.2'/%3E%3Ccircle cx='34' cy='9' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='42' cy='11' r='1.6'/%3E%3Ccircle cx='88' cy='4' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+      html[data-palette="origami"]{
+        --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M1 8L29 1L19 15L15 10Z' fill='%23ffffff' stroke='%239a927f' stroke-width='1'/%3E%3Cpath d='M15 10L29 1M15 10l-3 4.4' stroke='%239a927f' stroke-width='.9' fill='none'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 15'%3E%3Cpath d='M2 12c10-7 20 3 30-3s18-2 26 1' stroke='%239a927f' stroke-opacity='.5' stroke-width='1.2' stroke-dasharray='3 4' fill='none'/%3E%3C/svg%3E");
+        --fx-size:30px 100%, 60px 100%; --fx-repeat:no-repeat, repeat-x; --fx-pos:-34px center, 0 center; --fx-h:16px;
+      }
+      html[data-palette="cuc-quang"]{
+        --fx-img:linear-gradient(100deg, transparent 4%, rgba(14,122,109,.38) 30%, rgba(109,79,196,.32) 58%, rgba(176,58,140,.26) 78%, transparent 96%), linear-gradient(80deg, transparent 20%, rgba(14,122,109,.22) 50%, rgba(109,79,196,.18) 75%, transparent 95%);
+        --fx-size:220% 100%, 180% 100%; --fx-repeat:no-repeat; --fx-pos:0% center, 100% center; --fx-h:17px;
+      }
+      html[data-palette="cuc-quang"][data-theme="dark"]{ --fx-img:linear-gradient(100deg, transparent 4%, rgba(79,227,176,.55) 30%, rgba(110,110,255,.45) 58%, rgba(200,110,255,.35) 78%, transparent 96%), linear-gradient(80deg, transparent 20%, rgba(79,227,176,.3) 50%, rgba(110,110,255,.24) 75%, transparent 95%); }
+      html[data-palette="song-am"]{
+        --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 15' preserveAspectRatio='none'%3E%3Cg%3E%3Crect x='2' y='8' width='5' height='6' rx='2' fill='%237c3fc4'/%3E%3Crect x='11' y='4' width='5' height='10' rx='2' fill='%23e2547e'/%3E%3Crect x='20' y='9' width='5' height='5' rx='2' fill='%237c3fc4'/%3E%3Crect x='29' y='2' width='5' height='12' rx='2' fill='%232f7fc4'/%3E%3Crect x='38' y='6' width='5' height='8' rx='2' fill='%23e2547e'/%3E%3Crect x='47' y='10' width='5' height='4' rx='2' fill='%237c3fc4'/%3E%3Crect x='56' y='3' width='5' height='11' rx='2' fill='%233f9e57'/%3E%3Crect x='65' y='7' width='5' height='7' rx='2' fill='%23e2547e'/%3E%3Crect x='74' y='5' width='5' height='9' rx='2' fill='%237c3fc4'/%3E%3Crect x='83' y='9' width='5' height='5' rx='2' fill='%23f2b134'/%3E%3C/g%3E%3C/svg%3E");
+        --fx-size:92px 100%; --fx-repeat:repeat-x; --fx-pos:0 center; --fx-h:16px;
+      }
+      html[data-palette="van-hoa"]{
+        --fx-img:repeating-conic-gradient(from 0deg at 50% 50%, rgba(226,84,126,.5) 0deg 30deg, rgba(242,177,52,.5) 30deg 60deg, rgba(63,158,87,.5) 60deg 90deg, rgba(47,127,196,.5) 90deg 120deg, rgba(124,63,196,.5) 120deg 150deg, rgba(226,84,126,.5) 150deg 180deg, rgba(242,177,52,.5) 180deg 210deg, rgba(63,158,87,.5) 210deg 240deg, rgba(47,127,196,.5) 240deg 270deg, rgba(124,63,196,.5) 270deg 300deg, rgba(226,84,126,.5) 300deg 330deg, rgba(242,177,52,.5) 330deg 360deg);
+        --fx-size:44px 44px; --fx-repeat:repeat-x; --fx-pos:0 center; --fx-h:16px;
+      }
+      html[data-palette="thu-vien"]{
+        --fx-img:radial-gradient(circle, rgba(160,110,30,.75) 1.2px, rgba(160,110,30,.28) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(190,140,50,.6) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(140,59,46,.55) 0 7px, rgba(201,138,27,.55) 7px 12px, rgba(46,107,69,.55) 12px 19px, rgba(47,93,138,.55) 19px 25px, rgba(124,63,196,.5) 25px 30px, rgba(176,58,140,.5) 30px 36px, rgba(14,122,109,.55) 36px 42px);
+        --fx-size:83px 100%, 57px 100%, 84px 100%; --fx-repeat:repeat-x; --fx-pos:12px 3px, 38px 9px, 0 center; --fx-h:16px;
+      }
+      html[data-palette="thu-vien"][data-theme="dark"]{ --fx-img:radial-gradient(circle, rgba(255,205,110,.9) 1.2px, rgba(255,180,80,.32) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(255,220,150,.7) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(190,90,70,.6) 0 7px, rgba(230,170,60,.6) 7px 12px, rgba(90,170,110,.6) 12px 19px, rgba(90,140,200,.6) 19px 25px, rgba(160,110,230,.55) 25px 30px, rgba(230,110,180,.55) 30px 36px, rgba(60,200,180,.6) 36px 42px); }
+      /* Hiệu ứng viền đợt 6 ở chế độ Tự động khi hệ thống đang tối */
+      @media (prefers-color-scheme: dark){
+        html[data-palette="bang-phan"][data-theme="auto"]{ --fx-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M2 10c8-5 14 3 22-2s14 3 22-2 14 3 22-2 14 3 22-2 12 2 20-1' stroke='%23ffffff' stroke-opacity='.85' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"), radial-gradient(circle, rgba(255,255,255,.9) 1.1px, transparent 1.9px), radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1.7px); }
+        html[data-palette="mach-dien"][data-theme="auto"]{ --fx-img:linear-gradient(90deg, transparent 30%, rgba(63,214,143,.95) 50%, transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15'%3E%3Cg fill='none' stroke='%233fd68f' stroke-opacity='.75' stroke-width='1.5'%3E%3Cpath d='M0 4h34l8 7h30'/%3E%3Cpath d='M56 15V8h24l8-4h32'/%3E%3Cpath d='M14 15V9h20'/%3E%3C/g%3E%3Cg fill='%233fd68f'%3E%3Ccircle cx='72' cy='11' r='2.2'/%3E%3Ccircle cx='80' cy='8' r='2.2'/%3E%3Ccircle cx='34' cy='9' r='2.2'/%3E%3C/g%3E%3Cg fill='%23ffd166'%3E%3Ccircle cx='42' cy='11' r='1.6'/%3E%3Ccircle cx='88' cy='4' r='1.6'/%3E%3C/g%3E%3C/svg%3E"); }
+        html[data-palette="cuc-quang"][data-theme="auto"]{ --fx-img:linear-gradient(100deg, transparent 4%, rgba(79,227,176,.55) 30%, rgba(110,110,255,.45) 58%, rgba(200,110,255,.35) 78%, transparent 96%), linear-gradient(80deg, transparent 20%, rgba(79,227,176,.3) 50%, rgba(110,110,255,.24) 75%, transparent 95%); }
+        html[data-palette="thu-vien"][data-theme="auto"]{ --fx-img:radial-gradient(circle, rgba(255,205,110,.9) 1.2px, rgba(255,180,80,.32) 2.8px, transparent 4.4px), radial-gradient(circle, rgba(255,220,150,.7) 1px, transparent 2.2px), repeating-linear-gradient(90deg, rgba(190,90,70,.6) 0 7px, rgba(230,170,60,.6) 7px 12px, rgba(90,170,110,.6) 12px 19px, rgba(90,140,200,.6) 19px 25px, rgba(160,110,230,.55) 25px 30px, rgba(230,110,180,.55) 30px 36px, rgba(60,200,180,.6) 36px 42px); }
+      }
+      /* Chuyển động riêng cho 7 chủ đề đợt 6 — chỉ chạy khi hệ thống
+         không chọn giảm chuyển động; nhẹ và chậm, không che chữ. */
+      @media (prefers-reduced-motion: no-preference){
+        html[data-palette="bang-phan"] .sheet::before, html[data-palette="bang-phan"] .dd-menu::before{
+          animation:fxChalkDrift 11s ease-in-out infinite alternate;
+        }
+        html[data-palette="mach-dien"] .sheet::before, html[data-palette="mach-dien"] .dd-menu::before{
+          animation:fxCircuitPulse 5.5s linear infinite;
+        }
+        html[data-palette="origami"] .sheet::before, html[data-palette="origami"] .dd-menu::before{
+          animation:fxPlaneGlide 14s linear infinite;
+        }
+        html[data-palette="cuc-quang"] .sheet::before, html[data-palette="cuc-quang"] .dd-menu::before{
+          animation:fxAuroraSway 12s ease-in-out infinite alternate, fxAuroraHue 18s ease-in-out infinite alternate;
+        }
+        html[data-palette="song-am"] .sheet::before, html[data-palette="song-am"] .dd-menu::before{
+          animation:fxEqBounce 1.15s ease-in-out infinite;
+        }
+        html[data-palette="van-hoa"] .sheet::before, html[data-palette="van-hoa"] .dd-menu::before{
+          animation:fxKaleidoDrift 26s linear infinite, fxKaleidoHue 20s linear infinite;
+        }
+        html[data-palette="thu-vien"] .sheet::before, html[data-palette="thu-vien"] .dd-menu::before{
+          animation:fxDustFloat 13s ease-in-out infinite alternate;
+        }
+      }
+      /* Bụi phấn: hai lớp chấm phấn trôi lững lờ qua lại, nét phấn đứng yên. */
+      @keyframes fxChalkDrift{
+        0%{ background-position:0 center, 8px 5px, 26px 11px; }
+        50%{ background-position:0 center, 20px 11px, 38px 4px; }
+        100%{ background-position:0 center, 32px 6px, 14px 10px; }
+      }
+      /* Mạch điện: vệt sáng tín hiệu chạy từ trái qua phải dọc đường
+         mạch đứng yên, chạy ~60% chu kỳ rồi nghỉ ngoài mép. */
+      @keyframes fxCircuitPulse{
+        0%{ background-position:-180px center, 0 center; }
+        60%{ background-position:calc(100% + 180px) center, 0 center; }
+        100%{ background-position:calc(100% + 180px) center, 0 center; }
+      }
+      /* Origami: máy bay giấy lướt từ trái qua phải, nhấp nhô lên
+         xuống như bị gió nâng; vệt gấp đứt nét đứng yên phía sau. */
+      @keyframes fxPlaneGlide{
+        0%{ background-position:-34px 9px, 0 center; }
+        25%{ background-position:26% 2px, 0 center; }
+        50%{ background-position:52% 10px, 0 center; }
+        75%{ background-position:78% 3px, 0 center; }
+        100%{ background-position:calc(100% + 34px) 8px, 0 center; }
+      }
+      /* Cực quang: hai dải sáng trượt ngược chiều nhau chậm rãi và
+         đổi sắc nhẹ qua vòng hue — uốn lượn như rèm sáng phương bắc. */
+      @keyframes fxAuroraSway{
+        from{ background-position:0% center, 100% center; }
+        to{ background-position:100% center, 0% center; }
+      }
+      @keyframes fxAuroraHue{
+        from{ filter:hue-rotate(-12deg); }
+        to{ filter:hue-rotate(28deg); }
+      }
+      /* Sóng âm: cả dải cột sóng co giãn chiều cao không đều nhịp
+         như đang nhảy theo tiếng nhạc (background-size mô phỏng cột). */
+      @keyframes fxEqBounce{
+        0%,100%{ background-size:92px 62%; }
+        22%{ background-size:92px 100%; }
+        45%{ background-size:92px 74%; }
+        68%{ background-size:92px 96%; }
+        84%{ background-size:92px 68%; }
+      }
+      /* Vạn hoa: hoạ tiết trôi chậm hết một ô kính rồi lặp liền, sắc
+         màu quay đủ vòng hue rất chậm — xoay mà không chóng mặt. */
+      @keyframes fxKaleidoDrift{
+        from{ background-position:0 center; }
+        to{ background-position:44px center; }
+      }
+      @keyframes fxKaleidoHue{
+        from{ filter:hue-rotate(0deg); }
+        to{ filter:hue-rotate(360deg); }
+      }
+      /* Thư viện: hạt bụi vàng trôi lơ lửng lên xuống rất chậm trên
+         hàng gáy sách đứng yên — như bụi trong vệt nắng chiều. */
+      @keyframes fxDustFloat{
+        0%{ background-position:12px 3px, 38px 9px, 0 center; }
+        50%{ background-position:22px 10px, 30px 2px, 0 center; }
+        100%{ background-position:6px 6px, 46px 8px, 0 center; }
+      }
+
+      /* --- VIỆC 2: lưới chọn lớp trên màn RỘNG (iPad / máy tính) ---
+         Trước đây lưới dùng auto-fill minmax(128px,1fr) nên trên
+         iPad 7 ô lớp của Khối 3 dồn thành MỘT hàng ngang, phía
+         dưới trống huơ. Nay từ 768px trở lên lưới chốt đúng 4 CỘT:
+         Khối 3 (7 lớp) = 4 trên + 3 dưới, Khối 4 (8 lớp) = 4 + 4,
+         Khối 5 (6 lớp) = 4 + 2 — mọi ô TO ĐỀU nhau (grid-auto-rows
+         1fr cho hai hàng cao bằng nhau, nội dung căn giữa), lấp
+         đầy chiều ngang cho cân đối. Dưới 768px (điện thoại) giữ nguyên bố cục lưới nhỏ như hiện tại. */
+      @media (min-width:768px){
+        .class-grid{ grid-template-columns:repeat(4,1fr); grid-auto-rows:1fr; gap:16px; }
+        .class-card{
+          min-height:148px; padding:22px 14px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center;
+        }
+        .class-card .c-name{ font-size:1.85rem; }
+        .class-card .c-meta{ font-size:.92rem; }
+      }
     </style>
     <style>
       /* ---------- Màn khóa mã PIN (mở sổ) + trạng thái khóa ----------
@@ -2540,6 +3635,102 @@
       }
       .house-badge svg{ width:15px; height:15px; flex:none; }
     </style>
+    <style>
+      /* v1.15 — CHỐT CUỐI (theo quyết định của thầy): bỏ hẳn hiệu
+         ứng kính lỏng VÀ cơ chế tạm dừng hiệu ứng khi cuộn/bấm của
+         bản vá hiệu năng — nền trang động (Mưa Mã Số, Tuyết Rơi,
+         Mây Trôi...) chạy lại bình thường ở mọi lúc, thao tác bấm
+         phản hồi nhanh như trạng thái trước khi có kính. Chỉ giữ
+         touch-action để bỏ độ trễ chạm 300ms trên nút bấm. */
+      button, [role="button"], a, summary{ touch-action:manipulation; }
+    </style>
+    <style>
+      /* ============================================================
+         v1.15 — CÁC GÓP Ý CUỐI CỦA THẦY (sau khi bỏ liquid glass,
+         giữ nguyên "nền giao diện cửa sổ ban đầu"):
+
+         VIỆC 1 — ĐÃ GỠ THEO Ý THẦY (bản thử viền lồi bị chê xấu):
+         vành bevel đậm kiểu SAVE / CANCEL (biến --rim-*, bóng
+         inset mép trên-trái sáng / mép dưới-phải tối trên mọi
+         nút/ô nổi, vệt gradient dọc trên nút có màu, vành phủ
+         ::before của thẻ khối, vành của thẻ xem trước chủ đề) đã
+         bị XOÁ SẠCH — giao diện trở lại Đất Nặn Mềm nguyên bản:
+         mọi bảng/nút chỉ còn bóng đôi mềm --neu-out /
+         --neu-out-sm của từng chủ đề, viền nhạt cùng tông, không
+         còn vành đen bóng ở bất kỳ mép nào. Đặc biệt đúng 2 chỗ
+         thầy khoanh chữ L: (a) hông phải + đáy dưới của bảng hộp
+         thoại (.lock-card cổng mã nhà / màn PIN, .sheet các hộp
+         thoại, .toast, .dd-menu) và (b) các ô nút bên trong
+         ("Vào sổ", "Tiếng Việt"/"English", nút trong hộp thoại)
+         — trước đây vệt tối cứng của vành inset nằm đúng ở mép
+         phải + mép đáy, đậm và bóng hơn hẳn mép trên/mép trái;
+         nay không còn lớp inset nào, 4 mép chỉ có cùng một bóng
+         đất nặn mềm, nhạt, suy từ chính bảng màu của chủ đề đang
+         chọn (không màu đen cố định, không backdrop-filter) nên
+         đều và đồng bộ với nền ô ở cả Sáng lẫn Tối, cả 30 chủ đề.
+         Ô nhập / ô lún (ô mã nhà, ô PIN, ô tìm kiếm, ô chọn
+         tháng...) giữ nguyên bóng lún đẹp như cũ, không đụng.
+
+         VIỆC 2 — ĐÃ THAY BẰNG ĐỒNG BỘ MẶT THẺ CHUẨN (góp ý cuối
+         của thầy: 3 sổ khối + bên trong lớp về đúng tông hộp thoại
+         nhập mã): toàn bộ cơ chế nhuộm tông theo khối (các biến
+         tông khối với tỉ lệ pha màu riêng 11% / 21% / 33% và mọi
+         quy tắc chữ / nền theo khối) đã BỎ HẲN. Thẻ 3 khối, ô nút
+         lớp, danh sách học sinh, bảng thuộc tính học sinh, thẻ
+         tháng, thẻ nhận xét và các hộp thoại nay đều dùng mặt thẻ
+         chuẩn của chủ đề đang chọn như .lock-card: nền var(--card)
+         / var(--card-solid), chữ var(--ink) / var(--ink-2), bóng
+         đất nặn mềm của chủ đề — toàn app một tông, Sáng lẫn Tối.
+
+         VIỆC 4 — THẺ CHỦ ĐỀ HẾT "SẠN" Ở VIỀN TRONG (khối riêng
+         ở cuối mục này).
+         ============================================================ */
+
+      /* --- VIỆC 2 (đã gỡ): không còn quy tắc tông khối nào ở đây
+         nữa — mọi thẻ / ô / hộp thoại trong sổ dùng mặt thẻ chuẩn
+         của chủ đề như hộp thoại nhập mã (xem ghi chú đầu khối). --- */
+
+      /* --- VIỆC 3 (phần CSS): các đoạn mô tả ở màn mở đầu và hai
+         màn cổng tự CÂN DÒNG — không còn từ lẻ rớt xuống một dòng
+         riêng (phần chữ: nối cứng "điểm số." / "khoá lại." bằng
+         khoảng trắng không ngắt dòng ngay trong câu chữ) --- */
+      .app-sub, .lock-sub, .scene-caption{ text-wrap:balance; }
+
+      /* --- VIỆC 4: thẻ chủ đề hết "sạn" ở viền trong ---
+         Trước đây khung xem trước (.demo-stage) dùng bán kính bo
+         20px trong khi thẻ bo 26px và chỉ đệm 16px: hai đường cong
+         không đồng tâm nên góc nhìn lệch nhau; thêm bóng ngoài của
+         thẻ bị rãnh cuộn (.theme-track, overflow-x:auto) CẮT PHẲNG
+         ở mép trái/phải + trên/dưới — vệt cắt đó chính là "sạn"
+         thầy khoanh ở 2 mép thẻ. Nay:
+         (1) rãnh cuộn có đệm dọc 10px tự triệt tiêu bằng margin
+             âm — bóng thẻ có chỗ thở đủ 4 phía, bố cục và phép
+             tính cuộn ngang của JS không đổi (chỉ đụng trục dọc);
+             riêng bóng NGANG của thẻ thu vào trong bằng spread âm
+             để không còn bị mép rãnh cắt.
+         (2) thẻ đệm đều 18px cả 4 phía và overflow:hidden — khung
+             xem trước nằm gọn trong viền thẻ, không tràn/lệch.
+         (3) bán kính khung xem trước = bán kính thẻ − đệm (đồng
+             tâm tuyệt đối): thẻ 26 → khung 8... lấy qua biến
+             --d-card-r khai theo từng mẫu (mặc định 26, mẫu 7 bo
+             34, mẫu 8 bo 14); riêng mẫu 2 giữ góc bo lệch làm
+             dấu ấn riêng như thiết kế gốc. */
+      .theme-carousel{ padding-top:22px; padding-bottom:22px; }
+      .theme-track{ padding-top:10px; padding-bottom:10px; margin-top:-10px; margin-bottom:-10px; }
+      .theme-track .demo-card{
+        --d-card-r:26px;
+        padding:18px; overflow:hidden;
+        box-shadow:0 12px 20px -8px var(--d-shd), 0 -8px 16px -8px var(--d-shl);
+      }
+      .theme-track .demo-7{ --d-card-r:34px; }
+      .theme-track .demo-8{ --d-card-r:14px; }
+      .theme-track .demo-card.sel{
+        box-shadow:inset 0 0 0 3px var(--d-acc), 0 12px 20px -8px var(--d-shd), 0 -8px 16px -8px var(--d-shl);
+      }
+      .theme-track .demo-stage{ border-radius:max(8px, calc(var(--d-card-r) - 18px)); }
+      .theme-track .demo-2 .demo-stage{ border-radius:30px 30px 30px 8px; }
+      .theme-track .pbg-card{ box-shadow:0 10px 16px -8px color-mix(in srgb, var(--ink) 25%, transparent); }
+    </style>
   </head>
   <body class="locked">
     <!-- ============ CỔNG MÃ NHÀ (lớp khoá ngoài cùng) ============ -->
@@ -2550,7 +3741,7 @@
         <div class="school-2">HUỲNH NGỌC HUỆ</div>
         <span class="house-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><rect x="10" y="14.5" width="4" height="5" rx="1"/></svg><span data-i18n="houseBadge">Cổng mã nhà · Chỉ chủ sở hữu</span></span>
         <h1 class="lock-title" id="houseTitle" data-i18n="houseTitle">Nhập mã nhà để vào sổ</h1>
-        <p class="lock-sub" data-i18n="houseSub">Sổ chỉ dành cho chủ sở hữu. Nhập mã nhà của thầy để vào — đúng mã mới tới bước mã PIN mở két dữ liệu. Tải lại trang hay đóng tab mở lại, cổng sẽ khoá lại.</p>
+        <p class="lock-sub" data-i18n="houseSub">Sổ chỉ dành cho chủ sở hữu. Nhập mã nhà của thầy để vào — đúng mã mới tới bước mã PIN mở két dữ liệu. Tải lại trang hay đóng tab mở lại, cổng sẽ khoá lại.</p>
         <form id="houseForm" novalidate>
           <input class="house-input" id="houseInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••••••" aria-label="Mã nhà" data-i18n-al="houseAria" />
           <p class="lock-err hidden" id="houseError" role="alert"></p>
@@ -2572,7 +3763,7 @@
         <div class="school-1">TRƯỜNG TIỂU HỌC</div>
         <div class="school-2">HUỲNH NGỌC HUỆ</div>
         <h1 class="lock-title" id="lockTitle" data-i18n="pinTitle">Nhập mã PIN để mở sổ</h1>
-        <p class="lock-sub" data-i18n="pinSub">Sổ được khoá để bảo vệ dữ liệu học sinh. Nhập mã PIN 6 số của thầy để mở sổ trong phiên này — đóng tab rồi mở lại, sổ sẽ khoá lại.</p>
+        <p class="lock-sub" data-i18n="pinSub">Sổ được khoá để bảo vệ dữ liệu học sinh. Nhập mã PIN 6 số của thầy để mở sổ trong phiên này — đóng tab rồi mở lại, sổ sẽ khoá lại.</p>
         <form id="pinForm" novalidate>
           <input class="pin-input" id="pinInput" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="6" placeholder="••••••" aria-label="Mã PIN 6 số" data-i18n-al="pinAria" />
           <input class="pin-input hidden" id="pinInput2" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="6" placeholder="••••••" aria-label="Nhập lại mã PIN để xác nhận" data-i18n-al="pinConfirmAria" />
@@ -2626,7 +3817,7 @@
           <div class="school-1">TRƯỜNG TIỂU HỌC</div>
           <div class="school-2">HUỲNH NGỌC HUỆ</div>
           <h1 class="app-title" data-i18n-html="appTitle">Sổ Theo Dõi <span class="hl">Học Sinh</span></h1>
-          <p class="app-sub" data-i18n="appSub">Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.</p>
+          <p class="app-sub" data-i18n="appSub">Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.</p>
         </div>
 
         <div class="khoi-grid" id="khoiGrid"></div>
@@ -2874,6 +4065,20 @@
         </div>
 
         <div class="card set-block">
+          <h3 data-i18n="pageBgTitle">Nền trang</h3>
+          <p data-i18n="pageBgDesc">Đổi hoạ tiết nền của trang (không phải chủ đề màu): mỗi nền đều có chuyển động nhẹ riêng. Vuốt ngang (hoặc bấm nút mũi tên) để xem từng nền, bấm “Dùng nền này” là nền cả sổ đổi ngay, vẫn mờ nhẹ để chữ đọc rõ ở cả chế độ Sáng lẫn Tối. Lựa chọn được ghi nhớ trong tệp sao lưu JSON như chủ đề.</p>
+          <div class="theme-carousel pbg-carousel" id="pageBgCarousel">
+            <div class="theme-track" id="pageBgTrack" role="group" aria-label="Danh sách nền trang — vuốt ngang để xem nền khác" data-i18n-al="pageBgTrackAria"></div>
+            <div class="theme-navrow">
+              <button class="theme-arrow" id="pageBgPrev" type="button" aria-label="Nền trang trước" data-i18n-al="pageBgPrevAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="theme-dots" id="pageBgDots" role="group" aria-label="Chọn nhanh nền trang theo số thứ tự" data-i18n-al="pageBgDotsAria"></div>
+              <span class="theme-count" id="pageBgCount" aria-live="polite"></span>
+              <button class="theme-arrow" id="pageBgNext" type="button" aria-label="Nền trang tiếp theo" data-i18n-al="pageBgNextAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card set-block">
           <h3 data-i18n="syncTitle">Đồng bộ Drive</h3>
           <p data-i18n="syncDesc">Sổ chạy offline như thường; khi có mạng, thầy đồng bộ toàn bộ dữ liệu sổ (ghi nhận theo tháng, mức tháng, nhận xét, chủ đề và ngôn ngữ đang chọn) lên Google Drive qua Apps Script — đúng chuẩn nhà như các sản phẩm 001/003. Cách sao lưu bằng tệp JSON qua USB ở mục trên vẫn giữ nguyên. Mỗi lần đồng bộ lên, bản dữ liệu cũ trên Drive được lưu thành một tệp “bản sao an toàn” có đóng dấu thời gian trước khi ghi đè; mỗi lần tải về, sổ cũng tự xuất một tệp sao lưu an toàn của dữ liệu hiện tại trước khi thay thế.</p>
           <div id="syncUrlBox">
@@ -2992,7 +4197,7 @@
         <div class="card set-block">
           <h3 data-i18n="infoTitle">Thông tin</h3>
           <p data-i18n-html="infoAuthor">Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />
-          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.14. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
+          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.15. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
           <button class="fold-toggle sub" id="basisToggle" type="button" aria-expanded="false" aria-controls="basisBody">
             <span>Cách sổ này bám thông tư</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -3272,7 +4477,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         viewKhoi:"Chọn lớp", viewStudent:"Hồ sơ học sinh", viewSettings:"Cài đặt & dữ liệu",
         profileOf:"Hồ sơ · {name}",
         appTitle:"Sổ Theo Dõi <span class=\"hl\">Học Sinh</span>",
-        appSub:"Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.",
+        appSub:"Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.",
         footAuthorLbl:"Tác giả:", footRoleLbl:"Chức vụ:", footRoleVal:"Giáo viên Tin học",
         searchTitle:"Tìm học sinh", searchHint:"Gõ vài chữ trong tên — tìm trong cả 21 lớp, bấm vào tên để mở hồ sơ của em.",
         searchPh:"Ví dụ: Gia Hân, Minh Khang…",
@@ -3306,6 +4511,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         themeTitle:"Chủ đề",
         themeDesc:"Đổi “áo” cho toàn bộ sổ bằng các mẫu Đất Nặn Mềm đã làm sẵn. Bấm <b>Dùng chủ đề này</b> là giao diện cả sổ đổi sang mẫu đó ngay (cả chế độ Sáng lẫn Tối) và lựa chọn được ghi nhớ trong tệp sao lưu JSON. <b>Vuốt ngang</b> (hoặc bấm nút mũi tên) để qua chủ đề kế tiếp — vuốt hết chủ đề cuối sẽ quay vòng về chủ đề đầu tiên; bấm vào chấm tròn bên dưới để nhảy thẳng tới chủ đề đó.",
         themePrevAria:"Chủ đề trước", themeNextAria:"Chủ đề tiếp theo", themeDotsAria:"Chọn nhanh chủ đề theo số thứ tự",
+        pageBgTitle:"Nền trang",
+        pageBgDesc:"Đổi hoạ tiết nền của trang (không phải chủ đề màu): mỗi nền đều có chuyển động nhẹ riêng. Vuốt ngang (hoặc bấm nút mũi tên) để xem từng nền, bấm “Dùng nền này” là nền cả sổ đổi ngay, vẫn mờ nhẹ để chữ đọc rõ ở cả chế độ Sáng lẫn Tối. Lựa chọn được ghi nhớ trong tệp sao lưu JSON như chủ đề.",
+        pageBgChanged:"Đã đổi nền trang: {name}", pageBgAria:"Danh sách nền trang",
+        pageBgUseBtn:"Dùng nền này", pageBgCurrentBtn:"Đang dùng nền này",
+        pageBgPrevAria:"Nền trang trước", pageBgNextAria:"Nền trang tiếp theo",
+        pageBgDotsAria:"Chọn nhanh nền trang theo số thứ tự",
+        pageBgTrackAria:"Danh sách nền trang — vuốt ngang để xem nền khác",
+        pageBgDotAria:"Xem nền trang {i}: {name}",
         syncTitle:"Đồng bộ Drive",
         syncDesc:"Sổ chạy offline như thường; khi có mạng, thầy đồng bộ toàn bộ dữ liệu sổ (ghi nhận theo tháng, mức tháng, nhận xét, chủ đề và ngôn ngữ đang chọn) lên Google Drive qua Apps Script — đúng chuẩn nhà như các sản phẩm 001/003. Cách sao lưu bằng tệp JSON qua USB ở mục trên vẫn giữ nguyên. Mỗi lần đồng bộ lên, bản dữ liệu cũ trên Drive được lưu thành một tệp “bản sao an toàn” có đóng dấu thời gian trước khi ghi đè; mỗi lần tải về, sổ cũng tự xuất một tệp sao lưu an toàn của dữ liệu hiện tại trước khi thay thế.",
         syncUrlLbl:"Địa chỉ Apps Script (Web app, đuôi /exec)", btnChangeSyncUrl:"Đổi địa chỉ đồng bộ", btnSyncUp:"Đồng bộ lên Drive", btnSyncDown:"Tải về từ Drive",
@@ -3342,7 +4555,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Xoá toàn bộ lượt ghi nhận, mức tháng và nhận xét của năm học này, giữ nguyên danh sách 21 lớp nạp sẵn để bắt đầu năm mới.",
         btnResetYear:"Xoá dữ liệu năm học này",
         infoTitle:"Thông tin",
-        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.14. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
+        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.15. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
         btnOpenProfile:"Mở hồ sơ của em", close:"Đóng",
         cellMucLbl:"Mức tháng (thầy chốt)", mucRT:"Rất tốt", mucT:"Tốt", mucCG:"Cần cố gắng", mucEmpty:"Để trống (—)",
         cellCmtLbl:"Nhận xét tháng — bấm chọn một câu", cellCmtCustomLbl:"Hoặc viết câu riêng",
@@ -3434,7 +4647,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         copyCodeOk:"Đã chép đoạn mã Apps Script.",
         copyCodeFail:"Không chép tự động được — thầy bôi đen đoạn mã trong ô để chép tay.",
         pinTitle:"Nhập mã PIN để mở sổ",
-        pinSub:"Sổ được khoá để bảo vệ dữ liệu học sinh. Nhập mã PIN 6 số của thầy để mở sổ trong phiên này — đóng tab rồi mở lại, sổ sẽ khoá lại.",
+        pinSub:"Sổ được khoá để bảo vệ dữ liệu học sinh. Nhập mã PIN 6 số của thầy để mở sổ trong phiên này — đóng tab rồi mở lại, sổ sẽ khoá lại.",
         pinAria:"Mã PIN 6 số", pinUnlock:"Mở sổ",
         pinWrong:"Mã PIN chưa đúng — thầy nhập lại giúp M nhé.",
         pinSetupSub:"Lần đầu mở sổ trên máy này: thầy nhập mã PIN quen dùng của mình hai lần để tạo két dữ liệu mã hoá ngay trên máy. Những lần sau mở sổ chỉ cần nhập một lần.",
@@ -3445,7 +4658,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         lockedToast:"Đã khoá sổ.",
         houseBadge:"Cổng mã nhà · Chỉ chủ sở hữu",
         houseTitle:"Nhập mã nhà để vào sổ",
-        houseSub:"Sổ chỉ dành cho chủ sở hữu. Nhập mã nhà của thầy để vào — đúng mã mới tới bước mã PIN mở két dữ liệu. Tải lại trang hay đóng tab mở lại, cổng sẽ khoá lại.",
+        houseSub:"Sổ chỉ dành cho chủ sở hữu. Nhập mã nhà của thầy để vào — đúng mã mới tới bước mã PIN mở két dữ liệu. Tải lại trang hay đóng tab mở lại, cổng sẽ khoá lại.",
         houseAria:"Mã nhà", houseUnlock:"Vào sổ",
         houseWrong:"Mã nhà chưa đúng — thầy nhập lại giúp M nhé.",
         houseBusy:"Đang kiểm tra…"
@@ -3456,7 +4669,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         viewKhoi:"Pick a class", viewStudent:"Student profile", viewSettings:"Settings & data",
         profileOf:"Profile · {name}",
         appTitle:"Student <span class=\"hl\">Logbook</span>",
-        appSub:"Track, assess and comment on ICT students month by month (September – May) — record in one tap during the lesson, no marks, just taps.",
+        appSub:"Track, assess and comment on ICT students month by month (September – May) — record in one tap during the lesson, no marks, just taps.",
         footAuthorLbl:"Author:", footRoleLbl:"Position:", footRoleVal:"Informatics Teacher",
         searchTitle:"Find a student", searchHint:"Type a few letters of the name — searches all 21 classes; tap a name to open that student's profile.",
         searchPh:"E.g. Gia Hân, Minh Khang…",
@@ -3490,6 +4703,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         themeTitle:"Theme",
         themeDesc:"Change the whole logbook's “outfit” with the ready-made Soft Clay styles. Tap <b>Use this theme</b> and the entire logbook switches to that style right away (both Light and Dark modes), and the choice is remembered in the JSON backup file. <b>Swipe sideways</b> (or use the arrow buttons) to move to the next theme — swiping past the last one wraps around to the first; tap a dot below to jump straight to that theme.",
         themePrevAria:"Previous theme", themeNextAria:"Next theme", themeDotsAria:"Quick-pick a theme by number",
+        pageBgTitle:"Page background",
+        pageBgDesc:"Change the page's background pattern (not the colour theme): each pattern has its own gentle motion. Swipe sideways (or use the arrow buttons) to browse the patterns, tap “Use this background” and the whole logbook's backdrop changes right away, kept faint so text stays easy to read in both Light and Dark modes. The choice is remembered in the JSON backup file, just like the theme.",
+        pageBgChanged:"Page background changed: {name}", pageBgAria:"Page background list",
+        pageBgUseBtn:"Use this background", pageBgCurrentBtn:"Currently using this background",
+        pageBgPrevAria:"Previous page background", pageBgNextAria:"Next page background",
+        pageBgDotsAria:"Quick-pick a page background by number",
+        pageBgTrackAria:"Page background list — swipe sideways to see more",
+        pageBgDotAria:"View page background {i}: {name}",
         syncTitle:"Drive sync",
         syncDesc:"The logbook works offline as usual; when there is a connection, sync the whole logbook data (monthly records, monthly levels, comments, the chosen theme and language) to Google Drive via Apps Script — the same house standard as products 001/003. The JSON-file backup via USB above stays as it is. On every upload, the previous data on Drive is first kept as a timestamped “safety copy” file before being overwritten; on every download, the logbook also exports a safety backup of the current data before replacing it.",
         syncUrlLbl:"Apps Script address (Web app, ending in /exec)", btnChangeSyncUrl:"Change sync address", btnSyncUp:"Sync up to Drive", btnSyncDown:"Download from Drive",
@@ -3526,7 +4747,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Delete all records, monthly levels and comments of this school year, keeping the built-in roster of 21 classes to start the new year.",
         btnResetYear:"Delete this school year's data",
         infoTitle:"About",
-        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.14. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
+        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.15. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
         btnOpenProfile:"Open this student's profile", close:"Close",
         cellMucLbl:"Monthly level (your final call)", mucRT:"Excellent", mucT:"Good", mucCG:"Needs effort", mucEmpty:"Leave blank (—)",
         cellCmtLbl:"Monthly comment — tap to pick one", cellCmtCustomLbl:"Or write your own sentence",
@@ -3618,7 +4839,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         copyCodeOk:"Copied the Apps Script code.",
         copyCodeFail:"Couldn't copy automatically — please select the code in the box and copy it manually.",
         pinTitle:"Enter the PIN to open the logbook",
-        pinSub:"The logbook is locked to protect student data. Enter your 6-digit PIN to open it for this session — close the tab and reopen it, and the logbook locks again.",
+        pinSub:"The logbook is locked to protect student data. Enter your 6-digit PIN to open it for this session — close the tab and reopen it, and the logbook locks again.",
         pinAria:"6-digit PIN", pinUnlock:"Open logbook",
         pinWrong:"That PIN isn't right — please try again.",
         pinSetupSub:"First time opening the logbook on this device: enter your usual PIN twice to create an encrypted data vault right on this device. After that, one entry is enough to open the logbook.",
@@ -3629,7 +4850,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         lockedToast:"Logbook locked.",
         houseBadge:"House code gate · Owner only",
         houseTitle:"Enter the house code to open the logbook",
-        houseSub:"This logbook is for its owner only. Enter your house code to continue — only the right code leads to the PIN step that opens the data vault. Reload the page or close and reopen the tab, and this gate locks again.",
+        houseSub:"This logbook is for its owner only. Enter your house code to continue — only the right code leads to the PIN step that opens the data vault. Reload the page or close and reopen the tab, and this gate locks again.",
         houseAria:"House code", houseUnlock:"Enter logbook",
         houseWrong:"That house code isn't right — please try again.",
         houseBusy:"Checking…"
@@ -3931,6 +5152,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         desc:"Đêm rằm tím thẫm: vầng trăng vàng ấm treo cao, đèn lồng đỏ bay lên chậm dọc viền hộp thoại — lung linh như đêm hội trăng rằm.",
         cls2:"Lớp 3/1", month:"Tháng 2 · Tiết học",
         beforeTop:'<div class="demo-lanterns" aria-hidden="true"></div>' },
+      { id:"bang-phan", cls:"demo-24", name:"Bảng Đen Phấn Trắng",
+        desc:"Xanh bảng đen lớp học: bụi phấn trắng bay lơ lửng, viền hộp thoại vẽ nét phấn nguệch ngoạc như thầy vừa viết bài — mộc mạc và thân quen.",
+        cls2:"Lớp 4/3", month:"Tháng 10 · Tiết học",
+        beforeTop:'<div class="demo-chalk" aria-hidden="true"></div>' },
+      { id:"mach-dien", cls:"demo-25", name:"Mạch Điện Tử",
+        desc:"Xanh mạch in phòng Tin: đường mạch phát sáng chạy dọc viền hộp thoại, chấm hàn lấp lánh như linh kiện đang lên điện — đúng chất quản lí phòng máy.",
+        cls2:"Lớp 3/5", month:"Tháng 11 · Tiết học",
+        beforeTop:'<div class="demo-circuit" aria-hidden="true"></div>' },
+      { id:"origami", cls:"demo-26", name:"Giấy Origami",
+        desc:"Giấy trắng gấp nếp Nhật Bản: chiếc máy bay giấy lướt chậm qua viền hộp thoại để lại vệt gấp mờ — tinh khôi, khéo tay như giờ thủ công.",
+        cls2:"Lớp 5/2", month:"Tháng 12 · Tiết học",
+        beforeTop:'<div class="demo-origami" aria-hidden="true"></div>' },
+      { id:"cuc-quang", cls:"demo-27", name:"Cực Quang Phương Bắc",
+        desc:"Đêm cực bắc sâu thẳm: dải cực quang xanh – tím uốn lượn chậm và đổi sắc dọc viền hộp thoại, không một ngôi sao — huyền ảo như bầu trời Na Uy.",
+        cls2:"Lớp 4/6", month:"Tháng 1 · Tiết học",
+        beforeTop:'<div class="demo-aurora" aria-hidden="true"></div>' },
+      { id:"song-am", cls:"demo-28", name:"Sóng Âm Nhịp Điệu",
+        desc:"Tím nhạc điện tử: hàng cột sóng âm nhảy lên xuống theo nhịp dọc viền hộp thoại như đang nghe nhạc — sôi động cho những tiết học vui.",
+        cls2:"Lớp 3/1", month:"Tháng 2 · Tiết học",
+        beforeTop:'<div class="demo-eqbars" aria-hidden="true"></div>' },
+      { id:"van-hoa", cls:"demo-29", name:"Kính Vạn Hoa",
+        desc:"Hoạ tiết vạn hoa đối xứng: mảng kính nhiều màu xoay chậm và đổi sắc nhẹ dọc viền hộp thoại — mê hoặc như ống kính vạn hoa tuổi thơ.",
+        cls2:"Lớp 4/3", month:"Tháng 10 · Tiết học",
+        beforeTop:'<div class="demo-kaleido" aria-hidden="true"></div>' },
+      { id:"thu-vien", cls:"demo-30", name:"Thư Viện Cổ Điển",
+        desc:"Gỗ ấm và kệ sách cũ: gáy sách nhiều màu đứng dọc viền hộp thoại, hạt bụi vàng bay lơ lửng trong nắng chiều — yên tĩnh, thơm mùi sách.",
+        cls2:"Lớp 3/5", month:"Tháng 11 · Tiết học",
+        beforeTop:'<div class="demo-library" aria-hidden="true"></div>' },
     ];
     /* Bản tiếng Anh cho tên / mô tả / nhãn xem trước của 23 chủ đề —
        hiển thị khi giao diện đang ở English (tên gốc tiếng Việt giữ ở
@@ -3982,6 +5231,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         desc:"Warm campfire brown: glowing embers flicker along the top edge of dialogs and sparks float up sparkling — cosy as a camping night with friends." },
       "trang-ram":{ name:"Full Moon Lanterns", cls2:"Class 3/1", month:"February · Lesson",
         desc:"Deep full-moon violet night: a warm golden moon hangs high while red lanterns rise slowly along the top edge of dialogs — sparkling like a mid-autumn festival night." },
+      "bang-phan":{ name:"Chalkboard", cls2:"Class 4/3", month:"October · Lesson",
+        desc:"Classroom blackboard green: white chalk dust drifts in the air and the top edge of dialogs is drawn in scrawly chalk strokes, like the teacher has just written the lesson — rustic and familiar." },
+      "mach-dien":{ name:"Circuit Board", cls2:"Class 3/5", month:"November · Lesson",
+        desc:"ICT-room printed-circuit green: glowing traces run along the top edge of dialogs while solder dots sparkle like powered components — made for running a computer lab." },
+      "origami":{ name:"Origami Paper", cls2:"Class 5/2", month:"December · Lesson",
+        desc:"Folded Japanese paper white: a paper plane glides slowly across the top edge of dialogs leaving a faint fold trail — pure and crafty, like a handicraft lesson." },
+      "cuc-quang":{ name:"Northern Lights", cls2:"Class 4/6", month:"January · Lesson",
+        desc:"Deep far-north night: ribbons of green-violet aurora ripple slowly and shift colour along the top edge of dialogs, with not a single star — magical as the Norwegian sky." },
+      "song-am":{ name:"Soundwave", cls2:"Class 3/1", month:"February · Lesson",
+        desc:"Electronic-music violet: a row of sound-wave bars bounces to the beat along the top edge of dialogs as if music were playing — lively for cheerful lessons." },
+      "van-hoa":{ name:"Kaleidoscope", cls2:"Class 4/3", month:"October · Lesson",
+        desc:"Symmetrical kaleidoscope patterns: shards of coloured glass rotate slowly and shift hue gently along the top edge of dialogs — mesmerising as a childhood kaleidoscope." },
+      "thu-vien":{ name:"Old Library", cls2:"Class 3/5", month:"November · Lesson",
+        desc:"Warm wood and old bookshelves: colourful book spines stand along the top edge of dialogs while golden dust motes float in the afternoon sun — quiet, with the scent of books." },
     };
     THEME_DEFS.forEach(function(th){ var e = THEME_EN[th.id]; if (e){ th.nameEn = e.name; th.descEn = e.desc; th.cls2En = e.cls2; th.monthEn = e.month; } });
     var uiTheme = "mac-dinh";
@@ -3994,6 +5257,135 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       renderThemePicker();
       syncThemeColor();
     }
+
+    /* ================= NỀN TRANG (hoạ tiết nền, KHÔNG phải chủ đề) =================
+       15 mẫu nền trang chọn trong Cài đặt → Nền trang, áp qua thuộc tính
+       data-pagebg trên <html> (khối CSS "NỀN TRANG" ở phần style ghi đè
+       background của body). "oli" là nền Ô li kẻ vở gốc — không đặt thuộc
+       tính để giữ nguyên 100% như trước. Lựa chọn nhớ trong tệp sao lưu
+       JSON (trường nenTrang) như chủ đề. Nền "Sóng Nước" (ripples) đã bị
+       XOÁ theo góp ý của thầy (nhìn như hoa văn trang trí, không hợp làm
+       nền trang): applyPageBg() không tìm thấy id thì tự về "oli", nên
+       máy nào đang dùng nền đó sẽ tự về Ô li kẻ vở. */
+    var PAGEBG_DEFS = [
+      { id:"oli",       name:"Ô li kẻ vở",       nameEn:"Squared Grid" },
+      { id:"dots",      name:"Chấm Lưới",        nameEn:"Dot Grid" },
+      { id:"ruled",     name:"Dòng Kẻ Ngang",    nameEn:"Ruled Lines" },
+      { id:"blueprint", name:"Bản Vẽ Kỹ Thuật",  nameEn:"Blueprint" },
+      { id:"iso",       name:"Lưới Đẳng Giác",   nameEn:"Isometric Grid" },
+      { id:"coderain",  name:"Mưa Mã Số",        nameEn:"Code Rain" },
+      { id:"clouds",    name:"Mây Trôi",         nameEn:"Drifting Clouds" },
+      { id:"snow",      name:"Tuyết Rơi Nhẹ",    nameEn:"Gentle Snowfall" },
+      { id:"petals",    name:"Cánh Hoa Rơi",     nameEn:"Falling Petals" },
+      { id:"bokeh",     name:"Hạt Sáng Bokeh",   nameEn:"Bokeh Lights" },
+      { id:"music",     name:"Nốt Nhạc Bay",     nameEn:"Floating Notes" },
+      { id:"mist",      name:"Sương Sớm",        nameEn:"Morning Mist" },
+      { id:"hourglass", name:"Đồng Hồ Cát",      nameEn:"Hourglass Sands" },
+      { id:"honeycomb", name:"Lưới Tổ Ong",      nameEn:"Honeycomb Glow" },
+      { id:"lightriver", name:"Dòng Sông Ánh Sáng", nameEn:"River of Light" }
+    ];
+    var pageBg = "oli";
+    function pageBgName(d){ return LANG === "en" ? d.nameEn : d.name; }
+    function applyPageBg(id){
+      var ok = false;
+      PAGEBG_DEFS.forEach(function(d){ if (d.id===id) ok = true; });
+      pageBg = ok ? id : "oli";
+      if (pageBg==="oli") document.documentElement.removeAttribute("data-pagebg");
+      else document.documentElement.setAttribute("data-pagebg", pageBg);
+      renderPageBgPicker();
+    }
+    function renderPageBgPicker(){
+      var track = $("pageBgTrack"); if (!track) return;
+      track.setAttribute("aria-label", tt("pageBgTrackAria"));
+      track.innerHTML = "";
+      PAGEBG_DEFS.forEach(function(d){
+        var cur = pageBg===d.id;
+        var card = document.createElement("div");
+        card.className = "pbg-card pbg-" + d.id;
+        card.innerHTML =
+          '<span class="pagebg-swatch" aria-hidden="true"></span>' +
+          '<span class="pagebg-name">' + esc(pageBgName(d)) + '</span>' +
+          '<button type="button" class="pbg-use' + (cur ? " is-current" : "") + '"' + (cur ? ' aria-disabled="true"' : "") + '>' + (cur ? tt("pageBgCurrentBtn") : tt("pageBgUseBtn")) + '</button>';
+        var btn = card.querySelector(".pbg-use");
+        if (btn) btn.addEventListener("click", function(){
+          if (d.id===pageBg) return;
+          applyPageBg(d.id);
+          toast(tf("pageBgChanged", { name: pageBgName(d) }));
+        });
+        track.appendChild(card);
+      });
+      /* Hàng chấm tròn: một chấm cho mỗi nền, bấm vào là nhảy tới đó */
+      var dots = $("pageBgDots");
+      if (dots){
+        dots.innerHTML = "";
+        PAGEBG_DEFS.forEach(function(d, i){
+          var dot = document.createElement("button");
+          dot.type = "button"; dot.className = "theme-dot";
+          dot.setAttribute("aria-label", tf("pageBgDotAria", { i: i+1, name: pageBgName(d) }));
+          dot.addEventListener("click", function(){ goPageBgSlide(i); });
+          dots.appendChild(dot);
+        });
+      }
+      /* Mở mục Nền trang là dừng ở thẻ của nền đang dùng */
+      pageBgSlide = 0;
+      PAGEBG_DEFS.forEach(function(d, i){ if (d.id===pageBg) pageBgSlide = i; });
+      updatePageBgDots();
+      requestAnimationFrame(function(){
+        var tr = $("pageBgTrack");
+        if (tr && tr.clientWidth > 0){
+          var prev = tr.style.scrollBehavior;
+          tr.style.scrollBehavior = "auto";
+          tr.scrollLeft = pageBgSlide * tr.clientWidth;
+          tr.style.scrollBehavior = prev;
+        }
+        updatePageBgDots();
+      });
+    }
+
+    /* ================= BĂNG CHUYỀN NỀN TRANG =================
+       Cùng kiểu băng chuyền Chủ đề: vuốt ngang trên rãnh thẻ (cuộn
+       có bắt điểm) hoặc bấm mũi tên để qua nền kế tiếp; hết nền cuối
+       thì quay vòng về nền đầu. Chấm tròn + số thứ tự "n / 11" bên
+       dưới luôn đồng bộ với thẻ đang hiện. Ô xem trước trong mỗi
+       thẻ chạy đúng hiệu ứng động của nền đó. */
+    var pageBgSlide = 0;
+    function updatePageBgDots(){
+      var dots = $("pageBgDots");
+      if (dots){
+        Array.prototype.forEach.call(dots.children, function(d, i){
+          d.classList.toggle("on", i===pageBgSlide);
+          if (i===pageBgSlide) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+        });
+      }
+      var cnt = $("pageBgCount");
+      if (cnt) cnt.textContent = (pageBgSlide+1) + " / " + PAGEBG_DEFS.length;
+    }
+    function goPageBgSlide(i, smooth){
+      var n = PAGEBG_DEFS.length;
+      pageBgSlide = ((i % n) + n) % n;
+      var track = $("pageBgTrack");
+      if (track && track.clientWidth > 0){
+        track.scrollTo({ left: pageBgSlide * track.clientWidth, behavior: smooth===false ? "auto" : "smooth" });
+      }
+      updatePageBgDots();
+    }
+    (function(){
+      var prev = $("pageBgPrev"), next = $("pageBgNext"), track = $("pageBgTrack");
+      if (prev) prev.addEventListener("click", function(){ goPageBgSlide(pageBgSlide-1); });
+      if (next) next.addEventListener("click", function(){ goPageBgSlide(pageBgSlide+1); });
+      if (track){
+        var tick = false;
+        track.addEventListener("scroll", function(){
+          if (tick) return; tick = true;
+          requestAnimationFrame(function(){
+            tick = false;
+            if (!track.clientWidth) return;
+            var idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx>=0 && idx<PAGEBG_DEFS.length && idx!==pageBgSlide){ pageBgSlide = idx; updatePageBgDots(); }
+          });
+        }, { passive:true });
+      }
+    })();
     function renderThemePicker(){
       var grid = $("themeGrid"); if (!grid) return;
       grid.innerHTML = "";
@@ -4107,6 +5499,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function show(view){
       ui.view = view;
       ["home","khoi","class","student","settings"].forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==view); });
+      /* (v1.15) Cơ chế nhuộm tông riêng theo khối đã BỎ HẲN theo
+         góp ý cuối của thầy: bên trong sổ dùng mặt thẻ chuẩn của
+         chủ đề như hộp thoại nhập mã, toàn app một tông — nên
+         show() không còn gắn thuộc tính tông khối nào nữa. */
       var back = $("btnBack");
       if (view==="home"){ back.classList.add("hidden"); }
       else {
@@ -4163,7 +5559,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var s = khoiStats(k);
         var chips = s.classes.map(function(c){ return '<span class="mini-chip">'+esc(c.maLop)+'</span>'; }).join("");
         var btn = document.createElement("button");
-        btn.type = "button"; btn.className = "khoi-card";
+        btn.type = "button"; btn.className = "khoi-card khoi-" + k;
         btn.innerHTML = '<div class="k-title">'+esc(khoiBookLbl(k))+'</div><div class="k-meta">'+tf("classesN", { c: s.classes.length })+' · '+tf("studentsN", { n: s.total })+'</div><div class="k-classes">'+chips+'</div>';
         btn.addEventListener("click", function(){ ui.khoi = String(k); show("khoi"); renderKhoi(); });
         grid.appendChild(btn);
@@ -4674,7 +6070,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<h1 class="p-title">SỔ THEO DÕI HỌC SINH — MÔN TIN HỌC</h1>' +
         '<div class="p-meta">Sổ Khối '+esc(khoiOf(maLop))+' · Lớp '+esc(maLop)+' · Năm học 2026–2027</div>' +
         '<table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table>' +
-        '<p class="p-note"><b>Ghi chú mức tháng:</b> RT = Rất tốt · T = Tốt · CG = Cần cố gắng · — = chưa có ghi nhận trong tháng. Mức tháng là mức theo dõi làm việc của giáo viên; cột “Mức kỳ” là mức chính thức theo TT27 để đối chiếu khi nhập CSDL trường. Sổ đánh giá bằng nhận xét, không chấm điểm số.</p>' +
+        '<p class="p-note"><b>Ghi chú mức tháng:</b> RT = Rất tốt · T = Tốt · CG = Cần cố gắng · — = chưa có ghi nhận trong tháng. Mức tháng là mức theo dõi làm việc của giáo viên; cột “Mức kỳ” là mức chính thức theo TT27 để đối chiếu khi nhập CSDL trường. Sổ đánh giá bằng nhận xét, không chấm điểm số.</p>' +
         buildSignBox() + '</div>';
     }
     function buildHoSoHTML(maLop, stt){
@@ -5124,6 +6520,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     function renderSettings(){
       renderThemePicker();
+      renderPageBgPicker();
       var nRec = dataCellCount();
       var totalStu = 0; state.roster.forEach(function(c){ totalStu += c.hocSinh.length; });
       $("dataStats").textContent = tf("dataStats", { c: state.roster.length, n: totalStu, r: nRec });
@@ -5154,9 +6551,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        xét cuối kỳ, chủ đề (giaoDien), ngôn ngữ (ngonNgu) và địa chỉ Apps
        Script (diaChiDongBo). */
     function buildBackupData(){
-      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.14", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
+      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.15", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
         roster:state.roster, records:state.records, term:state.term,
-        giaoDien:uiTheme, ngonNgu:LANG, diaChiDongBo:syncUrl };
+        giaoDien:uiTheme, ngonNgu:LANG, nenTrang:pageBg, diaChiDongBo:syncUrl };
     }
     /* Nạp một gói dữ liệu (từ tệp JSON nhập vào hoặc từ Drive tải về) vào sổ */
     function applyBackupData(d){
@@ -5164,6 +6561,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       state.roster = d.roster; state.records = d.records; state.term = d.term || {};
       if (d.diaChiDongBo){ syncUrl = d.diaChiDongBo; var ui2 = $("syncUrl"); if (ui2) ui2.value = syncUrl; }
       if (d.giaoDien) applyUiTheme(d.giaoDien);
+      if (d.nenTrang) applyPageBg(d.nenTrang);
       state.undoStack = []; state.sessionLog = [];
       $("rosterClass").innerHTML = "";
       if (d.ngonNgu && d.ngonNgu !== LANG) applyLang(d.ngonNgu, true);
@@ -5738,7 +7136,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var d = buildBackupData();
       return { app: d.app, phienBan: d.phienBan, namHoc: d.namHoc,
         roster: d.roster, records: d.records, term: d.term,
-        giaoDien: d.giaoDien, ngonNgu: d.ngonNgu, diaChiDongBo: d.diaChiDongBo,
+        giaoDien: d.giaoDien, ngonNgu: d.ngonNgu, nenTrang: d.nenTrang, diaChiDongBo: d.diaChiDongBo,
         cheDoSangToi: themeMode };
     }
     function applyPersistedData(d){
@@ -6242,5 +7640,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     })();
     </script>
+
   </body>
 </html>
