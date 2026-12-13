@@ -2713,7 +2713,7 @@
       /* Băng chuyền NỀN TRANG: dùng chung khung .theme-carousel /
          .theme-track / .theme-navrow của băng chuyền Chủ đề — mỗi
          lần hiện MỘT thẻ nền lớn, vuốt ngang quay vòng, chấm tròn +
-         bộ đếm "n / 15" bên dưới. Ô xem trước trong thẻ chạy ĐÚNG
+         bộ đếm "n / 20" bên dưới. Ô xem trước trong thẻ chạy ĐÚNG
          hiệu ứng động của nền đó (khối "NỀN TRANG CÓ ĐỘNG" bên
          dưới), bấm "Dùng nền này" là áp ngay như chủ đề. */
       .pbg-carousel{ background:var(--bg); box-shadow:var(--neu-in-sm); }
@@ -3048,7 +3048,9 @@
       @media print{
         html[data-pagebg="coderain"] body::before, html[data-pagebg="petals"] body::before,
         html[data-pagebg="music"] body::before, html[data-pagebg="honeycomb"] body::before,
-        html[data-pagebg="lightriver"] body::before{ display:none !important; }
+        html[data-pagebg="lightriver"] body::before, html[data-pagebg="aurora"] body::before,
+        html[data-pagebg="fireflies"] body::before, html[data-pagebg="leaves"] body::before,
+        html[data-pagebg="bubbles"] body::before, html[data-pagebg="meteors"] body::before{ display:none !important; }
       }
 
       /* ============================================================
@@ -3219,6 +3221,287 @@
       @keyframes pbgSwRiver{
         from{ -webkit-mask-position:0 0; mask-position:0 0; }
         to{ -webkit-mask-position:-120px 0; mask-position:-120px 0; }
+      }
+
+      /* ============================================================
+         v1.18 — 5 NỀN TRANG MỚI, TỔNG 20 NỀN (đợt "đẹp gấp đôi").
+         Khác hẳn 15 nền trước ở chỗ mỗi nền có HAI lớp chuyển động
+         độc lập chạy cùng lúc (hai dải sáng ngược chiều, chấm bay
+         lên + nhấp nháy riêng, lá rơi chéo + bụi vàng trôi chéo,
+         hai lớp bong bóng hai tốc độ, sao nhấp nháy + sao băng
+         quét) nên hiệu ứng "sống" gấp đôi, mà vẫn theo đúng kỷ
+         luật cũ: màu suy từ --accent / --ink / --grid-* của chủ đề
+         đang chọn (lá vàng pha màu nhấn như hạt cát của Đồng Hồ
+         Cát) nên tự đồng bộ mọi chủ đề, đủ Sáng lẫn Tối; chỉ
+         animate background-position / background-size / opacity /
+         mask-position, chu kỳ chậm 14–48 giây, không
+         backdrop-filter, không blur; mọi animation nằm trong khối
+         @media (prefers-reduced-motion: no-preference); lớp
+         body::before của cả 5 nền đã thêm vào danh sách tắt khi in
+         ở khối @media print của mục nền trang bên trên; ô xem
+         trước trong băng chuyền chạy đúng cùng hiệu ứng thu nhỏ.
+           · Cực Quang — hai dải sáng mềm màu nhấn chạy chéo gần
+             đầu trang: lớp trên body trôi ngang 36s, lớp trên
+             body::before trôi NGƯỢC chiều 48s, cả hai đung đưa
+             lên xuống rất nhẹ lệch pha nhau.
+           · Đom Đóm Bay — chấm sáng có quầng bay chậm từ dưới lên
+             trên 3 lớp (2 lớp trên body tốc độ khác nhau + 1 lớp
+             trên body::before bay chậm hơn và NHẤP NHÁY riêng bằng
+             opacity, như đom đóm thật chớp tắt không đều).
+           · Lá Vàng Rơi — lá vàng (mặt nạ SVG trên body::before
+             như Cánh Hoa Rơi) rơi CHÉO từ trên-phải xuống
+             dưới-trái, liệng ngang rộng giữa đường — khác hẳn
+             Cánh Hoa Rơi rơi thẳng; thêm lớp bụi vàng mịn trên
+             body trôi chéo cùng hướng ở tốc độ khác làm lớp hai.
+             Cả hai lớp đều lệch đúng một ô gạch theo cả hai trục
+             nên vòng lặp liền mạch, không giật.
+           · Bong Bóng Nổi — vòng bong bóng hai lớp (body +
+             body::before) nổi từ đáy lên ở hai tốc độ khác nhau;
+             lớp ::before vừa nổi vừa TO DẦN (background-size lớn
+             dần rồi quay về đúng lúc vòng nổi lặp lại) và mờ dần
+             khi gần đầu trang nhờ mặt nạ gradient tắt dần ở mép
+             trên của chính lớp đó.
+           · Sao Băng — nền sao nhỏ nhấp nháy chậm (hai lớp sao
+             phồng/xẹp lệch pha như Chấm Lưới thở) + hai vệt sao
+             băng (mặt nạ SVG trên body::before) quét chéo xuống
+             trong ~3 giây đầu của mỗi chu kỳ 14s rồi tắt hẳn,
+             chờ chu kỳ sau mới quét tiếp.
+         ============================================================ */
+      /* --- Cực Quang --- */
+      html[data-pagebg="aurora"]{
+        --pbg-img:linear-gradient(102deg, transparent 6%, color-mix(in srgb, var(--accent) 20%, transparent) 30%, color-mix(in srgb, var(--ink) 9%, transparent) 52%, transparent 76%), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:230% 58%, 100% 100%;
+      }
+      html[data-pagebg="aurora"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background-image:linear-gradient(96deg, transparent 14%, color-mix(in srgb, var(--accent) 15%, transparent) 38%, color-mix(in srgb, var(--accent) 7%, transparent) 58%, transparent 82%);
+        background-size:250% 44%; background-repeat:no-repeat; background-position:100% 6%;
+        opacity:.9;
+      }
+      /* --- Đom Đóm Bay --- */
+      html[data-pagebg="fireflies"]{
+        --pbg-img:radial-gradient(circle at 40px 60px, color-mix(in srgb, var(--accent) 62%, transparent) 1.9px, color-mix(in srgb, var(--accent) 16%, transparent) 5px, transparent 8px), radial-gradient(circle at 190px 210px, color-mix(in srgb, var(--accent) 48%, transparent) 1.6px, color-mix(in srgb, var(--accent) 13%, transparent) 4.2px, transparent 7px), radial-gradient(circle at 90px 120px, color-mix(in srgb, var(--accent) 55%, transparent) 1.7px, color-mix(in srgb, var(--accent) 14%, transparent) 4.6px, transparent 7.4px), radial-gradient(circle at 300px 300px, color-mix(in srgb, var(--accent) 42%, transparent) 1.4px, color-mix(in srgb, var(--accent) 11%, transparent) 3.8px, transparent 6.4px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:300px 340px, 300px 340px, 380px 420px, 380px 420px, 100% 100%;
+      }
+      html[data-pagebg="fireflies"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background-image:radial-gradient(circle at 60px 80px, color-mix(in srgb, var(--accent) 58%, transparent) 1.7px, color-mix(in srgb, var(--accent) 15%, transparent) 4.6px, transparent 7.4px), radial-gradient(circle at 170px 190px, color-mix(in srgb, var(--accent) 46%, transparent) 1.5px, color-mix(in srgb, var(--accent) 12%, transparent) 4px, transparent 6.6px), radial-gradient(circle at 220px 40px, color-mix(in srgb, var(--accent) 40%, transparent) 1.3px, color-mix(in srgb, var(--accent) 10%, transparent) 3.6px, transparent 6px);
+        background-size:260px 300px, 260px 300px, 260px 300px;
+        background-repeat:repeat;
+      }
+      /* --- Lá Vàng Rơi --- */
+      html[data-pagebg="leaves"]{
+        --leaf:color-mix(in srgb, #d9a441 62%, var(--accent));
+        --pbg-img:radial-gradient(circle at 50px 70px, color-mix(in srgb, var(--leaf) 34%, transparent) 1.6px, transparent 2.7px), radial-gradient(circle at 210px 230px, color-mix(in srgb, var(--leaf) 26%, transparent) 1.3px, transparent 2.4px), radial-gradient(circle at 120px 150px, color-mix(in srgb, var(--leaf) 28%, transparent) 1.4px, transparent 2.5px), radial-gradient(circle at 320px 330px, color-mix(in srgb, var(--leaf) 22%, transparent) 1.2px, transparent 2.2px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:300px 340px, 300px 340px, 380px 420px, 380px 420px, 100% 100%;
+      }
+      html[data-pagebg="leaves"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:var(--leaf); opacity:.5;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(40 32) rotate(28)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(140 74) rotate(-24) scale(.8)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 142) rotate(45) scale(1.15)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(186 168) rotate(12) scale(.7)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(36 218) rotate(-38) scale(.92)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(162 234) rotate(60) scale(.6)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(40 32) rotate(28)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(140 74) rotate(-24) scale(.8)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 142) rotate(45) scale(1.15)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(186 168) rotate(12) scale(.7)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(36 218) rotate(-38) scale(.92)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(162 234) rotate(60) scale(.6)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:220px 260px; mask-size:220px 260px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      /* --- Bong Bóng Nổi --- */
+      html[data-pagebg="bubbles"]{
+        --pbg-img:radial-gradient(circle at 70px 90px, transparent 0 10px, color-mix(in srgb, var(--accent) 38%, transparent) 10px 11.5px, color-mix(in srgb, var(--accent) 9%, transparent) 13px, transparent 17px), radial-gradient(circle at 250px 280px, transparent 0 7px, color-mix(in srgb, var(--accent) 32%, transparent) 7px 8.4px, color-mix(in srgb, var(--accent) 8%, transparent) 10px, transparent 13px), radial-gradient(circle at 66px 85px, color-mix(in srgb, #ffffff 65%, var(--accent)) 1.6px, transparent 2.6px), radial-gradient(circle at 247px 276px, color-mix(in srgb, #ffffff 60%, var(--accent)) 1.3px, transparent 2.3px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:360px 400px, 360px 400px, 360px 400px, 360px 400px, 100% 100%;
+      }
+      html[data-pagebg="bubbles"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background-image:radial-gradient(circle at 120px 140px, transparent 0 14px, color-mix(in srgb, var(--accent) 34%, transparent) 14px 16px, color-mix(in srgb, var(--accent) 8%, transparent) 19px, transparent 24px), radial-gradient(circle at 350px 380px, transparent 0 9px, color-mix(in srgb, var(--accent) 28%, transparent) 9px 10.6px, color-mix(in srgb, var(--accent) 7%, transparent) 13px, transparent 17px), radial-gradient(circle at 113px 132px, color-mix(in srgb, #ffffff 60%, var(--accent)) 2px, transparent 3.2px), radial-gradient(circle at 344px 373px, color-mix(in srgb, #ffffff 55%, var(--accent)) 1.6px, transparent 2.8px);
+        background-size:480px 520px, 480px 520px, 480px 520px, 480px 520px;
+        background-repeat:repeat;
+        -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 20%, #000 88%, transparent 100%);
+        mask-image:linear-gradient(180deg, transparent 0, #000 20%, #000 88%, transparent 100%);
+        opacity:.85;
+      }
+      /* --- Sao Băng --- */
+      html[data-pagebg="meteors"]{
+        --pbg-img:radial-gradient(circle at 30px 40px, color-mix(in srgb, var(--accent) 45%, #ffffff) 1.5px, transparent 2.4px), radial-gradient(circle at 130px 150px, color-mix(in srgb, var(--accent) 32%, #ffffff) 1.2px, transparent 2.1px), radial-gradient(circle at 80px 90px, color-mix(in srgb, var(--accent) 26%, #ffffff) 1px, transparent 1.9px), radial-gradient(circle at 200px 30px, color-mix(in srgb, var(--accent) 22%, #ffffff) .9px, transparent 1.7px), radial-gradient(circle at 240px 200px, color-mix(in srgb, var(--accent) 28%, #ffffff) 1.1px, transparent 2px), radial-gradient(circle at 170px 260px, color-mix(in srgb, var(--accent) 20%, #ffffff) .8px, transparent 1.6px), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--ink) 6%, transparent), transparent 55%);
+        --pbg-size:220px 240px, 220px 240px, 300px 320px, 300px 320px, 260px 280px, 260px 280px, 100% 100%;
+      }
+      html[data-pagebg="meteors"] body::before{
+        content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+        background:linear-gradient(115deg, color-mix(in srgb, var(--accent) 40%, #ffffff), var(--accent));
+        opacity:0;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.72' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M302 18L196 88' stroke-width='3'/%3E%3Cpath d='M262 128L176 180' stroke-width='2'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='196' cy='88' r='2.6'/%3E%3Ccircle cx='176' cy='180' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.72' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M302 18L196 88' stroke-width='3'/%3E%3Cpath d='M262 128L176 180' stroke-width='2'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='196' cy='88' r='2.6'/%3E%3Ccircle cx='176' cy='180' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:320px 200px; mask-size:320px 200px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        html[data-pagebg="aurora"] body{ animation:pbgAuroraDrift 36s ease-in-out infinite alternate; }
+        html[data-pagebg="aurora"] body::before{ animation:pbgAuroraSway 48s ease-in-out infinite alternate; }
+        html[data-pagebg="fireflies"] body{ animation:pbgFireflyRise 36s linear infinite; }
+        html[data-pagebg="fireflies"] body::before{ animation:pbgFireflyRiseC 44s linear infinite, pbgFireflyTwinkle 5.5s ease-in-out infinite alternate; }
+        html[data-pagebg="leaves"] body{ animation:pbgLeafDrift 40s linear infinite; }
+        html[data-pagebg="leaves"] body::before{ animation:pbgLeafFall 34s linear infinite; }
+        html[data-pagebg="bubbles"] body{ animation:pbgBubbleRise 36s linear infinite; }
+        html[data-pagebg="bubbles"] body::before{ animation:pbgBubbleRiseB 28s linear infinite, pbgBubbleGrow 14s ease-in-out infinite alternate; }
+        html[data-pagebg="meteors"] body{ animation:pbgMeteorTwinkle 16s ease-in-out infinite; }
+        html[data-pagebg="meteors"] body::before{ animation:pbgMeteorSweep 14s linear infinite; }
+      }
+      @keyframes pbgAuroraDrift{
+        from{ background-position:0% 0%, 0 0; }
+        to{ background-position:100% 9%, 0 0; }
+      }
+      @keyframes pbgAuroraSway{
+        from{ background-position:100% 4%; }
+        to{ background-position:0% 16%; }
+      }
+      @keyframes pbgFireflyRise{
+        from{ background-position:0 0, 0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -340px, 0 -340px, 0 -420px, 0 -420px, 0 0; }
+      }
+      @keyframes pbgFireflyRiseC{
+        from{ background-position:0 0, 0 0, 0 0; }
+        to{ background-position:0 -300px, 0 -300px, 0 -300px; }
+      }
+      @keyframes pbgFireflyTwinkle{
+        from{ opacity:.45; }
+        to{ opacity:.95; }
+      }
+      @keyframes pbgLeafDrift{
+        0%{ background-position:0 -340px, 0 -340px, 0 -420px, 0 -420px, 0 0; }
+        50%{ background-position:-120px -170px, -120px -170px, -150px -210px, -150px -210px, 0 0; }
+        100%{ background-position:-300px 0, -300px 0, -380px 0, -380px 0, 0 0; }
+      }
+      @keyframes pbgLeafFall{
+        0%{ -webkit-mask-position:0 -260px; mask-position:0 -260px; }
+        50%{ -webkit-mask-position:-150px -130px; mask-position:-150px -130px; }
+        100%{ -webkit-mask-position:-220px 0; mask-position:-220px 0; }
+      }
+      @keyframes pbgBubbleRise{
+        from{ background-position:0 0, 0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -400px, 0 -400px, 0 -400px, 0 -400px, 0 0; }
+      }
+      @keyframes pbgBubbleRiseB{
+        from{ background-position:0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -520px, 0 -520px, 0 -520px, 0 -520px; }
+      }
+      @keyframes pbgBubbleGrow{
+        from{ background-size:480px 520px, 480px 520px, 480px 520px, 480px 520px; }
+        to{ background-size:502px 543px, 502px 543px, 502px 543px, 502px 543px; }
+      }
+      @keyframes pbgMeteorTwinkle{
+        0%,100%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; background-size:220px 240px, 220px 240px, 300px 320px, 300px 320px, 260px 280px, 260px 280px, 100% 100%; }
+        50%{ background-position:2px 1px, 2px 1px, -2px 2px, -2px 2px, 1px -1px, 1px -1px, 0 0; background-size:226px 246px, 226px 246px, 294px 314px, 294px 314px, 266px 286px, 266px 286px, 100% 100%; }
+      }
+      @keyframes pbgMeteorSweep{
+        0%{ -webkit-mask-position:300px -60px; mask-position:300px -60px; opacity:0; }
+        5%{ opacity:.55; }
+        20%{ -webkit-mask-position:-340px 150px; mask-position:-340px 150px; opacity:0; }
+        100%{ -webkit-mask-position:-340px 150px; mask-position:-340px 150px; opacity:0; }
+      }
+      /* Ô xem trước của 5 nền mới: chạy đúng hiệu ứng của từng nền */
+      .pbg-aurora .pagebg-swatch{
+        background-image:linear-gradient(102deg, transparent 6%, color-mix(in srgb, var(--accent) 20%, transparent) 30%, color-mix(in srgb, var(--ink) 9%, transparent) 52%, transparent 76%), linear-gradient(96deg, transparent 14%, color-mix(in srgb, var(--accent) 15%, transparent) 38%, color-mix(in srgb, var(--accent) 7%, transparent) 58%, transparent 82%);
+        background-size:230% 100%, 250% 100%;
+      }
+      .pbg-fireflies .pagebg-swatch{ position:relative;
+        background-image:radial-gradient(circle at 20px 30px, color-mix(in srgb, var(--accent) 62%, transparent) 1.7px, color-mix(in srgb, var(--accent) 16%, transparent) 4.4px, transparent 7px), radial-gradient(circle at 95px 105px, color-mix(in srgb, var(--accent) 48%, transparent) 1.4px, color-mix(in srgb, var(--accent) 13%, transparent) 3.8px, transparent 6.2px), radial-gradient(circle at 45px 60px, color-mix(in srgb, var(--accent) 55%, transparent) 1.5px, color-mix(in srgb, var(--accent) 14%, transparent) 4px, transparent 6.6px), radial-gradient(circle at 150px 150px, color-mix(in srgb, var(--accent) 42%, transparent) 1.2px, color-mix(in srgb, var(--accent) 11%, transparent) 3.4px, transparent 5.8px);
+        background-size:150px 170px, 150px 170px, 190px 210px, 190px 210px;
+      }
+      .pbg-fireflies .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background-image:radial-gradient(circle at 30px 40px, color-mix(in srgb, var(--accent) 58%, transparent) 1.5px, color-mix(in srgb, var(--accent) 15%, transparent) 4px, transparent 6.6px), radial-gradient(circle at 85px 95px, color-mix(in srgb, var(--accent) 46%, transparent) 1.3px, color-mix(in srgb, var(--accent) 12%, transparent) 3.6px, transparent 6px), radial-gradient(circle at 110px 20px, color-mix(in srgb, var(--accent) 40%, transparent) 1.1px, color-mix(in srgb, var(--accent) 10%, transparent) 3.2px, transparent 5.4px);
+        background-size:130px 150px, 130px 150px, 130px 150px;
+        background-repeat:repeat;
+      }
+      .pbg-leaves .pagebg-swatch{ position:relative;
+        background-image:radial-gradient(circle at 25px 35px, color-mix(in srgb, color-mix(in srgb, #d9a441 62%, var(--accent)) 34%, transparent) 1.4px, transparent 2.5px), radial-gradient(circle at 105px 115px, color-mix(in srgb, color-mix(in srgb, #d9a441 62%, var(--accent)) 26%, transparent) 1.2px, transparent 2.2px), radial-gradient(circle at 60px 75px, color-mix(in srgb, color-mix(in srgb, #d9a441 62%, var(--accent)) 28%, transparent) 1.2px, transparent 2.3px), radial-gradient(circle at 160px 165px, color-mix(in srgb, color-mix(in srgb, #d9a441 62%, var(--accent)) 22%, transparent) 1px, transparent 2px);
+        background-size:150px 170px, 150px 170px, 190px 210px, 190px 210px;
+      }
+      .pbg-leaves .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:color-mix(in srgb, #d9a441 62%, var(--accent)); opacity:.5;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(40 32) rotate(28)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(140 74) rotate(-24) scale(.8)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 142) rotate(45) scale(1.15)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(186 168) rotate(12) scale(.7)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(36 218) rotate(-38) scale(.92)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(162 234) rotate(60) scale(.6)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' viewBox='0 0 220 260'%3E%3Cg fill='%23ffffff'%3E%3Cg transform='translate(40 32) rotate(28)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(140 74) rotate(-24) scale(.8)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 142) rotate(45) scale(1.15)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(186 168) rotate(12) scale(.7)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(36 218) rotate(-38) scale(.92)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3Cg transform='translate(162 234) rotate(60) scale(.6)'%3E%3Cpath d='M0-13C8-7 10 5 0 14C-10 5-8-7 0-13Z'/%3E%3Cpath d='M0 12 L0 18' stroke='%23ffffff' stroke-width='1.8' fill='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:110px 130px; mask-size:110px 130px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      .pbg-bubbles .pagebg-swatch{ position:relative;
+        background-image:radial-gradient(circle at 35px 45px, transparent 0 8px, color-mix(in srgb, var(--accent) 38%, transparent) 8px 9.4px, color-mix(in srgb, var(--accent) 9%, transparent) 11px, transparent 14px), radial-gradient(circle at 125px 140px, transparent 0 5.5px, color-mix(in srgb, var(--accent) 32%, transparent) 5.5px 6.7px, color-mix(in srgb, var(--accent) 8%, transparent) 8px, transparent 10.5px), radial-gradient(circle at 32px 41px, color-mix(in srgb, #ffffff 65%, var(--accent)) 1.3px, transparent 2.2px), radial-gradient(circle at 122px 137px, color-mix(in srgb, #ffffff 60%, var(--accent)) 1.1px, transparent 2px);
+        background-size:180px 200px, 180px 200px, 180px 200px, 180px 200px;
+      }
+      .pbg-bubbles .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background-image:radial-gradient(circle at 60px 70px, transparent 0 11px, color-mix(in srgb, var(--accent) 34%, transparent) 11px 12.7px, color-mix(in srgb, var(--accent) 8%, transparent) 15px, transparent 19px), radial-gradient(circle at 175px 190px, transparent 0 7px, color-mix(in srgb, var(--accent) 28%, transparent) 7px 8.4px, color-mix(in srgb, var(--accent) 7%, transparent) 10px, transparent 13.5px), radial-gradient(circle at 54px 64px, color-mix(in srgb, #ffffff 60%, var(--accent)) 1.6px, transparent 2.6px), radial-gradient(circle at 170px 185px, color-mix(in srgb, #ffffff 55%, var(--accent)) 1.3px, transparent 2.3px);
+        background-size:240px 260px, 240px 260px, 240px 260px, 240px 260px;
+        background-repeat:repeat;
+        -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 20%, #000 88%, transparent 100%);
+        mask-image:linear-gradient(180deg, transparent 0, #000 20%, #000 88%, transparent 100%);
+        opacity:.85;
+      }
+      .pbg-meteors .pagebg-swatch{ position:relative;
+        background-image:radial-gradient(circle at 15px 20px, color-mix(in srgb, var(--accent) 45%, #ffffff) 1.3px, transparent 2.2px), radial-gradient(circle at 65px 75px, color-mix(in srgb, var(--accent) 32%, #ffffff) 1px, transparent 1.9px), radial-gradient(circle at 40px 45px, color-mix(in srgb, var(--accent) 26%, #ffffff) .9px, transparent 1.7px), radial-gradient(circle at 100px 15px, color-mix(in srgb, var(--accent) 22%, #ffffff) .8px, transparent 1.6px), radial-gradient(circle at 120px 100px, color-mix(in srgb, var(--accent) 28%, #ffffff) 1px, transparent 1.8px), radial-gradient(circle at 85px 130px, color-mix(in srgb, var(--accent) 20%, #ffffff) .7px, transparent 1.5px);
+        background-size:110px 120px, 110px 120px, 150px 160px, 150px 160px, 130px 140px, 130px 140px;
+      }
+      .pbg-meteors .pagebg-swatch::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+        background:linear-gradient(115deg, color-mix(in srgb, var(--accent) 40%, #ffffff), var(--accent));
+        opacity:0;
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.72' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M302 18L196 88' stroke-width='3'/%3E%3Cpath d='M262 128L176 180' stroke-width='2'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='196' cy='88' r='2.6'/%3E%3Ccircle cx='176' cy='180' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.72' stop-color='%23ffffff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23mg)' stroke-linecap='round' fill='none'%3E%3Cpath d='M302 18L196 88' stroke-width='3'/%3E%3Cpath d='M262 128L176 180' stroke-width='2'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='196' cy='88' r='2.6'/%3E%3Ccircle cx='176' cy='180' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+        -webkit-mask-size:160px 100px; mask-size:160px 100px;
+        -webkit-mask-repeat:repeat; mask-repeat:repeat;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .pbg-aurora .pagebg-swatch{ animation:pbgSwAurora 16s ease-in-out infinite alternate; }
+        .pbg-fireflies .pagebg-swatch{ animation:pbgSwFireflyRise 18s linear infinite; }
+        .pbg-fireflies .pagebg-swatch::after{ animation:pbgSwFireflyRiseC 22s linear infinite, pbgFireflyTwinkle 5.5s ease-in-out infinite alternate; }
+        .pbg-leaves .pagebg-swatch{ animation:pbgSwLeafDrift 20s linear infinite; }
+        .pbg-leaves .pagebg-swatch::after{ animation:pbgSwLeafFall 17s linear infinite; }
+        .pbg-bubbles .pagebg-swatch{ animation:pbgSwBubbleRise 18s linear infinite; }
+        .pbg-bubbles .pagebg-swatch::after{ animation:pbgSwBubbleRiseB 14s linear infinite, pbgSwBubbleGrow 7s ease-in-out infinite alternate; }
+        .pbg-meteors .pagebg-swatch{ animation:pbgSwMeteorTwinkle 8s ease-in-out infinite; }
+        .pbg-meteors .pagebg-swatch::after{ animation:pbgSwMeteorSweep 7s linear infinite; }
+      }
+      @keyframes pbgSwAurora{
+        from{ background-position:0% 0%, 100% 0%; }
+        to{ background-position:100% 0%, 0% 0%; }
+      }
+      @keyframes pbgSwFireflyRise{
+        from{ background-position:0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -170px, 0 -170px, 0 -210px, 0 -210px; }
+      }
+      @keyframes pbgSwFireflyRiseC{
+        from{ background-position:0 0, 0 0, 0 0; }
+        to{ background-position:0 -150px, 0 -150px, 0 -150px; }
+      }
+      @keyframes pbgSwLeafDrift{
+        0%{ background-position:0 -170px, 0 -170px, 0 -210px, 0 -210px; }
+        50%{ background-position:-60px -85px, -60px -85px, -75px -105px, -75px -105px; }
+        100%{ background-position:-150px 0, -150px 0, -190px 0, -190px 0; }
+      }
+      @keyframes pbgSwLeafFall{
+        0%{ -webkit-mask-position:0 -130px; mask-position:0 -130px; }
+        50%{ -webkit-mask-position:-75px -65px; mask-position:-75px -65px; }
+        100%{ -webkit-mask-position:-110px 0; mask-position:-110px 0; }
+      }
+      @keyframes pbgSwBubbleRise{
+        from{ background-position:0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -200px, 0 -200px, 0 -200px, 0 -200px; }
+      }
+      @keyframes pbgSwBubbleRiseB{
+        from{ background-position:0 0, 0 0, 0 0, 0 0; }
+        to{ background-position:0 -260px, 0 -260px, 0 -260px, 0 -260px; }
+      }
+      @keyframes pbgSwBubbleGrow{
+        from{ background-size:240px 260px, 240px 260px, 240px 260px, 240px 260px; }
+        to{ background-size:251px 272px, 251px 272px, 251px 272px, 251px 272px; }
+      }
+      @keyframes pbgSwMeteorTwinkle{
+        0%,100%{ background-position:0 0, 0 0, 0 0, 0 0, 0 0, 0 0; background-size:110px 120px, 110px 120px, 150px 160px, 150px 160px, 130px 140px, 130px 140px; }
+        50%{ background-position:1px 1px, 1px 1px, -1px 1px, -1px 1px, 1px -1px, 1px -1px; background-size:113px 123px, 113px 123px, 147px 157px, 147px 157px, 133px 143px, 133px 143px; }
+      }
+      @keyframes pbgSwMeteorSweep{
+        0%{ -webkit-mask-position:150px -30px; mask-position:150px -30px; opacity:0; }
+        5%{ opacity:.55; }
+        20%{ -webkit-mask-position:-170px 75px; mask-position:-170px 75px; opacity:0; }
+        100%{ -webkit-mask-position:-170px 75px; mask-position:-170px 75px; opacity:0; }
       }
 
       /* ============================================================
@@ -4340,7 +4623,7 @@
         <div class="card set-block">
           <h3 data-i18n="infoTitle">Thông tin</h3>
           <p data-i18n-html="infoAuthor">Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />
-          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.17. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
+          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.18. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
           <p data-i18n-html="infoInstall" style="margin-top:10px"><b>Đưa ra màn hình chính</b> — iPhone: mở app bằng Safari → nút Chia sẻ → Thêm vào MH chính. Android: mở bằng Chrome → menu ⋮ → Thêm vào Màn hình chính (hoặc Cài đặt ứng dụng). Sau đó app mở toàn màn hình như app thật.</p>
           <button class="fold-toggle sub" id="basisToggle" type="button" aria-expanded="false" aria-controls="basisBody">
             <span>Cách sổ này bám thông tư</span>
@@ -4699,7 +4982,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Xoá toàn bộ lượt ghi nhận, mức tháng và nhận xét của năm học này, giữ nguyên danh sách 21 lớp nạp sẵn để bắt đầu năm mới.",
         btnResetYear:"Xoá dữ liệu năm học này",
         infoTitle:"Thông tin",
-        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.17. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
+        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.18. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
         infoInstall:"<b>Đưa ra màn hình chính</b> — iPhone: mở app bằng Safari → nút Chia sẻ → Thêm vào MH chính. Android: mở bằng Chrome → menu ⋮ → Thêm vào Màn hình chính (hoặc Cài đặt ứng dụng). Sau đó app mở toàn màn hình như app thật.",
         btnOpenProfile:"Mở hồ sơ của em", close:"Đóng",
         cellMucLbl:"Mức tháng (thầy chốt)", mucRT:"Rất tốt", mucT:"Tốt", mucCG:"Cần cố gắng", mucEmpty:"Để trống (—)",
@@ -4892,7 +5175,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Delete all records, monthly levels and comments of this school year, keeping the built-in roster of 21 classes to start the new year.",
         btnResetYear:"Delete this school year's data",
         infoTitle:"About",
-        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.17. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
+        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.18. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
         infoInstall:"<b>Add to Home Screen</b> — iPhone: open the app in Safari → Share button → Add to Home Screen. Android: open in Chrome → ⋮ menu → Add to Home screen (or Install app). After that, the app opens full-screen like a real app.",
         btnOpenProfile:"Open this student's profile", close:"Close",
         cellMucLbl:"Monthly level (your final call)", mucRT:"Excellent", mucT:"Good", mucCG:"Needs effort", mucEmpty:"Leave blank (—)",
@@ -5405,7 +5688,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     /* ================= NỀN TRANG (hoạ tiết nền, KHÔNG phải chủ đề) =================
-       15 mẫu nền trang chọn trong Cài đặt → Nền trang, áp qua thuộc tính
+       20 mẫu nền trang chọn trong Cài đặt → Nền trang, áp qua thuộc tính
        data-pagebg trên <html> (khối CSS "NỀN TRANG" ở phần style ghi đè
        background của body). "oli" là nền Ô li kẻ vở gốc — không đặt thuộc
        tính để giữ nguyên 100% như trước. Lựa chọn nhớ trong tệp sao lưu
@@ -5428,7 +5711,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       { id:"mist",      name:"Sương Sớm",        nameEn:"Morning Mist" },
       { id:"hourglass", name:"Đồng Hồ Cát",      nameEn:"Hourglass Sands" },
       { id:"honeycomb", name:"Lưới Tổ Ong",      nameEn:"Honeycomb Glow" },
-      { id:"lightriver", name:"Dòng Sông Ánh Sáng", nameEn:"River of Light" }
+      { id:"lightriver", name:"Dòng Sông Ánh Sáng", nameEn:"River of Light" },
+      { id:"aurora",    name:"Cực Quang",        nameEn:"Aurora" },
+      { id:"fireflies", name:"Đom Đóm Bay",      nameEn:"Fireflies" },
+      { id:"leaves",    name:"Lá Vàng Rơi",      nameEn:"Falling Leaves" },
+      { id:"bubbles",   name:"Bong Bóng Nổi",    nameEn:"Rising Bubbles" },
+      { id:"meteors",   name:"Sao Băng",         nameEn:"Shooting Stars" }
     ];
     var pageBg = "oli";
     function pageBgName(d){ return LANG === "en" ? d.nameEn : d.name; }
@@ -6697,7 +6985,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        xét cuối kỳ, chủ đề (giaoDien), ngôn ngữ (ngonNgu) và địa chỉ Apps
        Script (diaChiDongBo). */
     function buildBackupData(){
-      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.17", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
+      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.18", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
         roster:state.roster, records:state.records, term:state.term,
         giaoDien:uiTheme, ngonNgu:LANG, nenTrang:pageBg, diaChiDongBo:syncUrl };
     }
