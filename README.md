@@ -16,7 +16,7 @@ Các sản phẩm ở đây **chạy trực tiếp trên trình duyệt, không 
 - Mỗi sản phẩm có **thư mục riêng**, kèm mô tả, hướng dẫn sử dụng và nhật ký cập nhật, để giáo viên khác dễ dàng tìm hiểu và dùng lại.
 - Thầy Tú kiểm duyệt mọi sản phẩm trước khi đưa vào lớp học, và ghi chú lại từng lần cập nhật để đồng nghiệp theo dõi được.
 
-> ### ⚡ Truy cập nhanh: **[Trang mục lục sản phẩm](link-san-pham/)** — trang mục lục có ảnh bìa của cả 8 sản phẩm, bấm vào thẻ là mở ngay sản phẩm (rất tiện khi mở bằng điện thoại).
+> ### ⚡ Truy cập nhanh: **[Trang mục lục sản phẩm](link-san-pham/)** — trang mục lục có ảnh bìa của cả 12 sản phẩm, bấm vào thẻ là mở ngay sản phẩm (rất tiện khi mở bằng điện thoại).
 
 ## 📦 Sổ đăng ký sản phẩm
 
@@ -30,6 +30,10 @@ Các sản phẩm ở đây **chạy trực tiếp trên trình duyệt, không 
 | 6 | [006 — Xưởng Game Tri Thức](xuong-game-anh-sao/) | ✅ Đã phát hành 17/11/2026 | Xưởng gắn vỏ game theo bài trên nền ngân hàng của 004: chọn bài → chọn vỏ → chơi ngay trong tiết (chưa tới 30 giây); 8 vỏ game mỗi vỏ một giao diện riêng (Kéo co tri thức — mỗi đội một bộ đáp án riêng, Leo núi chinh phục đỉnh, Đua thuyền rồng, Vòng quay tri thức, Mở ô kho báu, Bingo tri thức, Ai là triệu phú, Đua điểm tổ); 3 chế độ Cả lớp / Đối kháng tổ / Tiếp sức, tổng kết phiên theo mức độ TT27; chạy offline |
 | 7 | [007 — Truyện Tri Thức](007-truyen-tri-thuc/) | ✅ Đã phát hành 17/11/2026 · **Bản chính thức v2.0 ngày 18/11/2026** | Game nhập vai kể chuyện theo Môn → Chủ đề → Bài trên nền ngân hàng của 004: học sinh sống trong truyện, câu hỏi là chìa khóa mở cốt truyện — rẽ nhánh bỏ phiếu, sai rẽ sang cảnh biến cố có câu cứu viện, cuối chủ đề đấu trùm giữ cổng; 6 thế giới truyện (Vương quốc Số Học, Khu Vườn Ngôn Từ, Hòn Đảo Song Ngữ, Trạm Khám Phá Xanh, Xưởng Chế Tạo Nhỏ, Dòng Sông Thời Gian) với hơn 300 mùa truyện và gần 1.300 tập; tiến trình theo lớp xuyên nhiều tuần, xuất kết quả phiên cho 008; bản có mạng trước, gói cả thư mục chạy offline ở phòng Tin |
 | 8 | [009 — Ngân Hà Lớp Em](009-ngan-ha-lop-em/) | ✅ Đã phát hành 19/11/2026 | Ứng dụng sinh hoạt lớp học: mỗi lớp là một ngân hà, mỗi học sinh là một ngôi sao, mỗi tổ là một chòm sao; Sảnh Gọi Sao với 4 vỏ trò gọi tên ngẫu nhiên × 2 chế độ (Gọi Sao Thử Thách rút câu hỏi từ ngân hàng của 004 theo đúng bài đang dạy), tặng sao theo quy tắc, thang cấp sao 5 bậc, 8 huy chương vĩnh viễn, Trạm Đổi Sao đổi sao lấy đặc quyền trong lớp, hồ sơ sao đi theo học sinh từ lớp 3 lên lớp 5; nạp sẵn 21 lớp / 708 học sinh với bộ 40 nhân vật tự gán theo giới tính; chạy offline, đồng bộ Drive qua Apps Script |
+| 9 | [Sổ theo dõi học sinh Tin học 3–5](so-theo-doi/) | ✅ Đã phát hành 11/12/2026 · v1.17 (13/12/2026) | Sổ theo dõi học sinh môn Tin học cho 21 lớp (708 học sinh nạp sẵn theo khối 3–5): ghi nhận trong tiết học bằng 6 tiêu chí không chấm điểm, mức tháng Rất tốt / Tốt / Cần cố gắng, nhận xét và mức cuối kỳ theo Thông tư 27, xuất file Word .docx và in ấn khổ A4; đồng bộ Google Drive qua mã cầu nối STH1 + mã QR, cổng mã nhà như 007 và két mã hoá PIN AES-256; 30 chủ đề giao diện Đất Nặn Mềm song ngữ Việt – Anh; chạy offline, đưa ra màn hình chính như app thật |
+| 10 | [Sổ Tay Phòng Tin Số](https://lebaotu.github.io/baotu-ai/008-so-tay-phong-tin-so/) | ✅ Đã phát hành 12/11/2026 | Sổ nhật ký sử dụng phòng Tin học: ghi nhật ký tiết dạy, theo dõi thiết bị và sự cố, chạy hoàn toàn offline tại phòng Tin, đồng bộ dữ liệu qua USB lên Google Drive khi có mạng; sản phẩm nhà baotu-ai |
+| 11 | [Soạn Đề Tin Học](https://lebaotu.github.io/baotu-ai/soan-de-tin/) | ✅ Đã phát hành 07/12/2026 | Soạn đề thi Tin học lớp 3–5: đề A/B theo ma trận, đáp án và đề thực hành, in ấn và xuất Word, ngân hàng riêng 164 câu; sản phẩm nhà baotu-ai |
+| 12 | [Soạn đề Tin học trẻ bảng A1](https://lebaotu.github.io/tule68/tht-a1/) | ✅ Đang dùng · thi Bảng A1 sáng 03/12/2026 | Tạo đề thi Tin học trẻ bảng A1: ngân hàng 1.500 bài, giao diện nền ô li kẻ vở, đã dùng cho kỳ thi sáng 03/12/2026 (30 học sinh) |
 
 ## 🔖 Dấu ấn nhà trường
 
