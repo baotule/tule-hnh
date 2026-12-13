@@ -565,6 +565,64 @@
       .app-title .hl{ color:var(--ink); }
       .ver-chip{ background:var(--bg); color:var(--accent); box-shadow:var(--neu-in-sm); padding:5px 14px; }
 
+      /* ---------- Chân trang tác giả: chữ BONG BÓNG trên nền MÂY ----------
+         2 dòng "Tác giả / Chức vụ" ở cuối màn hình chính, nằm trên pill "mây"
+         nền thẻ mờ + blur + bóng đất nặn; pill chỉ RỘNG VỪA ÔM dòng dài nhất
+         và nằm chính giữa chiều ngang trang, chữ bên trong CĂN TRÁI; hai
+         dòng CÙNG MỘT CỠ CHỮ.
+         Kiểu chữ Baloo 2 như mẫu "PHÒNG THÍ NGHIỆM NHÍ": mỗi kí tự TÔ BÓNG
+         CHỈ bằng gradient dọc (đỉnh chữ sáng gần trắng như vệt sáng bóng
+         loáng → giữa là màu chủ đạo bão hoà → chân chữ đậm hơn) qua
+         background-clip: text, cộng bóng đổ mềm drop-shadow phía dưới cho
+         chữ nổi khối như bong bóng nhựa 3D. TUYỆT ĐỐI KHÔNG dùng
+         -webkit-text-stroke / paint-order ở cỡ chữ nhỏ này: viền trắng dày
+         lấn hết lòng chữ, biến cả dòng thành vệt trắng đặc không đọc được
+         (lỗi v1.14, ảnh chụp 10:18 ngày 13/12/2026).
+         Màu tô tự đổi theo cả 23 chủ đề: tên = var(--accent); chức vụ dùng
+         --role-c = màu TRỘN từ var(--ink) — biến mực luôn tương phản mạnh
+         với nền thẻ ở mọi chủ đề, sáng lẫn tối — với một phần var(--accent),
+         nên dòng chức vụ vừa có tông riêng vừa đọc rõ ở cả 2 chế độ. */
+      .home-foot{ margin-top:30px; margin-bottom:2px; display:flex; justify-content:center; width:100%; }
+      .author-cloud{
+        --role-c:color-mix(in srgb, var(--ink) 82%, var(--accent));
+        display:inline-block; text-align:left; max-width:100%; min-width:0;
+        padding:17px 36px 15px; border-radius:999px;
+        background:color-mix(in srgb, var(--card-solid) 84%, transparent);
+        -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+        box-shadow:var(--neu-out-sm);
+        border:1px solid color-mix(in srgb, var(--card-solid) 55%, #ffffff);
+      }
+      .foot-line{ display:block; font-size:1.3rem; line-height:1.3; text-align:left; }
+      .foot-line + .foot-line{ margin-top:6px; }
+      .foot-lbl{ font-weight:700; font-size:1em; color:var(--ink-2); }
+      .bubble-txt{
+        font-family:"Baloo 2","Be Vietnam Pro",sans-serif; font-weight:800; letter-spacing:.01em;
+        filter:drop-shadow(0 2px 3px rgba(23,42,66,.28));
+        -webkit-background-clip:text; background-clip:text;
+        color:transparent; -webkit-text-fill-color:transparent;
+      }
+      .bubble-name{
+        background-image:linear-gradient(180deg,
+          color-mix(in srgb, var(--accent) 14%, #ffffff) 0%,
+          color-mix(in srgb, var(--accent) 46%, #ffffff) 34%,
+          var(--accent) 62%,
+          color-mix(in srgb, var(--accent) 86%, #000000) 84%,
+          color-mix(in srgb, var(--accent) 76%, #000000) 100%);
+      }
+      .bubble-role{
+        background-image:linear-gradient(180deg,
+          color-mix(in srgb, var(--role-c) 18%, #ffffff) 0%,
+          color-mix(in srgb, var(--role-c) 52%, #ffffff) 34%,
+          var(--role-c) 62%,
+          color-mix(in srgb, var(--role-c) 88%, #000000) 84%,
+          color-mix(in srgb, var(--role-c) 78%, #000000) 100%);
+      }
+      @media (max-width:480px){
+        .home-foot{ margin-top:26px; }
+        .author-cloud{ padding:15px 24px 13px; }
+        .foot-line{ font-size:1.13rem; }
+      }
+
       /* ---------- Thẻ nổi mềm ---------- */
       .card{ background:var(--card); border:0; border-radius:var(--radius); box-shadow:var(--neu-out-sm); }
       .khoi-card{
@@ -2569,8 +2627,6 @@
           <div class="school-2">HUỲNH NGỌC HUỆ</div>
           <h1 class="app-title" data-i18n-html="appTitle">Sổ Theo Dõi <span class="hl">Học Sinh</span></h1>
           <p class="app-sub" data-i18n="appSub">Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.</p>
-          <p class="author-line" data-i18n-html="authorLine">Giáo viên Tin học: <b>Lê Bảo Tú</b> · Năm học 2026–2027</p>
-          <span class="ver-chip" data-i18n="verChip">Phiên bản v1.13</span>
         </div>
 
         <div class="khoi-grid" id="khoiGrid"></div>
@@ -2652,6 +2708,13 @@
             </div>
           </div>
           <p class="scene-caption" data-i18n-html="sceneCaption"><b>Bấm tên em → chọn tiêu chí → xong.</b> Nhận xét hiện lên ngay trên màn hình, không cần gõ tay từng câu.</p>
+        </div>
+
+        <div class="home-foot">
+          <div class="author-cloud">
+            <p class="foot-line"><span class="foot-lbl" data-i18n="footAuthorLbl">Tác giả:</span> <span class="bubble-txt bubble-name">Lê Bảo Tú</span></p>
+            <p class="foot-line"><span class="foot-lbl" data-i18n="footRoleLbl">Chức vụ:</span> <span class="bubble-txt bubble-role" data-i18n="footRoleVal">Giáo viên Tin học</span></p>
+          </div>
         </div>
 
       </section>
@@ -2929,7 +2992,7 @@
         <div class="card set-block">
           <h3 data-i18n="infoTitle">Thông tin</h3>
           <p data-i18n-html="infoAuthor">Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />
-          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.13. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
+          Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.14. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.</p>
           <button class="fold-toggle sub" id="basisToggle" type="button" aria-expanded="false" aria-controls="basisBody">
             <span>Cách sổ này bám thông tư</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -3210,8 +3273,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         profileOf:"Hồ sơ · {name}",
         appTitle:"Sổ Theo Dõi <span class=\"hl\">Học Sinh</span>",
         appSub:"Theo dõi, đánh giá và nhận xét học sinh môn Tin học theo từng tháng (tháng 9 – tháng 5) — ghi nhận nhanh ngay trong tiết học, chỉ bấm chọn, không chấm điểm số.",
-        authorLine:"Giáo viên Tin học: <b>Lê Bảo Tú</b> · Năm học 2026–2027",
-        verChip:"Phiên bản v1.13",
+        footAuthorLbl:"Tác giả:", footRoleLbl:"Chức vụ:", footRoleVal:"Giáo viên Tin học",
         searchTitle:"Tìm học sinh", searchHint:"Gõ vài chữ trong tên — tìm trong cả 21 lớp, bấm vào tên để mở hồ sơ của em.",
         searchPh:"Ví dụ: Gia Hân, Minh Khang…",
         sceneLeftLabel:"Trong tiết · Thầy cô ghi nhận", sceneRightLabel:"Màn hình chiếu · Nhập nhận xét",
@@ -3280,7 +3342,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Xoá toàn bộ lượt ghi nhận, mức tháng và nhận xét của năm học này, giữ nguyên danh sách 21 lớp nạp sẵn để bắt đầu năm mới.",
         btnResetYear:"Xoá dữ liệu năm học này",
         infoTitle:"Thông tin",
-        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.13. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
+        infoAuthor:"Tác giả: <b>Lê Bảo Tú</b> — Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, 158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng.<br />Sản phẩm: Sổ theo dõi học sinh môn Tin học 3–5, phiên bản v1.14. Sổ là công cụ làm việc của giáo viên; nhận xét và mức chính thức cuối kỳ vẫn nhập vào CSDL trường theo quy định.",
         btnOpenProfile:"Mở hồ sơ của em", close:"Đóng",
         cellMucLbl:"Mức tháng (thầy chốt)", mucRT:"Rất tốt", mucT:"Tốt", mucCG:"Cần cố gắng", mucEmpty:"Để trống (—)",
         cellCmtLbl:"Nhận xét tháng — bấm chọn một câu", cellCmtCustomLbl:"Hoặc viết câu riêng",
@@ -3395,8 +3457,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         profileOf:"Profile · {name}",
         appTitle:"Student <span class=\"hl\">Logbook</span>",
         appSub:"Track, assess and comment on ICT students month by month (September – May) — record in one tap during the lesson, no marks, just taps.",
-        authorLine:"ICT teacher: <b>Lê Bảo Tú</b> · School year 2026–2027",
-        verChip:"Version v1.13",
+        footAuthorLbl:"Author:", footRoleLbl:"Position:", footRoleVal:"Informatics Teacher",
         searchTitle:"Find a student", searchHint:"Type a few letters of the name — searches all 21 classes; tap a name to open that student's profile.",
         searchPh:"E.g. Gia Hân, Minh Khang…",
         sceneLeftLabel:"In class · Teacher records", sceneRightLabel:"Projector screen · Enter comments",
@@ -3465,7 +3526,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         resetDesc:"Delete all records, monthly levels and comments of this school year, keeping the built-in roster of 21 classes to start the new year.",
         btnResetYear:"Delete this school year's data",
         infoTitle:"About",
-        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.13. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
+        infoAuthor:"Author: <b>Lê Bảo Tú</b> — ICT teacher, Huỳnh Ngọc Huệ Primary School, 158 Hà Huy Tập, Thanh Khê Ward, Đà Nẵng City.<br />Product: ICT student logbook for grades 3–5, version v1.14. The logbook is the teacher's working tool; official end-of-term comments and levels are still entered into the school database as regulated.",
         btnOpenProfile:"Open this student's profile", close:"Close",
         cellMucLbl:"Monthly level (your final call)", mucRT:"Excellent", mucT:"Good", mucCG:"Needs effort", mucEmpty:"Leave blank (—)",
         cellCmtLbl:"Monthly comment — tap to pick one", cellCmtCustomLbl:"Or write your own sentence",
@@ -5093,7 +5154,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        xét cuối kỳ, chủ đề (giaoDien), ngôn ngữ (ngonNgu) và địa chỉ Apps
        Script (diaChiDongBo). */
     function buildBackupData(){
-      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.13", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
+      return { app:"so-theo-doi-hoc-sinh", phienBan:"v1.14", namHoc:"2026-2027", xuatLuc:new Date().toISOString(),
         roster:state.roster, records:state.records, term:state.term,
         giaoDien:uiTheme, ngonNgu:LANG, diaChiDongBo:syncUrl };
     }
