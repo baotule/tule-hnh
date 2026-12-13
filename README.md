@@ -33,7 +33,7 @@ Các sản phẩm ở đây **chạy trực tiếp trên trình duyệt, không 
 | [Sổ theo dõi học sinh Tin học 3–5](so-theo-doi/) | ✅ Đã phát hành 11/12/2026 · v1.17 (13/12/2026) | Sổ theo dõi học sinh môn Tin học cho 21 lớp (708 học sinh nạp sẵn theo khối 3–5): ghi nhận trong tiết học bằng 6 tiêu chí không chấm điểm, mức tháng Rất tốt / Tốt / Cần cố gắng, nhận xét và mức cuối kỳ theo Thông tư 27, xuất file Word .docx và in ấn khổ A4; đồng bộ Google Drive qua mã cầu nối STH1 + mã QR, cổng mã nhà chung của nhà và két mã hoá PIN AES-256; 30 chủ đề giao diện Đất Nặn Mềm song ngữ Việt – Anh; chạy offline, đưa ra màn hình chính như app thật |
 | [Sổ Tay Phòng Tin Số](https://lebaotu.github.io/baotu-ai/008-so-tay-phong-tin-so/) | ✅ Đã phát hành 12/11/2026 | Sổ nhật ký sử dụng phòng Tin học: ghi nhật ký tiết dạy, theo dõi thiết bị và sự cố, chạy hoàn toàn offline tại phòng Tin, đồng bộ dữ liệu qua USB lên Google Drive khi có mạng; sản phẩm nhà baotu-ai |
 | [Soạn Đề Tin Học](https://lebaotu.github.io/baotu-ai/soan-de-tin/) | ✅ Đã phát hành 07/12/2026 | Soạn đề thi Tin học lớp 3–5: đề A/B theo ma trận, đáp án và đề thực hành, in ấn và xuất Word, ngân hàng riêng 164 câu; sản phẩm nhà baotu-ai |
-| [Soạn đề Tin học trẻ bảng A](https://lebaotu.github.io/tule68/tht-a1/) | ✅ Đang dùng · thi Bảng A1 sáng 03/12/2026 | Tạo đề thi Tin học trẻ bảng A: ngân hàng 1.500 bài, giao diện nền ô li kẻ vở, đã dùng cho kỳ thi sáng 03/12/2026 (30 học sinh) |
+| [Soạn đề Tin học trẻ bảng A](https://lebaotu.github.io/tule68/tht-a/) | ✅ Đang dùng · thi Bảng A1 sáng 03/12/2026 | Tạo đề thi Tin học trẻ bảng A: ngân hàng 1.500 bài, giao diện nền ô li kẻ vở, đã dùng cho kỳ thi sáng 03/12/2026 (30 học sinh) |
 
 ## 🔖 Dấu ấn nhà trường
 
