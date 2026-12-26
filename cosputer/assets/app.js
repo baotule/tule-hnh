@@ -7,8 +7,9 @@ var LOGO_TRUONG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3
 (function(){var l=document.querySelector("link[rel=icon]");if(!l){l=document.createElement("link");l.rel="icon";document.head.appendChild(l);}l.href=LOGO_TRUONG;})();
 var nodeByCode={}, domainById={};
 DATA.domains.forEach(function(d){ domainById[d.id]=d;
-  d.nodes.forEach(function(n){ n.domain=d; n.status=n.status||(n.model?"sau":"khung"); nodeByCode[n.code]=n; }); });
+  d.nodes.forEach(function(n){ n.domain=d; n.status="sau"; nodeByCode[n.code]=n; }); });
 var ALL_NODES=Object.keys(nodeByCode).map(function(k){return nodeByCode[k];});
+var nodeByRoute={},domainBySlug={}; DATA.domains.forEach(function(d){ domainBySlug[d.slug]=d; d.nodes.forEach(function(n){ nodeByRoute[d.slug+"/"+n.slug]=n; }); });
 var DEEP=ALL_NODES.filter(function(n){return n.status==="sau";});
 
 /* ---------- lưu trữ cục bộ ---------- */
@@ -38,8 +39,8 @@ function h(tag,cls,html){ var e=document.createElement(tag); if(cls)e.className=
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 var FILE_INDEX=window.location.protocol==="file:"?"index.html":"";
 function rootHref(){ return BASE+FILE_INDEX; }
-function hrefNode(code){ var n=nodeByCode[code]; return BASE+n.domain.id+"/"+code+"/"+FILE_INDEX; }
-function hrefDomain(id){ return BASE+id+"/"+FILE_INDEX; }
+function hrefNode(code){ var n=nodeByCode[code]; return BASE+n.domain.slug+"/"+n.slug+"/"+FILE_INDEX; }
+function hrefDomain(id){ return BASE+domainById[id].slug+"/"+FILE_INDEX; }
 function gradeLabel(g){ return "Tham khảo: thường phù hợp lớp "+g.join(" · "); }
 function orbitById(id){ return DATA.orbits.filter(function(o){return o.id===+id;})[0]; }
 function orbitHref(id){ return rootHref()+"#quy-dao-"+id; }
@@ -266,7 +267,7 @@ function crumbs(items){
 }
 function statusPill(n){
   if(progress.done[n.code])return "<span class='pill done'>Đã hoàn thành</span>";
-  return n.status==="sau"?"<span class='pill deep'>Mô hình sâu</span>":"<span class='pill frame'>Khung xương</span>";
+  return "<span class='pill deep'>Mô hình sâu</span>";
 }
 function nodeCard(n){
   var a=h("a","card"); a.href=hrefNode(n.code);
@@ -284,7 +285,7 @@ function domainCard(d){
     "<h3>"+d.id+". "+esc(d.name)+"</h3><div class='tag'>"+esc(d.tag)+"</div>"+
     "<p class='long'>"+esc(d.desc)+"</p>"+
     "<div class='meta'><span class='pill'>"+d.nodes.length+" nút</span>"+
-    (deepCount?"<span class='pill deep'>"+deepCount+" mô hình sâu</span>":"<span class='pill frame'>Khung xương</span>")+
+    "<span class='pill deep'>"+deepCount+" mô hình sâu</span>"+
     (doneCount?"<span class='pill done'>"+doneCount+" đã xong</span>":"")+"</div>";
   return a;
 }
@@ -426,7 +427,7 @@ function viewDomain(d){
   head.innerHTML="<span class='codebig' style='background:"+d.color+"'>Miền "+d.id+"</span>"+
     "<h1>"+esc(d.name)+"</h1><p class='lead long'>"+esc(d.desc)+"</p>"+
     "<div class='meta'><span class='pill'>"+d.nodes.length+" nút</span>"+
-    (d.status==="sau"?"<span class='pill deep'>Miền mô hình sâu</span>":"<span class='pill frame'>Khung xương — làm sâu ở giai đoạn sau</span>")+"</div>";
+    "<span class='pill deep'>Miền mô hình sâu</span>"+"</div>";
   mainEl.appendChild(head);
   mainEl.appendChild(searchToolbar());
   var grid=h("div","grid nodes");
@@ -508,13 +509,13 @@ function viewNode(n){
   head.innerHTML="<span class='codebig' style='background:"+d.color+"'>"+n.code+" · "+esc(d.name)+"</span>"+
     "<h1>"+esc(n.title)+"</h1>"+
     "<div class='meta'><span class='pill'>"+gradeLabel(n.grades)+"</span>"+statusPill(n)+
-    "<span class='pill'>Địa chỉ: /cosputer/"+d.id+"/"+n.code+"/</span></div>";
+    "<span class='pill'>Địa chỉ: /cosputer/"+d.slug+"/"+n.slug+"/</span></div>";
   mainEl.appendChild(head);
   mainEl.appendChild(searchToolbar());
   var goal=h("div","goalbox","<b>Mục tiêu:</b> "+esc(n.goal||""));
   mainEl.appendChild(goal);
 
-  if(n.status==="sau"&&MODELS[n.model]){
+  if(MODELS[n.model]){
     var lab=h("section","lab");
     lab.innerHTML="<h3>"+ICONS.flask+" Mô hình tương tác</h3>"+
       "<p class='scenario long'>"+esc(n.scenario||"")+"</p>";
@@ -539,24 +540,6 @@ function viewNode(n){
       });
       lk.appendChild(chips); mainEl.appendChild(lk);
     }
-  } else {
-    var frame=h("section","lab");
-    frame.innerHTML="<h3>"+ICONS.book+" Khung xương — nút đang chờ làm sâu</h3>"+
-      "<p class='scenario long'>Nút này đã có địa chỉ thật, mục tiêu và câu hỏi lớn. Mô hình tương tác, tình huống và câu dự đoán "+
-      "sẽ được làm sâu dần ở các đợt cập nhật sau. Trong lúc chờ, hãy suy nghĩ và thảo luận câu hỏi lớn dưới đây.</p>"+
-      "<div class='notice'><b>Câu hỏi lớn:</b> "+esc(n.big||"")+"</div>"+
-      "<div class='meta'><span class='pill frame'>Trạng thái: khung xương</span>"+
-      "<span class='pill'>"+gradeLabel(n.grades)+"</span></div>";
-    mainEl.appendChild(frame);
-    var deepLinks=DEEP.filter(function(x){return x.domain.id===n.domain.id;}).concat(DEEP.filter(function(x){return x.domain.id!==n.domain.id;})).slice(0,4);
-    var lk2=h("section","lab");
-    lk2.innerHTML="<h3>"+ICONS.link+" Trong lúc chờ, khám phá các nút sâu liên quan</h3>";
-    var chips2=h("div","linkchips");
-    deepLinks.forEach(function(t){
-      var a=h("a",null,"<span class='code' style='background:"+t.domain.color+"'>"+t.code+"</span>"+esc(t.title));
-      a.href=hrefNode(t.code); chips2.appendChild(a);
-    });
-    lk2.appendChild(chips2); mainEl.appendChild(lk2);
   }
   /* trước / sau trong miền */
   var idx=d.nodes.indexOf(n); var nav=h("div","prevnext");
@@ -577,8 +560,8 @@ function render(){
   var hm=window.location.hash.match(/^#quy-dao-([1-4])$/);
   if(ROUTE===""&&hm)viewOrbit(+hm[1]);
   else if(ROUTE==="")viewRoot();
-  else if(nodeByCode[ROUTE])viewNode(nodeByCode[ROUTE]);
-  else if(domainById[ROUTE])viewDomain(domainById[ROUTE]);
+  else if(nodeByRoute[ROUTE])viewNode(nodeByRoute[ROUTE]);
+  else if(domainBySlug[ROUTE])viewDomain(domainBySlug[ROUTE]);
   else if(ROUTE.indexOf("lo-trinh/")===0)viewOrbit({"3":1,"4":2,"5":4}[ROUTE.split("/")[1]]||1);
   else viewRoot();
 }
